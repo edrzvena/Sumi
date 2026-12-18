@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sumi.Core/Sumi.Core.csproj" />
+    <Project Path="src/Sumi.Infrastructure/Sumi.Infrastructure.csproj" />
+    <Project Path="src/Sumi.Web/Sumi.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sumi.Tests/Sumi.Tests.csproj" />
+  </Folder>
+</Solution>
