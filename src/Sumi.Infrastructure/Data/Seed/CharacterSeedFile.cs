@@ -11,7 +11,6 @@ public static class CharacterSeedFile
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
-        WriteIndented = true,
         // Keep kana readable in the file instead of \u escapes.
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
@@ -19,16 +18,45 @@ public static class CharacterSeedFile
 
     public static void Write(Stream output, IEnumerable<Character> characters, string source)
     {
-        var file = new SeedFile(source, characters.Select(c => new SeedCharacter(
-            c.Char,
-            c.Codepoint,
-            c.Script,
-            c.PrintDiffers,
-            c.PrintNote,
-            ToArrays(c.Strokes),
-            c.Variants.Select(v => new SeedVariant(v.VariantId, v.Note, ToArrays(v.Strokes))).ToList())).ToList());
+        using var writer = new Utf8JsonWriter(output, new JsonWriterOptions { Indented = true, Encoder = Json.Encoder });
+        writer.WriteStartObject();
+        writer.WriteString("source", source);
+        writer.WriteStartArray("characters");
+        foreach (var c in characters)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("char", c.Char);
+            writer.WriteString("codepoint", c.Codepoint);
+            writer.WriteString("script", JsonNamingPolicy.CamelCase.ConvertName(c.Script.ToString()));
+            writer.WriteBoolean("printDiffers", c.PrintDiffers);
+            writer.WriteString("printNote", c.PrintNote);
+            WriteStrokes(writer, c.Strokes);
+            writer.WriteStartArray("variants");
+            foreach (var v in c.Variants)
+            {
+                writer.WriteStartObject();
+                writer.WriteNumber("variantId", v.VariantId);
+                writer.WriteString("note", v.Note);
+                WriteStrokes(writer, v.Strokes);
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+            writer.WriteEndObject();
+        }
+        writer.WriteEndArray();
+        writer.WriteEndObject();
+    }
 
-        JsonSerializer.Serialize(output, file, Json);
+    /// <summary>One stroke per line keeps the file small and its diffs readable.</summary>
+    private static void WriteStrokes(Utf8JsonWriter writer, IReadOnlyList<IReadOnlyList<StrokePoint>> strokes)
+    {
+        writer.WriteStartArray("strokes");
+        foreach (var stroke in strokes)
+        {
+            var points = stroke.Select(p => FormattableString.Invariant($"[{Math.Round(p.X, 2)},{Math.Round(p.Y, 2)}]"));
+            writer.WriteRawValue($"[{string.Join(",", points)}]");
+        }
+        writer.WriteEndArray();
     }
 
     public static IReadOnlyList<Character> Read(Stream input)
@@ -52,9 +80,6 @@ public static class CharacterSeedFile
             }).ToList(),
         }).ToList();
     }
-
-    private static double[][][] ToArrays(IReadOnlyList<IReadOnlyList<StrokePoint>> strokes) =>
-        strokes.Select(stroke => stroke.Select(p => new[] { Math.Round(p.X, 2), Math.Round(p.Y, 2) }).ToArray()).ToArray();
 
     private static IReadOnlyList<IReadOnlyList<StrokePoint>> ToPoints(double[][][] strokes) =>
         strokes.Select(stroke => (IReadOnlyList<StrokePoint>)stroke.Select(p => new StrokePoint(p[0], p[1])).ToArray()).ToList();

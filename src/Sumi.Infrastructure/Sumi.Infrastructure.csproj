@@ -10,4 +10,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\Seed\*.json" LogicalName="Sumi.Seed.%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

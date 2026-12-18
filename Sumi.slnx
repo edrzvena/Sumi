@@ -7,4 +7,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Sumi.Tests/Sumi.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Sumi.DataPipeline/Sumi.DataPipeline.csproj" />
+  </Folder>
 </Solution>

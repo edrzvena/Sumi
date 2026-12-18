@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sumi.Core\Sumi.Core.csproj" />
+    <ProjectReference Include="..\..\src\Sumi.Infrastructure\Sumi.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="print-differences.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
