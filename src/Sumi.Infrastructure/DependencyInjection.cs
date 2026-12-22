@@ -17,6 +17,8 @@ public static class DependencyInjection
 
         services.AddSingleton(new StrokeGrader(grading));
         services.AddSingleton<ICharacterRepository, SeedCharacterRepository>();
+        services.AddSingleton<ILessonRepository, SeedLessonRepository>();
+        services.AddScoped<ILessonService, LessonService>();
         services.AddScoped<IWritingPracticeService, WritingPracticeService>();
         return services;
     }

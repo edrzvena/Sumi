@@ -78,13 +78,51 @@ public class WritingPracticeWebTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
-    public async Task Writing_page_shows_the_first_character_and_links_to_data_sources()
+    public async Task Whole_character_is_graded_at_once()
     {
-        var html = await _client.GetStringAsync("/tulis");
+        var response = await _client.PostAsJsonAsync("/api/writing/grade",
+            new { character = "あ", strokes = A, strictness = "strict", device = "stylus" });
+
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.True(json.GetProperty("passed").GetBoolean());
+        Assert.Equal(3, json.GetProperty("strokes").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task Grading_nothing_is_a_bad_request()
+    {
+        var response = await _client.PostAsJsonAsync("/api/writing/grade",
+            new { character = "あ", strokes = Array.Empty<object>(), strictness = "loose", device = "touch" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("/", "Coba tulis huruf pertamamu")]
+    [InlineData("/belajar", "Bunyi gabungan 3")]
+    [InlineData("/belajar/a", "id=\"lesson-data\"")]
+    public async Task Pages_are_Indonesian_and_link_to_data_sources(string url, string content)
+    {
+        var html = await _client.GetStringAsync(url);
 
         Assert.Contains("<html lang=\"id\">", html);
-        Assert.Contains("data-stroke-count=\"3\"", html);
+        Assert.Contains(content, html);
         Assert.Contains("href=\"/sumber-data\"", html);
+    }
+
+    [Fact]
+    public async Task Unreviewed_lessons_are_labelled()
+    {
+        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/belajar"));
+        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/belajar/ka"));
+    }
+
+    [Fact]
+    public async Task Every_lesson_opens_and_unknown_ones_are_not_found()
+    {
+        foreach (var lesson in SeedData.HiraganaLessons())
+            Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync($"/belajar/{lesson.Slug}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/belajar/tidak-ada")).StatusCode);
     }
 
     [Fact]

@@ -1,0 +1,59 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Quiz } from '../../src/Sumi.Web/wwwroot/js/lessons/quiz.js';
+
+const items = [{ text: 'わ', sound: 'wa' }, { text: 'を', sound: 'wo' }, { text: 'ん', sound: 'n' }];
+const knownSounds = ['a', 'i', 'u', 'wa', 'wo', 'n'];
+const start = () => new Quiz({ items, knownSounds });
+
+function answerAll(quiz, pick) {
+  const asked = [];
+  while (!quiz.isFinished) {
+    asked.push(quiz.current.text);
+    quiz.answer(pick(quiz.current));
+    quiz.next();
+    assert.ok(asked.length < 100);
+  }
+  return asked;
+}
+
+test('asks every item once when all answers are right', () => {
+  const quiz = start();
+  assert.deepEqual(answerAll(quiz, (q) => q.sound).sort(), items.map((i) => i.text).sort());
+  assert.deepEqual(quiz.missed, []);
+});
+
+test('offers four different sounds including the right one', () => {
+  for (let i = 0; i < 50; i++) {
+    const { choices, sound } = start().current;
+    assert.equal(choices.length, 4);
+    assert.equal(new Set(choices).size, 4);
+    assert.ok(choices.includes(sound));
+  }
+});
+
+test('a missed item comes back until it is answered right', () => {
+  const quiz = start();
+  let failed = false;
+  const asked = answerAll(quiz, (q) => {
+    if (q.text === 'を' && !failed) { failed = true; return 'a'; }
+    return q.sound;
+  });
+  assert.equal(asked.filter((t) => t === 'を').length, 2);
+  assert.deepEqual(quiz.missed, [items[1]]);
+});
+
+test('only the first answer to a question counts', () => {
+  const quiz = start();
+  const right = quiz.current.sound;
+  assert.equal(quiz.answer('a'), false);
+  quiz.answer(right);
+  assert.equal(quiz.missed.length, 1);
+});
+
+test('progress counts items answered right', () => {
+  const quiz = start();
+  assert.equal(quiz.doneCount, 0);
+  quiz.answer(quiz.current.sound);
+  assert.equal(quiz.doneCount, 1);
+});

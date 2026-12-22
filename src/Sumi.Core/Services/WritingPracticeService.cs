@@ -9,11 +9,6 @@ namespace Sumi.Core.Services;
 public sealed class WritingPracticeService(ICharacterRepository characters, StrokeGrader grader)
     : IWritingPracticeService
 {
-    public PracticeCharacterDto? GetCharacter(string character) =>
-        characters.Find(character) is { } found
-            ? new PracticeCharacterDto(found.Char, found.StrokeCount)
-            : null;
-
     public StrokeCheckDto? CheckStroke(
         string character,
         IReadOnlyList<IReadOnlyList<StrokePointDto>> previousStrokes,
@@ -40,5 +35,22 @@ public sealed class WritingPracticeService(ICharacterRepository characters, Stro
         var isComplete = result.Status == StrokeStatus.Correct
             && previousStrokes.Count + 1 == reference.StrokeCount;
         return new StrokeCheckDto(result.Status, StrokeFeedback.Describe(result, reference), isComplete);
+    }
+
+    public CharacterCheckDto? GradeCharacter(
+        string character,
+        IReadOnlyList<IReadOnlyList<StrokePointDto>> strokes,
+        Strictness strictness,
+        InputDevice device)
+    {
+        if (characters.Find(character) is not { } reference)
+            return null;
+
+        var result = grader.GradeCharacter(
+            reference, strokes.Select(s => s.ToEntities()).ToList(), strictness, device);
+        return new CharacterCheckDto(
+            result.Passed,
+            result.Strokes.Select(s => s.Status).ToList(),
+            StrokeFeedback.Describe(result, reference));
     }
 }

@@ -1,0 +1,119 @@
+@model LessonDto
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = Model.Title;
+    ViewData["HideHeader"] = true;
+}
+<main class="lesson" id="lesson"
+      data-check-url="@Url.Action("Check", "WritingApi")"
+      data-grade-url="@Url.Action("Grade", "WritingApi")"
+      data-lessons-url="@Url.Action("Index")"
+      data-next-url="@(Model.NextSlug is null ? null : Url.Action("Lesson", new { slug = Model.NextSlug }))">
+    <h1 class="sr-only">@Model.Title</h1>
+    <nav class="lesson-bar" aria-label="Isi pelajaran">
+        <a class="lesson-close" asp-action="Index" aria-label="Kembali ke daftar pelajaran">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
+        </a>
+        <div class="lesson-steps" id="steps">
+            @for (var i = 0; i < Model.Letters.Count; i++)
+            {
+                <button type="button" data-letter="@i">@Model.Letters[i].Sound</button>
+            }
+            <button type="button" data-quiz>Kuis</button>
+        </div>
+    </nav>
+
+    <section class="writing" id="writing" aria-label="Latihan menulis" hidden>
+        <div class="modes" id="modes" role="group" aria-label="Mode latihan">
+            <button type="button" data-mode="trace">Jiplak</button>
+            <button type="button" data-mode="guided">Koreksi otomatis</button>
+            <button type="button" data-mode="manual">Manual</button>
+        </div>
+
+        <div class="prompt">
+            <div>
+                <p class="prompt-instruction" id="prompt-instruction"></p>
+                <h2 class="prompt-row">
+                    <span class="prompt-sound" id="prompt-sound"></span>
+                    <span class="prompt-count" id="prompt-count"></span>
+                </h2>
+            </div>
+            <button type="button" class="pill" id="example">Lihat contoh</button>
+        </div>
+
+        <div class="board">
+            <svg class="board-guides" viewBox="0 0 342 342" aria-hidden="true">
+                <line x1="171" y1="12" x2="171" y2="330" />
+                <line x1="12" y1="171" x2="330" y2="171" />
+            </svg>
+            <canvas class="board-canvas" id="board" role="img" aria-label="Papan tulis"></canvas>
+        </div>
+
+        <div class="feedback" id="feedback" data-tone="neutral">
+            <span class="feedback-badge" id="feedback-badge" aria-hidden="true"></span>
+            <div>
+                <div role="status">
+                    <p class="feedback-headline" id="feedback-headline"></p>
+                    <ul class="feedback-list" id="feedback-list" hidden></ul>
+                    <p class="feedback-detail" id="feedback-detail"></p>
+                </div>
+                <button type="button" class="replay" id="replay" hidden></button>
+            </div>
+        </div>
+
+        <aside class="print-note" id="print-note" hidden>
+            <div class="print-forms">
+                <figure>
+                    <span class="print-glyph" id="print-glyph" lang="ja"></span>
+                    <figcaption>Huruf cetak</figcaption>
+                </figure>
+                <figure>
+                    <svg class="hand-glyph" viewBox="0 0 109 109" id="hand-glyph" aria-hidden="true"></svg>
+                    <figcaption>Tulisan tangan</figcaption>
+                </figure>
+            </div>
+            <p id="print-note-text"></p>
+        </aside>
+
+        <div class="tools">
+            <div class="tools-status">
+                <div class="progress">
+                    <span class="progress-dots" id="progress-dots" aria-hidden="true"></span>
+                    <span id="progress-label"></span>
+                </div>
+                <label class="strictness" id="strictness-field">
+                    Ketelitian:
+                    <select id="strictness" autocomplete="off">
+                        <option value="loose" selected>Longgar</option>
+                        <option value="normal">Normal</option>
+                        <option value="strict">Ketat</option>
+                    </select>
+                </label>
+            </div>
+            <div class="tool-buttons" id="tool-buttons">
+                <button type="button" id="undo">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z" /></svg>
+                    <span class="tool-label">Hapus goresan</span>
+                </button>
+                <button type="button" id="restart">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z" /></svg>
+                    <span class="tool-label">Mulai ulang</span>
+                </button>
+                <button type="button" class="tool-primary" id="primary" hidden></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="quiz" id="quiz" aria-label="Kuis membaca" hidden></section>
+
+    <noscript><p class="prose">Papan tulis membutuhkan JavaScript. Nyalakan dulu di browsermu.</p></noscript>
+    @if (!Model.IsReviewed)
+    {
+        <p class="draft-note">Cara baca di pelajaran ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+    }
+</main>
+<script type="application/json" id="lesson-data">@Json.Serialize(Model)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/lessons/lesson-page.js" asp-append-version="true"></script>
+}

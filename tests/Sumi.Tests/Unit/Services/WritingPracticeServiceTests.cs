@@ -22,15 +22,9 @@ public class WritingPracticeServiceTests
         Service.CheckStroke(character, previous, stroke, Strictness.Normal, InputDevice.Touch);
 
     [Fact]
-    public void Describes_the_character_to_practise()
-    {
-        Assert.Equal(new PracticeCharacterDto("x", 2), Service.GetCharacter("x"));
-    }
-
-    [Fact]
     public void Unknown_character_gives_nothing()
     {
-        Assert.Null(Service.GetCharacter("?"));
+        Assert.Null(Service.GradeCharacter("?", [Across], Strictness.Normal, InputDevice.Touch));
         Assert.Null(Check([], Across, "?"));
     }
 
@@ -61,5 +55,26 @@ public class WritingPracticeServiceTests
         Assert.Equal(
             new StrokeCheckDto(StrokeStatus.ShapeMismatch, "Huruf ini hanya punya 2 goresan.", false),
             Check([Across, Down], Across));
+    }
+
+    [Fact]
+    public void Whole_character_passes_when_every_stroke_is_correct()
+    {
+        var result = Service.GradeCharacter("x", [Across, Down], Strictness.Normal, InputDevice.Touch)!;
+
+        Assert.True(result.Passed);
+        Assert.Equal([StrokeStatus.Correct, StrokeStatus.Correct], result.Strokes);
+        Assert.Empty(result.Messages);
+    }
+
+    [Fact]
+    public void Whole_character_reports_every_mistake_at_once()
+    {
+        var result = Service.GradeCharacter(
+            "x", [[.. Across.Reverse()], [.. Down.Reverse()]], Strictness.Normal, InputDevice.Touch)!;
+
+        Assert.False(result.Passed);
+        Assert.Equal([StrokeStatus.ReversedDirection, StrokeStatus.ReversedDirection], result.Strokes);
+        Assert.Equal(2, result.Messages.Count);
     }
 }

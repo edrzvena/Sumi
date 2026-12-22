@@ -17,4 +17,13 @@ public class WritingApiController(IWritingPracticeService practice) : Controller
             request.Character, request.PreviousStrokes, request.Stroke, request.Strictness, request.Device);
         return result is null ? NotFound() : result;
     }
+
+    [HttpPost("grade")]
+    [RequestSizeLimit(2 * 1024 * 1024)]
+    public ActionResult<CharacterCheckDto> Grade(GradeCharacterRequest request)
+    {
+        var result = practice.GradeCharacter(
+            request.Character, request.Strokes, request.Strictness, request.Device);
+        return result is null ? NotFound() : result;
+    }
 }

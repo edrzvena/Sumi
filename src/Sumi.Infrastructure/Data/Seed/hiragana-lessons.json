@@ -1,0 +1,114 @@
+{
+  "source": "Readings: Unicode character names and ICU Hiragana-Latin, in Hepburn spelling",
+  "status": "draft",
+  "lessons": [
+    {
+      "slug": "a",
+      "title": "Baris a",
+      "letters": [{"text": "あ", "sound": "a"}, {"text": "い", "sound": "i"}, {"text": "う", "sound": "u"}, {"text": "え", "sound": "e"}, {"text": "お", "sound": "o"}],
+      "quiz": [{"text": "あ", "sound": "a"}, {"text": "い", "sound": "i"}, {"text": "う", "sound": "u"}, {"text": "え", "sound": "e"}, {"text": "お", "sound": "o"}]
+    },
+    {
+      "slug": "ka",
+      "title": "Baris ka",
+      "letters": [{"text": "か", "sound": "ka"}, {"text": "き", "sound": "ki"}, {"text": "く", "sound": "ku"}, {"text": "け", "sound": "ke"}, {"text": "こ", "sound": "ko"}],
+      "quiz": [{"text": "か", "sound": "ka"}, {"text": "き", "sound": "ki"}, {"text": "く", "sound": "ku"}, {"text": "け", "sound": "ke"}, {"text": "こ", "sound": "ko"}]
+    },
+    {
+      "slug": "sa",
+      "title": "Baris sa",
+      "letters": [{"text": "さ", "sound": "sa"}, {"text": "し", "sound": "shi"}, {"text": "す", "sound": "su"}, {"text": "せ", "sound": "se"}, {"text": "そ", "sound": "so"}],
+      "quiz": [{"text": "さ", "sound": "sa"}, {"text": "し", "sound": "shi"}, {"text": "す", "sound": "su"}, {"text": "せ", "sound": "se"}, {"text": "そ", "sound": "so"}]
+    },
+    {
+      "slug": "ta",
+      "title": "Baris ta",
+      "letters": [{"text": "た", "sound": "ta"}, {"text": "ち", "sound": "chi"}, {"text": "つ", "sound": "tsu"}, {"text": "て", "sound": "te"}, {"text": "と", "sound": "to"}],
+      "quiz": [{"text": "た", "sound": "ta"}, {"text": "ち", "sound": "chi"}, {"text": "つ", "sound": "tsu"}, {"text": "て", "sound": "te"}, {"text": "と", "sound": "to"}]
+    },
+    {
+      "slug": "na",
+      "title": "Baris na",
+      "letters": [{"text": "な", "sound": "na"}, {"text": "に", "sound": "ni"}, {"text": "ぬ", "sound": "nu"}, {"text": "ね", "sound": "ne"}, {"text": "の", "sound": "no"}],
+      "quiz": [{"text": "な", "sound": "na"}, {"text": "に", "sound": "ni"}, {"text": "ぬ", "sound": "nu"}, {"text": "ね", "sound": "ne"}, {"text": "の", "sound": "no"}]
+    },
+    {
+      "slug": "ha",
+      "title": "Baris ha",
+      "letters": [{"text": "は", "sound": "ha"}, {"text": "ひ", "sound": "hi"}, {"text": "ふ", "sound": "fu"}, {"text": "へ", "sound": "he"}, {"text": "ほ", "sound": "ho"}],
+      "quiz": [{"text": "は", "sound": "ha"}, {"text": "ひ", "sound": "hi"}, {"text": "ふ", "sound": "fu"}, {"text": "へ", "sound": "he"}, {"text": "ほ", "sound": "ho"}]
+    },
+    {
+      "slug": "ma",
+      "title": "Baris ma",
+      "letters": [{"text": "ま", "sound": "ma"}, {"text": "み", "sound": "mi"}, {"text": "む", "sound": "mu"}, {"text": "め", "sound": "me"}, {"text": "も", "sound": "mo"}],
+      "quiz": [{"text": "ま", "sound": "ma"}, {"text": "み", "sound": "mi"}, {"text": "む", "sound": "mu"}, {"text": "め", "sound": "me"}, {"text": "も", "sound": "mo"}]
+    },
+    {
+      "slug": "ya",
+      "title": "Baris ya",
+      "letters": [{"text": "や", "sound": "ya"}, {"text": "ゆ", "sound": "yu"}, {"text": "よ", "sound": "yo"}],
+      "quiz": [{"text": "や", "sound": "ya"}, {"text": "ゆ", "sound": "yu"}, {"text": "よ", "sound": "yo"}]
+    },
+    {
+      "slug": "ra",
+      "title": "Baris ra",
+      "letters": [{"text": "ら", "sound": "ra"}, {"text": "り", "sound": "ri"}, {"text": "る", "sound": "ru"}, {"text": "れ", "sound": "re"}, {"text": "ろ", "sound": "ro"}],
+      "quiz": [{"text": "ら", "sound": "ra"}, {"text": "り", "sound": "ri"}, {"text": "る", "sound": "ru"}, {"text": "れ", "sound": "re"}, {"text": "ろ", "sound": "ro"}]
+    },
+    {
+      "slug": "wa",
+      "title": "Baris wa dan n",
+      "letters": [{"text": "わ", "sound": "wa"}, {"text": "を", "sound": "wo"}, {"text": "ん", "sound": "n"}],
+      "quiz": [{"text": "わ", "sound": "wa"}, {"text": "を", "sound": "wo"}, {"text": "ん", "sound": "n"}]
+    },
+    {
+      "slug": "ga",
+      "title": "Baris ga",
+      "letters": [{"text": "が", "sound": "ga"}, {"text": "ぎ", "sound": "gi"}, {"text": "ぐ", "sound": "gu"}, {"text": "げ", "sound": "ge"}, {"text": "ご", "sound": "go"}],
+      "quiz": [{"text": "が", "sound": "ga"}, {"text": "ぎ", "sound": "gi"}, {"text": "ぐ", "sound": "gu"}, {"text": "げ", "sound": "ge"}, {"text": "ご", "sound": "go"}]
+    },
+    {
+      "slug": "za",
+      "title": "Baris za",
+      "letters": [{"text": "ざ", "sound": "za"}, {"text": "じ", "sound": "ji"}, {"text": "ず", "sound": "zu"}, {"text": "ぜ", "sound": "ze"}, {"text": "ぞ", "sound": "zo"}],
+      "quiz": [{"text": "ざ", "sound": "za"}, {"text": "じ", "sound": "ji"}, {"text": "ず", "sound": "zu"}, {"text": "ぜ", "sound": "ze"}, {"text": "ぞ", "sound": "zo"}]
+    },
+    {
+      "slug": "da",
+      "title": "Baris da",
+      "letters": [{"text": "だ", "sound": "da"}, {"text": "ぢ", "sound": "ji"}, {"text": "づ", "sound": "zu"}, {"text": "で", "sound": "de"}, {"text": "ど", "sound": "do"}],
+      "quiz": [{"text": "だ", "sound": "da"}, {"text": "ぢ", "sound": "ji"}, {"text": "づ", "sound": "zu"}, {"text": "で", "sound": "de"}, {"text": "ど", "sound": "do"}]
+    },
+    {
+      "slug": "ba",
+      "title": "Baris ba",
+      "letters": [{"text": "ば", "sound": "ba"}, {"text": "び", "sound": "bi"}, {"text": "ぶ", "sound": "bu"}, {"text": "べ", "sound": "be"}, {"text": "ぼ", "sound": "bo"}],
+      "quiz": [{"text": "ば", "sound": "ba"}, {"text": "び", "sound": "bi"}, {"text": "ぶ", "sound": "bu"}, {"text": "べ", "sound": "be"}, {"text": "ぼ", "sound": "bo"}]
+    },
+    {
+      "slug": "pa",
+      "title": "Baris pa",
+      "letters": [{"text": "ぱ", "sound": "pa"}, {"text": "ぴ", "sound": "pi"}, {"text": "ぷ", "sound": "pu"}, {"text": "ぺ", "sound": "pe"}, {"text": "ぽ", "sound": "po"}],
+      "quiz": [{"text": "ぱ", "sound": "pa"}, {"text": "ぴ", "sound": "pi"}, {"text": "ぷ", "sound": "pu"}, {"text": "ぺ", "sound": "pe"}, {"text": "ぽ", "sound": "po"}]
+    },
+    {
+      "slug": "gabungan-1",
+      "title": "Bunyi gabungan 1",
+      "letters": [{"text": "ゃ", "sound": "ya kecil"}, {"text": "ゅ", "sound": "yu kecil"}, {"text": "ょ", "sound": "yo kecil"}],
+      "quiz": [{"text": "きゃ", "sound": "kya"}, {"text": "きゅ", "sound": "kyu"}, {"text": "きょ", "sound": "kyo"}, {"text": "しゃ", "sound": "sha"}, {"text": "しゅ", "sound": "shu"}, {"text": "しょ", "sound": "sho"}, {"text": "ちゃ", "sound": "cha"}, {"text": "ちゅ", "sound": "chu"}, {"text": "ちょ", "sound": "cho"}]
+    },
+    {
+      "slug": "gabungan-2",
+      "title": "Bunyi gabungan 2",
+      "letters": [{"text": "っ", "sound": "tsu kecil"}],
+      "quiz": [{"text": "にゃ", "sound": "nya"}, {"text": "にゅ", "sound": "nyu"}, {"text": "にょ", "sound": "nyo"}, {"text": "ひゃ", "sound": "hya"}, {"text": "ひゅ", "sound": "hyu"}, {"text": "ひょ", "sound": "hyo"}, {"text": "みゃ", "sound": "mya"}, {"text": "みゅ", "sound": "myu"}, {"text": "みょ", "sound": "myo"}, {"text": "りゃ", "sound": "rya"}, {"text": "りゅ", "sound": "ryu"}, {"text": "りょ", "sound": "ryo"}]
+    },
+    {
+      "slug": "gabungan-3",
+      "title": "Bunyi gabungan 3",
+      "letters": [],
+      "quiz": [{"text": "ぎゃ", "sound": "gya"}, {"text": "ぎゅ", "sound": "gyu"}, {"text": "ぎょ", "sound": "gyo"}, {"text": "じゃ", "sound": "ja"}, {"text": "じゅ", "sound": "ju"}, {"text": "じょ", "sound": "jo"}, {"text": "びゃ", "sound": "bya"}, {"text": "びゅ", "sound": "byu"}, {"text": "びょ", "sound": "byo"}, {"text": "ぴゃ", "sound": "pya"}, {"text": "ぴゅ", "sound": "pyu"}, {"text": "ぴょ", "sound": "pyo"}]
+    }
+  ]
+}
