@@ -65,3 +65,10 @@ test('damaged or blocked storage never breaks the page', () => {
   blocked.add([{ item: 'あ', kind: 'write' }], at(1));
   assert.equal(blocked.due(at(1)).length, 1);
 });
+
+test('items that need sound are left out in silence but stay due', () => {
+  const deck = new ReviewDeck(memoryStorage());
+  deck.add([{ item: 'あ', kind: 'read' }, { item: 'あ', kind: 'listen' }], at(1));
+  assert.deepEqual(deck.due(at(1), { canHear: false }).map(({ kind }) => kind), ['read']);
+  assert.equal(deck.due(at(1)).length, 2);
+});

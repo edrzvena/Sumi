@@ -17,7 +17,7 @@ public sealed class ReviewService : IReviewService
     private readonly TimeProvider _time;
     private readonly Dictionary<string, Taught> _taught;
     private readonly ILookup<(string Script, string Sound), Taught> _bySound;
-    private readonly IReadOnlyList<string> _sounds;
+    private readonly IReadOnlyList<ReadingDto> _readings;
 
     public ReviewService(
         ILessonRepository lessons,
@@ -37,7 +37,7 @@ public sealed class ReviewService : IReviewService
             .DistinctBy(t => t.Text)
             .ToDictionary(t => t.Text);
         _bySound = _taught.Values.ToLookup(t => (t.Script, t.Sound));
-        _sounds = lessons.GetAll().SelectMany(l => l.Quiz).Select(q => q.Sound).Distinct().ToList();
+        _readings = lessons.GetAll().SelectMany(l => l.Quiz).Distinct().Select(q => new ReadingDto(q.Text, q.Sound)).ToList();
     }
 
     public bool IsKnown(string item) => _taught.ContainsKey(item);
@@ -59,7 +59,7 @@ public sealed class ReviewService : IReviewService
 
     public ReviewCardsDto GetCards(IReadOnlyList<string> items) => new(
         items.Select(i => _taught.GetValueOrDefault(i)).OfType<Taught>().Select(ToCard).ToList(),
-        _sounds);
+        _readings);
 
     private ReviewCardDto ToCard(Taught taught) => new(
         taught.Text,

@@ -1,5 +1,8 @@
 import { ReviewDeck } from '../reviews/review-deck.js';
 import { schedule } from '../reviews/schedule.js';
+import { hasOwnSound, Speech } from '../speech.js';
+import { Settings } from '../today/settings.js';
+import { trackStudyTime } from '../today/study-log.js';
 import { WritingBoard } from '../writing/board.js';
 import { ExamplePlayer } from '../writing/example-player.js';
 import { ManualSession } from '../writing/manual-session.js';
@@ -26,9 +29,12 @@ const lesson = JSON.parse(byId('lesson-data').textContent);
 const storage = deviceStorage();
 const progress = new Progress(storage);
 const deck = new ReviewDeck(storage);
+const speech = new Speech();
+const { isSilent } = new Settings(storage);
 const strictness = byId('strictness');
 const player = new ExamplePlayer();
 
+let canHear = false;
 let letterIndex = 0;
 let mode = 'trace';
 let session = null;
@@ -47,9 +53,12 @@ const board = new WritingBoard(byId('board'), {
 
 const quizView = new QuizView(byId('quiz'), {
   lesson,
+  speak,
   onPassed: (missed) => {
     progress.markQuizPassed(lesson.slug);
-    startReviewing('read', lesson.quiz.map(({ text }) => text), missed.map(({ text }) => text));
+    const texts = lesson.quiz.map(({ text }) => text);
+    startReviewing('read', texts, missed.map(({ text }) => text));
+    if (canHear) startReviewing('listen', texts);
     renderSteps('quiz');
   },
   summaryAction: () => {
@@ -66,6 +75,10 @@ const quizView = new QuizView(byId('quiz'), {
       : { label: 'Lihat daftar pelajaran', href: root.dataset.lessonsUrl };
   },
 });
+
+function speak(text) {
+  if (!isSilent) speech.speak(text);
+}
 
 // Moving around
 
@@ -205,6 +218,7 @@ function render() {
   const { sound, strokes } = letter();
   byId('prompt-instruction').textContent = INSTRUCTIONS[mode];
   byId('prompt-sound').textContent = sound;
+  byId('listen').hidden = isSilent || !canHear || !hasOwnSound(letter().character);
   byId('prompt-count').textContent = `${strokes.length} goresan`;
 
   // Tracing is always graded loosely.
@@ -400,6 +414,7 @@ byId('steps').addEventListener('click', ({ target }) => {
 byId('modes').addEventListener('click', ({ target }) => {
   if (target.dataset.mode) openMode(target.dataset.mode);
 });
+byId('listen').addEventListener('click', () => speak(letter().character));
 byId('example').addEventListener('click', () => playExample(letter().strokes));
 byId('replay').addEventListener('click', () => {
   const { strokeNumber } = session.outcome;
@@ -422,6 +437,12 @@ strictness.addEventListener('change', () => {
     // The choice then only lasts until the page is closed.
   }
 });
+
+speech.ready().then((isReady) => {
+  canHear = isReady;
+  if (session) render();
+});
+trackStudyTime(storage);
 
 const firstUnwritten = lesson.letters.findIndex(({ character }) => !progress.isWritten(character));
 if (firstUnwritten >= 0) openLetter(firstUnwritten);

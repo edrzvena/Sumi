@@ -29,6 +29,7 @@ public class ReviewServiceTests
     {
         Assert.Equal(Stability(mistake: true), Stability(mistake: true, seconds: 1));
         Assert.Equal(Stability(ReviewKind.Read), Stability(ReviewKind.Read, seconds: 1));
+        Assert.Equal(Stability(ReviewKind.Listen), Stability(ReviewKind.Listen, seconds: 1));
     }
 
     [Fact]

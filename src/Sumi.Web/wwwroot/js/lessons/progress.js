@@ -3,7 +3,7 @@ const KEY = 'sumi.progress.v1';
 /** Learning progress kept on this device. */
 export class Progress {
   #storage;
-  #data = { written: [], quizzes: [] };
+  #data = { written: [], quizzes: [], guides: [] };
 
   constructor(storage) {
     this.#storage = storage;
@@ -18,13 +18,18 @@ export class Progress {
     return this.#data.quizzes.includes(slug);
   }
 
+  /** @param name 'intro' or 'typing' */
+  isGuideFinished(name) {
+    return this.#data.guides.includes(name);
+  }
+
   /** @param {{slug: string, letters: string[]}} lesson */
   isLessonFinished({ slug, letters }) {
     return this.isQuizPassed(slug) && letters.every((letter) => this.isWritten(letter));
   }
 
   get isEmpty() {
-    return this.#data.written.length === 0 && this.#data.quizzes.length === 0;
+    return Object.values(this.#data).every((list) => list.length === 0);
   }
 
   markWritten(character) {
@@ -33,6 +38,10 @@ export class Progress {
 
   markQuizPassed(slug) {
     this.#add('quizzes', slug);
+  }
+
+  markGuideFinished(name) {
+    this.#add('guides', name);
   }
 
   #add(list, value) {
@@ -54,7 +63,7 @@ export class Progress {
     } catch {
       // Unreadable progress counts as none.
     }
-    for (const list of ['written', 'quizzes']) {
+    for (const list of Object.keys(this.#data)) {
       const values = Array.isArray(stored?.[list]) ? stored[list] : [];
       this.#data[list] = [...new Set([...this.#data[list], ...values])];
     }

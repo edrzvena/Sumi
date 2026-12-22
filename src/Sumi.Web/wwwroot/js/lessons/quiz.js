@@ -1,21 +1,27 @@
 const CHOICES = 4;
 
-/** Reading quiz: shows Japanese text and asks for its sound. Missed items come back at the end. */
+/**
+ * Multiple choice over readings `{ text, sound }`. By default it shows Japanese text and asks for its
+ * sound; with `ask: 'text'` it is the other way around. Missed items come back at the end.
+ */
 export class Quiz {
   current = null; // { text, sound, choices }
   missed = [];
   doneCount = 0;
 
   #items;
-  #knownSounds;
+  #known;
+  #ask;
   #queue;
   #answered = false;
 
-  constructor({ items, knownSounds }) {
+  /** @param known readings that wrong choices may be taken from */
+  constructor({ items, knownSounds = [], known = knownSounds.map((sound) => ({ sound })), ask = 'sound' }) {
     this.#items = items;
-    this.#knownSounds = knownSounds;
+    this.#known = known;
+    this.#ask = ask;
     this.#queue = shuffle(items);
-    this.#ask();
+    this.#showNext();
   }
 
   get isFinished() {
@@ -26,9 +32,14 @@ export class Quiz {
     return this.#items.length;
   }
 
-  /** Returns whether the sound is right. Only the first answer to a question counts. */
-  answer(sound) {
-    const isRight = sound === this.current.sound;
+  /** What the right choice is. */
+  get rightAnswer() {
+    return this.current[this.#ask];
+  }
+
+  /** Returns whether the choice is right. Only the first answer to a question counts. */
+  answer(choice) {
+    const isRight = choice === this.rightAnswer;
     if (this.#answered) return isRight;
     this.#answered = true;
 
@@ -43,22 +54,26 @@ export class Quiz {
   }
 
   next() {
-    this.#ask();
+    this.#showNext();
   }
 
-  #ask() {
+  #showNext() {
     this.#answered = false;
     const item = this.#queue[0];
-    this.current = item ? { ...item, choices: this.#choicesFor(item.sound) } : null;
+    this.current = item ? { ...item, choices: this.#choicesFor(item) } : null;
   }
 
-  /** Prefers sounds from this lesson, then fills up with earlier ones. */
-  #choicesFor(sound) {
-    const own = shuffle(this.#items.map((i) => i.sound));
-    const others = new Set([...own, ...shuffle(this.#knownSounds)]);
-    others.delete(sound);
-    return shuffle([sound, ...[...others].slice(0, CHOICES - 1)]);
+  /** Prefers the items of this quiz, then fills up with other known ones. */
+  #choicesFor(item) {
+    const isUsable = (other) => other.sound !== item.sound
+      && (this.#ask === 'sound' || isKatakana(other.text) === isKatakana(item.text));
+    const others = new Set([...shuffle(this.#items), ...shuffle(this.#known)].filter(isUsable).map((r) => r[this.#ask]));
+    return shuffle([item[this.#ask], ...[...others].slice(0, CHOICES - 1)]);
   }
+}
+
+function isKatakana(text) {
+  return /[ァ-ヺ]/.test(text);
 }
 
 function shuffle(values) {

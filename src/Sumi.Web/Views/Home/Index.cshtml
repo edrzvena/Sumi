@@ -2,7 +2,27 @@
     Layout = "_SumiLayout";
     ViewData["Title"] = "Belajar menulis huruf Jepang";
 }
-<main class="home">
+<main class="home today" id="today" hidden data-lessons-url="@Url.Action("Index", "Lessons")" data-review-url="@Url.Action("Index", "Review")">
+    <h1>Hari ini</h1>
+    <div class="track" id="today-track" aria-hidden="true"><div class="track-fill" id="today-fill"></div></div>
+    <p class="today-status" id="today-minutes"></p>
+    <p class="today-status" id="today-streak"></p>
+    <a class="button-primary" id="continue"></a>
+    <a class="today-link" id="all-lessons" asp-controller="Lessons" asp-action="Index">Lihat semua pelajaran</a>
+
+    <fieldset class="targets" id="targets">
+        <legend>Target harian</legend>
+        <label><input type="radio" name="target" value="5" /> <span>Santai<small>5 menit</small></span></label>
+        <label><input type="radio" name="target" value="10" /> <span>Biasa<small>10 menit</small></span></label>
+        <label><input type="radio" name="target" value="20" /> <span>Serius<small>20 menit</small></span></label>
+    </fieldset>
+    <label class="switch-row">
+        <span>Mode tanpa suara<small>Latihan mendengar ditunda, tidak hilang.</small></span>
+        <input type="checkbox" id="silent" />
+    </label>
+    <p class="lessons-note">Progresmu disimpan di perangkat ini.</p>
+</main>
+<main class="home" id="landing">
     <div class="home-copy">
         <h1>Bisa menulis huruf Jepang dengan benar, mulai dari nol.</h1>
         <p>Kamu menulis sendiri dengan jari atau mouse. Urutan, arah, dan bentuk tiap goresan langsung dicek.</p>
@@ -18,13 +38,11 @@
         <p>Huruf pertamamu <span class="kana" lang="ja">あ</span> a</p>
     </div>
     <div class="home-actions">
-        <a class="button-primary" id="start" asp-controller="Lessons" asp-action="Write"
-           data-returning-href="@Url.Action("Index", "Lessons")"
-           data-review-href="@Url.Action("Index", "Review")">Coba tulis huruf pertamamu</a>
-        <p id="start-note">Tanpa daftar dulu. Kurang dari dua menit.</p>
+        <a class="button-primary" asp-controller="Lessons" asp-action="Write">Coba tulis huruf pertamamu</a>
+        <p>Tanpa daftar dulu. Kurang dari dua menit.</p>
     </div>
 </main>
 
 @section Scripts {
-    <script type="module" src="~/js/lessons/home-page.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/today/home-page.js" asp-append-version="true"></script>
 }

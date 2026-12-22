@@ -43,16 +43,16 @@ export class ReviewDeck {
     this.#save();
   }
 
-  /** Items due today, most overdue first. */
-  due(now = new Date()) {
+  /** Items due today, most overdue first. Without sound, items that must be heard are left out but stay due. */
+  due(now = new Date(), { canHear = true } = {}) {
     const tomorrow = startOfTomorrow(now);
-    return this.#sorted().filter(({ dueAt }) => new Date(dueAt) < tomorrow);
+    return this.#sorted().filter(({ dueAt, kind }) => new Date(dueAt) < tomorrow && (canHear || kind !== 'listen'));
   }
 
   /** Items that are not due yet, soonest first. */
-  upcoming(now = new Date()) {
+  upcoming(now = new Date(), { canHear = true } = {}) {
     const tomorrow = startOfTomorrow(now);
-    return this.#sorted().filter(({ dueAt }) => new Date(dueAt) >= tomorrow);
+    return this.#sorted().filter(({ dueAt, kind }) => new Date(dueAt) >= tomorrow && (canHear || kind !== 'listen'));
   }
 
   #sorted() {

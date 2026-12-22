@@ -1,0 +1,48 @@
+@model ReviewCardDto
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = "Tulisan dan bunyi bahasa Jepang";
+}
+<main class="prose">
+    <h1>Tulisan dan bunyi bahasa Jepang</h1>
+
+    <h2>Tiga jenis tulisan, dipakai bersamaan</h2>
+    <p>Bahasa Jepang memakai tiga jenis tulisan sekaligus. Kamu mulai dari hiragana, lalu katakana, baru kanji.</p>
+    <ul class="guide-example">
+        <li><span class="kana" lang="ja">すし</span><strong>Hiragana</strong> untuk kata asli Jepang. Ini sushi.</li>
+        <li><span class="kana" lang="ja">コーヒー</span><strong>Katakana</strong> untuk kata serapan. Ini kopi.</li>
+        <li><span class="kana" lang="ja">入口</span><strong>Kanji</strong> membawa arti. Ini pintu masuk.</li>
+    </ul>
+
+    <h2>Satu huruf, satu bunyi</h2>
+    <p>
+        Hiragana dan katakana mewakili bunyi, bukan huruf satuan: <span class="kana" lang="ja">か</span> langsung dibaca ka.
+        Di web ini bunyinya ditulis dengan huruf latin ejaan Hepburn, ejaan yang juga dipakai di banyak buku pelajaran.
+    </p>
+    <p>
+        Vokal a, i, u, e, o dibaca hampir seperti bahasa Indonesia. Ejaan sh mirip sy pada kata syarat, dan ch mirip c pada kata cari.
+        Garis di atas vokal berarti bunyinya dipanjangkan, seperti Tōkyō. Huruf dobel berarti ditahan sebentar, seperti kippu.
+    </p>
+
+    <h2>Urutan dan arah goresan</h2>
+    <p>
+        Setiap huruf punya urutan dan arah goresan. Umumnya dari atas ke bawah dan dari kiri ke kanan, tapi ada pengecualiannya.
+        Jadi ikuti animasi tiap huruf. Angkanya menunjukkan urutan, dan letaknya menunjukkan titik mulai.
+    </p>
+    <svg class="hand-glyph" viewBox="0 0 109 109" id="stroke-example" role="img" aria-label="Huruf a dengan nomor goresan"></svg>
+    <p>Urutan yang benar membuat bentuk huruf lebih rapi, dan kebiasaan yang salah susah diperbaiki belakangan.</p>
+
+    <h2>Huruf cetak bisa berbeda dari tulisan tangan</h2>
+    <p>
+        Goresan bawah <span class="kana" lang="ja">き</span> dan <span class="kana" lang="ja">さ</span> menyambung di banyak huruf cetak,
+        padahal biasanya terpisah saat ditulis tangan. Kamu belajar bentuk tulisan tangannya.
+    </p>
+
+    <a class="button-primary" id="finish" asp-controller="Lessons" asp-action="Write">Mulai menulis</a>
+    <p class="lessons-note">Penjelasan ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+</main>
+<script type="application/json" id="stroke-data">@Json.Serialize(Model)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/guides/intro-page.js" asp-append-version="true"></script>
+}

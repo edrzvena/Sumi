@@ -12,6 +12,19 @@
     </a>
     <a class="button-primary" id="continue" asp-action="Lesson" asp-route-slug="@first.Slug">Mulai dari @first.Title.ToLowerInvariant()</a>
 
+    <section class="stage" aria-labelledby="stage-0-title">
+        <h2 id="stage-0-title">Kenalan dulu</h2>
+        <ol class="lesson-list">
+            <li>
+                <a class="lesson-row" asp-controller="Guides" asp-action="Intro" data-guide="intro">
+                    <span>
+                        <span class="lesson-title">Tulisan dan bunyi bahasa Jepang</span>
+                        <span class="lesson-state">Bacaan singkat</span>
+                    </span>
+                </a>
+            </li>
+        </ol>
+    </section>
     @foreach (var stage in Model)
     {
         <section class="stage" id="stage-@stage.Order" aria-labelledby="stage-@stage.Order-title" data-title="@stage.Title">
@@ -32,6 +45,17 @@
                                 <span class="lesson-state">@(lesson.Letters.Count > 0 ? $"{lesson.Letters.Count} huruf dan kuis" : "Kuis membaca")</span>
                             </span>
                             <span class="kana" lang="ja">@string.Join(" ", preview.Select(l => l.Text))</span>
+                        </a>
+                    </li>
+                }
+                @if (stage.Order == 1)
+                {
+                    <li>
+                        <a class="lesson-row" asp-controller="Guides" asp-action="Typing" data-guide="typing">
+                            <span>
+                                <span class="lesson-title">Mengetik huruf Jepang</span>
+                                <span class="lesson-state">Di HP dan laptopmu sendiri</span>
+                            </span>
                         </a>
                     </li>
                 }

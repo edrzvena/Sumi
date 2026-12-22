@@ -40,7 +40,7 @@ public class ReviewWebTests(TestWebApplicationFactory factory) : IClassFixture<T
         var cards = await _client.GetFromJsonAsync<JsonElement>("/api/reviews/cards?items=あ&items=きゃ");
 
         Assert.Equal(2, cards.GetProperty("cards").GetArrayLength());
-        Assert.Contains("kya", cards.GetProperty("sounds").EnumerateArray().Select(s => s.GetString()));
+        Assert.Contains("kya", cards.GetProperty("readings").EnumerateArray().Select(r => r.GetProperty("sound").GetString()));
         Assert.Contains("data-schedule-url=\"/api/reviews\"", await _client.GetStringAsync("/review"));
     }
 

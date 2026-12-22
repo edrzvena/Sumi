@@ -57,3 +57,18 @@ test('progress counts items answered right', () => {
   quiz.answer(quiz.current.sound);
   assert.equal(quiz.doneCount, 1);
 });
+
+test('listening asks for the letter and never offers two that sound the same', () => {
+  const readings = [
+    { text: 'じ', sound: 'ji' }, { text: 'ぢ', sound: 'ji' }, { text: 'か', sound: 'ka' }, { text: 'き', sound: 'ki' }, { text: 'く', sound: 'ku' },
+  ];
+  for (let i = 0; i < 50; i++) {
+    const quiz = new Quiz({ items: [readings[0]], known: readings, ask: 'text' });
+    const { choices } = quiz.current;
+    assert.equal(choices.length, 4);
+    assert.ok(choices.includes('じ') && !choices.includes('ぢ'));
+    assert.equal(quiz.answer('か'), false);
+  }
+  const quiz = new Quiz({ items: [readings[0]], known: readings, ask: 'text' });
+  assert.equal(quiz.answer('じ'), true);
+});

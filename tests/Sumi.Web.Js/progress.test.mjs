@@ -48,3 +48,10 @@ test('damaged or blocked storage never breaks the page', () => {
   blocked.markWritten('あ');
   assert.equal(blocked.isWritten('あ'), true);
 });
+
+test('remembers guides that were read', () => {
+  const storage = memoryStorage({ 'sumi.progress.v1': '{"written":["あ"],"quizzes":[]}' });
+  new Progress(storage).markGuideFinished('intro');
+  const later = new Progress(storage);
+  assert.deepEqual([later.isGuideFinished('intro'), later.isGuideFinished('typing'), later.isWritten('あ')], [true, false, true]);
+});

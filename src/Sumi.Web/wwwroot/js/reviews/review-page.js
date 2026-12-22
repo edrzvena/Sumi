@@ -1,5 +1,8 @@
 import { deviceStorage } from '../lessons/device-storage.js';
 import { QuizView } from '../lessons/quiz-view.js';
+import { Speech } from '../speech.js';
+import { Settings } from '../today/settings.js';
+import { trackStudyTime } from '../today/study-log.js';
 import { WritingBoard } from '../writing/board.js';
 import { ExamplePlayer } from '../writing/example-player.js';
 import { ManualSession } from '../writing/manual-session.js';
@@ -15,10 +18,12 @@ const maxItems = Number(root.dataset.maxItems);
 const storage = deviceStorage();
 const deck = new ReviewDeck(storage);
 const player = new ExamplePlayer();
+const speech = new Speech();
+let canHear = false;
 
 let writing = []; // cards still to write; the first one is on screen
-let reading = [];
-let sounds = [];
+let quizzes = []; // { ask, cards } for the multiple choice that follows
+let readings = [];
 let total = 0;
 let doneCount = 0;
 let missed = [];
@@ -61,9 +66,11 @@ async function start(entries) {
   const cards = new Map(response.cards.map((card) => [card.item, card]));
   const known = chosen.filter(({ item }) => cards.has(item)).map((entry) => ({ ...cards.get(entry.item), ...entry }));
   writing = known.filter(({ kind, strokes }) => kind === 'write' && strokes.length > 0);
-  reading = known.filter(({ kind }) => kind === 'read');
-  sounds = response.sounds;
-  total = writing.length + reading.length;
+  quizzes = [['read', 'sound'], ['listen', 'text']]
+    .map(([wanted, ask]) => ({ ask, cards: known.filter(({ kind }) => kind === wanted) }))
+    .filter(({ cards: own }) => own.length > 0);
+  readings = response.readings;
+  total = writing.length + quizzes.reduce((sum, { cards: own }) => sum + own.length, 0);
   doneCount = 0;
   missed = [];
   unsavedCount = 0;
@@ -73,9 +80,9 @@ async function start(entries) {
 function next() {
   stopExample();
   byId('count').textContent = `${doneCount} dari ${total} selesai`;
-  show(writing.length > 0 ? 'writing' : reading.length > 0 ? 'reading' : 'summary');
+  show(writing.length > 0 ? 'writing' : quizzes.length > 0 ? 'quiz' : 'summary');
   if (writing.length > 0) openCard();
-  else if (reading.length > 0) openReading();
+  else if (quizzes.length > 0) openQuiz();
   else {
     showSummary('Menyimpan jadwal…', '');
     byId('early').hidden = true;
@@ -119,9 +126,9 @@ function showSummary(title, text) {
   }));
 
   const now = new Date();
-  const [label, entries] = deck.due(now).length > 0 && unsavedCount === 0
-    ? ['Ulangi lagi yang tersisa', () => deck.due()]
-    : ['Ulangi lebih awal dari jadwal', () => deck.upcoming()];
+  const [label, entries] = deck.due(now, { canHear }).length > 0 && unsavedCount === 0
+    ? ['Ulangi lagi yang tersisa', () => deck.due(new Date(), { canHear })]
+    : ['Ulangi lebih awal dari jadwal', () => deck.upcoming(new Date(), { canHear })];
   byId('early').textContent = label;
   byId('early').onclick = () => start(entries());
   byId('early').hidden = entries().length === 0;
@@ -129,17 +136,18 @@ function showSummary(title, text) {
 }
 
 function show(id) {
-  for (const section of ['writing', 'reading', 'summary']) byId(section).hidden = section !== id;
+  for (const section of ['writing', 'quiz', 'summary']) byId(section).hidden = section !== id;
 }
 
-// Reading
+// Reading and listening
 
-function openReading() {
-  const cards = reading;
-  const view = new QuizView(byId('reading'), {
-    lesson: { quiz: cards.map(({ item, sound }) => ({ text: item, sound })), knownSounds: sounds },
+function openQuiz() {
+  const { ask, cards } = quizzes.shift();
+  const view = new QuizView(byId('quiz'), {
+    ask,
+    speak: canHear ? (text) => speech.speak(text) : undefined,
+    lesson: { quiz: cards.map(({ item, sound }) => ({ text: item, sound })), known: readings },
     onPassed: (wrong) => {
-      reading = [];
       save(cards.map(({ item, kind, memory, sound }) => ({
         item, kind, memory, sound, passed: true, hadMistake: wrong.some(({ text }) => text === item), seconds: null,
       })));
@@ -327,4 +335,10 @@ for (const action of ['undo', 'restart']) {
   });
 }
 
-start(deck.due());
+trackStudyTime(storage);
+const findingVoice = new Settings(storage).isSilent
+  ? Promise.resolve()
+  : speech.ready().then((isReady) => { canHear = isReady; });
+// Only worth waiting for when there is something to listen to.
+if ([...deck.due(), ...deck.upcoming()].some(({ kind }) => kind === 'listen')) await findingVoice;
+start(deck.due(new Date(), { canHear }));

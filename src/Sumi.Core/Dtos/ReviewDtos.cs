@@ -13,8 +13,8 @@ public sealed record ReviewResultDto(
 
 public sealed record ScheduledReviewDto(string Item, ReviewKind Kind, MemoryDto Memory, DateTimeOffset DueAt);
 
-/// <param name="Sounds">Sounds to choose from when reading.</param>
-public sealed record ReviewCardsDto(IReadOnlyList<ReviewCardDto> Cards, IReadOnlyList<string> Sounds);
+/// <param name="Readings">Everything the lessons quiz, to take wrong choices from.</param>
+public sealed record ReviewCardsDto(IReadOnlyList<ReviewCardDto> Cards, IReadOnlyList<ReadingDto> Readings);
 
 /// <param name="Hint">Tells apart letters that share a sound, in Indonesian; null when the sound is enough.</param>
 /// <param name="Strokes">Empty for combinations of letters, which are only read.</param>

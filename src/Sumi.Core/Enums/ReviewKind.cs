@@ -7,4 +7,7 @@ public enum ReviewKind
 
     /// <summary>Recognise the character and choose its sound.</summary>
     Read,
+
+    /// <summary>Hear the sound and choose the character. Needs audio.</summary>
+    Listen,
 }

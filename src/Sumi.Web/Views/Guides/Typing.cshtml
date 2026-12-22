@@ -1,0 +1,45 @@
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = "Mengetik huruf Jepang";
+}
+<main class="prose">
+    <h1>Mengetik huruf Jepang</h1>
+    <p>Kamu tidak perlu keyboard khusus. Ketik bunyinya dengan huruf latin, lalu keyboard mengubahnya menjadi hiragana.</p>
+
+    <form id="typing" autocomplete="off">
+        <h2 id="typing-count"></h2>
+        <p class="quiz-glyph kana typing-target" id="typing-target" lang="ja"></p>
+        <label for="typing-input" id="typing-hint"></label>
+        <input class="typing-input" id="typing-input" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="typing-output" />
+        <p class="typing-output" id="typing-output" role="status"></p>
+        <button type="submit" class="button-primary" id="typing-next" hidden></button>
+    </form>
+    <section id="typing-finished" hidden>
+        <h2 id="typing-finished-title" tabindex="-1">Kamu sudah bisa mengetik hiragana.</h2>
+        <p>Sekarang pasang keyboard Jepang di perangkatmu, lalu coba di aplikasi apa saja.</p>
+        <a class="button-primary" asp-controller="Lessons" asp-action="Index">Lanjut ke pelajaran</a>
+    </section>
+
+    <h2>Pasang di perangkatmu</h2>
+    <details>
+        <summary>Android dengan Gboard</summary>
+        <p>Buka setelan Gboard, pilih Bahasa, lalu Tambahkan keyboard. Pilih bahasa Jepang dan tata letak QWERTY, lalu Selesai.</p>
+    </details>
+    <details>
+        <summary>iPhone</summary>
+        <p>Buka Pengaturan, Umum, Papan Ketik, lalu Papan Ketik lagi. Tambahkan papan ketik bahasa Jepang dan pilih Romaji.</p>
+    </details>
+    <details>
+        <summary>Windows</summary>
+        <p>Buka Settings, Time &amp; language, lalu Language &amp; region. Tambahkan bahasa Jepang, lalu pindah bahasa saat ingin mengetik.</p>
+    </details>
+    <details>
+        <summary>Mac</summary>
+        <p>Buka System Settings, Keyboard, lalu Edit di bagian Text Input. Tekan tambah, pilih Japanese, lalu Japanese - Romaji.</p>
+    </details>
+    <p class="lessons-note">Nama menu bisa sedikit berbeda tergantung versi dan bahasa perangkatmu.</p>
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/typing/typing-page.js" asp-append-version="true"></script>
+}

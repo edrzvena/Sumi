@@ -6,17 +6,23 @@ export class QuizView {
   #lesson;
   #onPassed;
   #summaryAction;
+  #ask;
+  #speak;
   #quiz = null;
 
   /**
    * @param onPassed called with the items that were missed at least once
    * @param summaryAction returns `{ note, label, href | onClick }` for the summary; without it none is shown
+   * @param ask 'sound' to read, 'text' to listen
+   * @param speak plays Japanese text; without it the quiz is silent
    */
-  constructor(root, { lesson, onPassed, summaryAction }) {
+  constructor(root, { lesson, onPassed, summaryAction, ask = 'sound', speak = () => {} }) {
     this.#root = root;
     this.#lesson = lesson;
     this.#onPassed = onPassed;
     this.#summaryAction = summaryAction;
+    this.#ask = ask;
+    this.#speak = speak;
   }
 
   open() {
@@ -30,13 +36,14 @@ export class QuizView {
 
   /** Goes straight to the questions. */
   start() {
-    this.#quiz = new Quiz({ items: this.#lesson.quiz, knownSounds: this.#lesson.knownSounds });
+    this.#quiz = new Quiz({ items: this.#lesson.quiz, knownSounds: this.#lesson.knownSounds, known: this.#lesson.known, ask: this.#ask });
     this.#question();
   }
 
   #question() {
-    const { current, doneCount, total } = this.#quiz;
-    const heading = element('h2', { textContent: 'Bagaimana bunyinya?', tabIndex: -1 });
+    const { current, doneCount, total, rightAnswer } = this.#quiz;
+    const isListening = this.#ask === 'text';
+    const heading = element('h2', { textContent: isListening ? 'Huruf mana yang kamu dengar?' : 'Bagaimana bunyinya?', tabIndex: -1 });
     const result = element('p', { className: 'quiz-result' });
     result.setAttribute('role', 'status');
     const next = element('button', {
@@ -51,19 +58,21 @@ export class QuizView {
       },
     });
 
-    const choices = current.choices.map((sound) => element('button', {
+    const choices = current.choices.map((option) => element('button', {
       type: 'button',
-      textContent: sound,
+      textContent: option,
+      ...(isListening ? { className: 'kana', lang: 'ja' } : {}),
       onclick: (event) => {
-        const isRight = this.#quiz.answer(sound);
+        const isRight = this.#quiz.answer(option);
         for (const choice of choices) {
           choice.disabled = true;
-          if (choice.textContent === current.sound) choice.dataset.state = 'right';
+          if (choice.textContent === rightAnswer) choice.dataset.state = 'right';
         }
         if (!isRight) event.currentTarget.dataset.state = 'wrong';
         result.replaceChildren(
           isRight ? 'Benar.' : 'Belum tepat. ', ...(isRight ? [] : [kana(current.text), ` dibaca ${current.sound}. Nanti muncul lagi.`]),
         );
+        if (!isListening) this.#speak(current.text);
         next.hidden = false;
         next.focus();
       },
@@ -72,12 +81,15 @@ export class QuizView {
     this.#show(
       element('p', { className: 'quiz-count', textContent: `${doneCount} dari ${total} benar` }),
       heading,
-      element('p', { className: 'quiz-glyph kana', lang: 'ja', textContent: current.text }),
+      isListening
+        ? element('button', { type: 'button', className: 'quiz-glyph quiz-play', textContent: 'Putar lagi', onclick: () => this.#speak(current.text) })
+        : element('p', { className: 'quiz-glyph kana', lang: 'ja', textContent: current.text }),
       element('div', { className: 'quiz-choices' }, choices),
       result,
       next,
     );
     heading.focus();
+    if (isListening) this.#speak(current.text);
   }
 
   #summary() {

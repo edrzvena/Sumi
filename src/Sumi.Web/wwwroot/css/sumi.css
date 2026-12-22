@@ -203,6 +203,8 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .prompt-instruction { color: var(--color-text-secondary); font-size: 0.875rem; }
 .prompt-row { display: flex; align-items: baseline; gap: 10px; }
 .prompt-sound { font: 600 2.5rem/1.1 var(--font-display); letter-spacing: -1px; }
+.prompt-actions { display: flex; flex: none; gap: 8px; }
+.icon-pill svg { width: 20px; height: 20px; fill: currentColor; }
 .pill {
   flex: none;
   min-height: 44px;
@@ -214,6 +216,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   font: 500 0.875rem var(--font-ui);
   cursor: pointer;
 }
+.icon-pill { display: grid; place-items: center; width: 44px; padding: 0; }
 .prompt-count { color: var(--color-text-secondary); font-size: 0.875rem; font-weight: 400; }
 
 .board {
@@ -399,6 +402,69 @@ a { color: inherit; text-underline-offset: 0.2em; }
   text-decoration: none;
 }
 .review-due { color: var(--color-seal-red); font-weight: 700; font-size: 0.9375rem; }
+
+.quiz-play { width: 100%; border: 0; color: inherit; font: 700 1.125rem var(--font-ui); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.quiz-choices .kana { font: 600 1.75rem var(--font-practice); }
+
+/* Today */
+
+.today h1 { font: 700 2.125rem/1.25 var(--font-display); }
+.today .button-primary { margin-top: 20px; }
+.today-status { margin-top: 8px; font-variant-numeric: tabular-nums; }
+.today-link { align-self: center; padding: 12px; }
+.targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 0; padding: 0; border: 0; }
+.targets legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.targets input { position: absolute; opacity: 0; }
+.targets span {
+  display: grid;
+  place-content: center;
+  min-height: 64px;
+  border: 1px solid var(--color-board-guide);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  text-align: center;
+  cursor: pointer;
+}
+.targets input:checked + span { border: 2px solid var(--color-text-primary); font-weight: 700; }
+.targets input:focus-visible + span { outline: 2px solid var(--color-text-primary); outline-offset: 2px; }
+.today small { display: block; color: var(--color-text-secondary); font-size: 0.8125rem; font-weight: 400; }
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  margin-top: 16px;
+  border: solid var(--color-board-guide);
+  border-width: 1px 0;
+  cursor: pointer;
+}
+.switch-row input { width: 24px; height: 24px; accent-color: var(--color-text-primary); }
+.today .lessons-note { margin-top: 12px; }
+
+/* Guides */
+
+.guide-example { display: flex; gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+.guide-example li { flex: 1; color: var(--color-text-secondary); font-size: 0.8125rem; }
+.guide-example .kana { display: block; color: var(--color-text-primary); font-size: 1.375rem; white-space: nowrap; }
+.prose .hand-glyph { width: 160px; height: 160px; margin-top: 12px; }
+.prose .button-primary { margin-top: 28px; }
+.prose summary { min-height: 44px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.prose details { border-bottom: 1px solid var(--color-board-guide); }
+.prose details p { margin: 0 0 12px; }
+.typing-target { margin-top: 16px; font-size: 4rem; }
+.typing-input {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  color: inherit;
+  font: 500 1.25rem var(--font-ui);
+}
+.typing-output { min-height: 1.5em; }
 
 /* Collecting samples */
 
