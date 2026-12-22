@@ -1,5 +1,6 @@
 import { deviceStorage } from './device-storage.js';
 import { Progress } from './progress.js';
+import { ReviewDeck } from '../reviews/review-deck.js';
 
 function readLesson(row, stageTitle) {
   return { row, stageTitle, slug: row.dataset.slug, title: row.dataset.title, letters: [...row.dataset.letters] };
@@ -32,6 +33,10 @@ function render() {
     stage.querySelector('.written-count').textContent = written;
     stage.querySelector('.track-fill').style.width = `${(written / letters.length) * 100}%`;
   }
+
+  const dueCount = new ReviewDeck(deviceStorage()).due().length;
+  document.getElementById('review-link').hidden = dueCount === 0;
+  document.getElementById('review-due').textContent = `${dueCount} yang mulai terlupa`;
 
   const next = lessons.find((lesson) => !progress.isLessonFinished(lesson));
   const button = document.getElementById('continue');

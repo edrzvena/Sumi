@@ -10,4 +10,7 @@ public enum PracticeMode
 
     /// <summary>Manual: the whole character judged at the end.</summary>
     Manual,
+
+    /// <summary>Hafalan: written from memory during a review.</summary>
+    Recall,
 }

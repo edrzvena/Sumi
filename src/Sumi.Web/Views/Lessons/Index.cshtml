@@ -6,6 +6,10 @@
 }
 <main class="lessons">
     <h1>Pelajaran</h1>
+    <a class="review-link" id="review-link" asp-controller="Review" asp-action="Index" hidden>
+        <span class="lesson-title">Ulangan hari ini</span>
+        <span class="review-due" id="review-due"></span>
+    </a>
     <a class="button-primary" id="continue" asp-action="Lesson" asp-route-slug="@first.Slug">Mulai dari @first.Title.ToLowerInvariant()</a>
 
     @foreach (var stage in Model)

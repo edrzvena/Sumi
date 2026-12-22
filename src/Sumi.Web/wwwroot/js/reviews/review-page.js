@@ -1,0 +1,330 @@
+import { deviceStorage } from '../lessons/device-storage.js';
+import { QuizView } from '../lessons/quiz-view.js';
+import { WritingBoard } from '../writing/board.js';
+import { ExamplePlayer } from '../writing/example-player.js';
+import { ManualSession } from '../writing/manual-session.js';
+import { ReviewDeck } from './review-deck.js';
+import { schedule } from './schedule.js';
+
+const REQUEST_TIMEOUT_MS = 10000;
+const STRICTNESS_KEY = 'sumi.strictness';
+
+const byId = (id) => document.getElementById(id);
+const root = byId('review');
+const maxItems = Number(root.dataset.maxItems);
+const storage = deviceStorage();
+const deck = new ReviewDeck(storage);
+const player = new ExamplePlayer();
+
+let writing = []; // cards still to write; the first one is on screen
+let reading = [];
+let sounds = [];
+let total = 0;
+let doneCount = 0;
+let missed = [];
+let unsavedCount = 0;
+let saving = Promise.resolve();
+
+let session = null;
+let hadMistake = false;
+let hasGivenUp = false;
+let startedAt = 0;
+let example = null;
+
+const board = new WritingBoard(byId('board'), {
+  onStart: (device) => {
+    root.dataset.device = device;
+    stopExample();
+    render();
+  },
+  onStroke: (stroke) => session.submit(stroke),
+});
+
+// Session
+
+async function start(entries) {
+  if (entries.length === 0) {
+    showSummary('Belum ada yang perlu diulang.', 'Huruf yang sudah lulus mode Manual akan muncul lagi di sini saat mulai terlupa.');
+    return;
+  }
+
+  const chosen = entries.slice(0, maxItems);
+  let response;
+  try {
+    const query = new URLSearchParams([...new Set(chosen.map(({ item }) => item))].map((item) => ['items', item]));
+    response = await getJson(`${root.dataset.cardsUrl}?${query}`);
+  } catch {
+    showSummary('Ulangan gagal dimuat.', 'Periksa koneksi internetmu, lalu buka halaman ini lagi.');
+    return;
+  }
+
+  const cards = new Map(response.cards.map((card) => [card.item, card]));
+  const known = chosen.filter(({ item }) => cards.has(item)).map((entry) => ({ ...cards.get(entry.item), ...entry }));
+  writing = known.filter(({ kind, strokes }) => kind === 'write' && strokes.length > 0);
+  reading = known.filter(({ kind }) => kind === 'read');
+  sounds = response.sounds;
+  total = writing.length + reading.length;
+  doneCount = 0;
+  missed = [];
+  unsavedCount = 0;
+  next();
+}
+
+function next() {
+  stopExample();
+  byId('count').textContent = `${doneCount} dari ${total} selesai`;
+  show(writing.length > 0 ? 'writing' : reading.length > 0 ? 'reading' : 'summary');
+  if (writing.length > 0) openCard();
+  else if (reading.length > 0) openReading();
+  else {
+    showSummary('Menyimpan jadwal…', '');
+    byId('early').hidden = true;
+    saving.then(finish);
+  }
+}
+
+/** Stores results as they come, so leaving halfway loses nothing. */
+function save(results) {
+  doneCount += results.length;
+  for (const { item, sound, passed, hadMistake: struggled } of results) {
+    if ((!passed || struggled) && !missed.some((m) => m.text === item)) missed.push({ text: item, sound });
+  }
+  const request = schedule(root.dataset.scheduleUrl, deck, results.map(({ sound, ...result }) => result)).catch(() => {
+    unsavedCount += results.length; // still due, so it comes back by itself
+  });
+  saving = Promise.all([saving, request]);
+}
+
+function finish() {
+  const text = unsavedCount > 0
+    ? `${unsavedCount} jadwal belum tersimpan karena koneksi terputus, jadi akan muncul lagi hari ini.`
+    : missed.length > 0 ? 'Yang ini masih perlu kamu latih:' : 'Semuanya langsung benar.';
+  showSummary(`${total} ulangan selesai.`, text);
+}
+
+function showSummary(title, text) {
+  show('summary');
+  byId('count').textContent = '';
+  byId('summary-title').textContent = title;
+  byId('summary-text').textContent = text;
+  byId('summary-missed').hidden = missed.length === 0;
+  byId('summary-missed').replaceChildren(...missed.map(({ text: kana, sound }) => {
+    const item = document.createElement('li');
+    const glyph = document.createElement('span');
+    glyph.className = 'kana';
+    glyph.lang = 'ja';
+    glyph.textContent = kana;
+    item.append(glyph, sound);
+    return item;
+  }));
+
+  const now = new Date();
+  const [label, entries] = deck.due(now).length > 0 && unsavedCount === 0
+    ? ['Ulangi lagi yang tersisa', () => deck.due()]
+    : ['Ulangi lebih awal dari jadwal', () => deck.upcoming()];
+  byId('early').textContent = label;
+  byId('early').onclick = () => start(entries());
+  byId('early').hidden = entries().length === 0;
+  byId('summary-title').focus();
+}
+
+function show(id) {
+  for (const section of ['writing', 'reading', 'summary']) byId(section).hidden = section !== id;
+}
+
+// Reading
+
+function openReading() {
+  const cards = reading;
+  const view = new QuizView(byId('reading'), {
+    lesson: { quiz: cards.map(({ item, sound }) => ({ text: item, sound })), knownSounds: sounds },
+    onPassed: (wrong) => {
+      reading = [];
+      save(cards.map(({ item, kind, memory, sound }) => ({
+        item, kind, memory, sound, passed: true, hadMistake: wrong.some(({ text }) => text === item), seconds: null,
+      })));
+      next();
+    },
+  });
+  view.start();
+}
+
+// Writing
+
+function openCard() {
+  hadMistake = false;
+  hasGivenUp = false;
+  startedAt = performance.now();
+  session = new ManualSession({
+    grade: gradeCharacter,
+    onChange: () => {
+      if (session.outcome?.kind === 'wrong' && !example) {
+        hadMistake = true;
+        playExample();
+      }
+      render();
+    },
+  });
+  render();
+}
+
+function card() {
+  return writing[0];
+}
+
+function closeCard(passed) {
+  const { item, kind, memory, sound } = writing.shift();
+  const seconds = (performance.now() - startedAt) / 1000;
+  save([{ item, kind, memory, sound, passed, hadMistake, seconds }]);
+  next();
+}
+
+const toPoints = ({ points }) => points.map(({ x, y }) => ({ x, y }));
+
+function gradeCharacter(strokes) {
+  return getJson(root.dataset.gradeUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      character: card().item,
+      mode: 'recall',
+      strictness: savedStrictness(),
+      strokes: strokes.map(toPoints),
+      device: strokes.at(-1).device,
+    }),
+  });
+}
+
+function savedStrictness() {
+  const saved = storage.getItem(STRICTNESS_KEY);
+  return ['loose', 'normal', 'strict'].includes(saved) ? saved : 'loose';
+}
+
+async function getJson(url, options = {}) {
+  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.json();
+}
+
+function playExample() {
+  board.abandonStroke();
+  example = { strokes: [], firstNumber: 1 };
+  player.play(card().strokes, {
+    onFrame: (shown) => {
+      example = { strokes: shown, firstNumber: 1 };
+      renderBoard();
+    },
+    onEnd: () => {
+      // After giving up the finished character stays on the board.
+      if (!hasGivenUp) example = null;
+      render();
+    },
+  });
+}
+
+function stopExample() {
+  player.stop();
+  example = null;
+}
+
+// Rendering
+
+function render() {
+  if (writing.length === 0) return;
+  const { sound, script, hint } = card();
+  byId('instruction').textContent = `Tulis ${script} untuk bunyi`;
+  byId('sound').textContent = sound;
+  byId('hint').textContent = hint ? `dari ${hint}` : '';
+  byId('forgot').hidden = hasGivenUp || session.outcome !== null;
+  renderBoard();
+
+  const { tone = 'neutral', badge, headline, messages = [], detail = '' } = feedback();
+  byId('feedback').dataset.tone = tone;
+  byId('badge').textContent = badge;
+  byId('headline').textContent = headline;
+  byId('detail').textContent = detail;
+  byId('messages').hidden = messages.length === 0;
+  byId('messages').replaceChildren(...messages.map((message) => {
+    const item = document.createElement('li');
+    item.textContent = message;
+    return item;
+  }));
+
+  byId('undo').disabled = byId('restart').disabled = !session.canUndo || session.isComplete || hasGivenUp;
+  const { label, run, disabled = false } = primaryAction();
+  byId('primary').textContent = label;
+  byId('primary').disabled = disabled;
+  byId('primary').onclick = run;
+}
+
+function renderBoard() {
+  board.enabled = session.canWrite && !hasGivenUp;
+  board.show({
+    strokes: example ? [] : session.visible.map((stroke, i) => ({ points: stroke.points, isWrong: session.wrong.includes(i) })),
+    example,
+  });
+}
+
+function feedback() {
+  if (hasGivenUp) {
+    return { badge: '!', headline: 'Begini cara menulisnya.', detail: 'Huruf ini muncul lagi besok.' };
+  }
+  if (session.isGrading) return { badge: '…', headline: 'Sedang dinilai.' };
+  switch (session.outcome?.kind) {
+    case 'complete':
+      return {
+        badge: '✓',
+        headline: 'Semua goresannya benar.',
+        detail: hadMistake ? 'Karena sempat salah, huruf ini muncul lagi lebih cepat.' : '',
+      };
+    case 'wrong':
+      return {
+        tone: 'wrong',
+        badge: '!',
+        headline: `${session.visible.length - session.wrong.length} dari ${session.visible.length} goresanmu benar.`,
+        messages: session.outcome.messages,
+      };
+    case 'failed':
+      return {
+        badge: '!',
+        headline: 'Tulisanmu belum sempat dinilai.',
+        detail: 'Periksa koneksi internetmu, lalu tekan Selesai lagi.',
+      };
+    default:
+      return hadMistake
+        ? { badge: '!', headline: 'Coba tulis sekali lagi.' }
+        : { badge: '?', headline: 'Tulis dari ingatan.', detail: 'Tekan Selesai kalau hurufnya sudah utuh.' };
+  }
+}
+
+function primaryAction() {
+  if (hasGivenUp) return { label: 'Lanjut', run: () => closeCard(false) };
+  if (session.isComplete) return { label: 'Lanjut', run: () => closeCard(true) };
+  if (session.outcome?.kind === 'wrong') {
+    return {
+      label: 'Coba lagi',
+      run: () => {
+        stopExample();
+        session.restart();
+      },
+    };
+  }
+  return { label: 'Selesai', disabled: !session.canFinish, run: () => session.finish() };
+}
+
+// Controls
+
+byId('forgot').addEventListener('click', () => {
+  hasGivenUp = true;
+  playExample();
+  render();
+});
+for (const action of ['undo', 'restart']) {
+  byId(action).addEventListener('click', () => {
+    stopExample();
+    board.abandonStroke();
+    session[action]();
+  });
+}
+
+start(deck.due());

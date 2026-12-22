@@ -8,7 +8,10 @@ export class QuizView {
   #summaryAction;
   #quiz = null;
 
-  /** @param summaryAction called after passing; returns `{ note, label, href | onClick }` for the summary */
+  /**
+   * @param onPassed called with the items that were missed at least once
+   * @param summaryAction returns `{ note, label, href | onClick }` for the summary; without it none is shown
+   */
   constructor(root, { lesson, onPassed, summaryAction }) {
     this.#root = root;
     this.#lesson = lesson;
@@ -21,11 +24,12 @@ export class QuizView {
     this.#show(
       element('h2', { textContent: 'Ingat bunyinya dulu' }),
       this.#readings(quiz),
-      element('button', { type: 'button', className: 'button-primary', textContent: 'Mulai kuis', onclick: () => this.#start() }),
+      element('button', { type: 'button', className: 'button-primary', textContent: 'Mulai kuis', onclick: () => this.start() }),
     );
   }
 
-  #start() {
+  /** Goes straight to the questions. */
+  start() {
     this.#quiz = new Quiz({ items: this.#lesson.quiz, knownSounds: this.#lesson.knownSounds });
     this.#question();
   }
@@ -77,8 +81,9 @@ export class QuizView {
   }
 
   #summary() {
-    this.#onPassed();
     const { missed } = this.#quiz;
+    this.#onPassed(missed);
+    if (!this.#summaryAction) return;
     const { note, label, href, onClick } = this.#summaryAction();
     const heading = element('h2', { textContent: `Kuis ${this.#lesson.title.toLowerCase()} selesai.`, tabIndex: -1 });
     this.#show(

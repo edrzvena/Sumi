@@ -19,7 +19,8 @@
     </div>
     <div class="home-actions">
         <a class="button-primary" id="start" asp-controller="Lessons" asp-action="Write"
-           data-returning-href="@Url.Action("Index", "Lessons")">Coba tulis huruf pertamamu</a>
+           data-returning-href="@Url.Action("Index", "Lessons")"
+           data-review-href="@Url.Action("Index", "Review")">Coba tulis huruf pertamamu</a>
         <p id="start-note">Tanpa daftar dulu. Kurang dari dua menit.</p>
     </div>
 </main>

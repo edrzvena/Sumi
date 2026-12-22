@@ -1,3 +1,5 @@
+import { ReviewDeck } from '../reviews/review-deck.js';
+import { schedule } from '../reviews/schedule.js';
 import { WritingBoard } from '../writing/board.js';
 import { ExamplePlayer } from '../writing/example-player.js';
 import { ManualSession } from '../writing/manual-session.js';
@@ -23,6 +25,7 @@ const root = byId('lesson');
 const lesson = JSON.parse(byId('lesson-data').textContent);
 const storage = deviceStorage();
 const progress = new Progress(storage);
+const deck = new ReviewDeck(storage);
 const strictness = byId('strictness');
 const player = new ExamplePlayer();
 
@@ -44,8 +47,9 @@ const board = new WritingBoard(byId('board'), {
 
 const quizView = new QuizView(byId('quiz'), {
   lesson,
-  onPassed: () => {
+  onPassed: (missed) => {
     progress.markQuizPassed(lesson.slug);
+    startReviewing('read', lesson.quiz.map(({ text }) => text), missed.map(({ text }) => text));
     renderSteps('quiz');
   },
   summaryAction: () => {
@@ -111,12 +115,28 @@ function manualSession({ character }) {
     onChange: () => {
       if (created.isComplete) {
         progress.markWritten(character);
+        startReviewing('write', [character]);
         renderSteps('letter');
       }
       render();
     },
   });
   return created;
+}
+
+/** Hands what was just learnt to the spaced repetition. Repeating a lesson only affects missed items. */
+function startReviewing(kind, items, missed = []) {
+  const added = deck.add(items.map((item) => ({ item, kind })));
+  const isNew = ({ item }) => added.some((a) => a.item === item);
+  deck.makeDue(missed.map((item) => ({ item, kind })).filter((entry) => !isNew(entry)));
+  if (added.length === 0) return;
+
+  const results = added.map(({ item }) => ({
+    item, kind, memory: null, passed: true, hadMistake: missed.includes(item), seconds: null,
+  }));
+  schedule(root.dataset.scheduleUrl, deck, results).catch(() => {
+    // Without a schedule the items simply stay due.
+  });
 }
 
 // Talking to the grader

@@ -73,6 +73,9 @@ The tests do not need the database.
 | --- | --- | --- |
 | `ConnectionStrings:Default` | PostgreSQL connection string | user-secrets, or the environment variable `ConnectionStrings__Default` on a server |
 | `SampleCollection:Enabled` | Turns on the `/samples` page for testers | on in `appsettings.Development.json`; leave it off on a server |
+| `Reviews` | Spaced repetition: FSRS weights, session size, "easy" times | `appsettings.json` |
 | `StrokeGrading` | Grading thresholds | `appsettings.json` |
 
-Licences of third-party data are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+## Third-party data
+
+Stroke data comes from [KanjiVG](https://kanjivg.tagaini.net), copyright (C) 2009/2010/2011 Ulrich Apel, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Data derived from it is under the same licence.

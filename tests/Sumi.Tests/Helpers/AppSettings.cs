@@ -3,10 +3,14 @@ using Sumi.Core.Options;
 
 namespace Sumi.Tests.Helpers;
 
-/// <summary>Reads the real grading thresholds from the web app's appsettings.json.</summary>
+/// <summary>Reads the real settings from the web app's appsettings.json.</summary>
 public static class AppSettings
 {
-    public static StrokeGradingOptions StrokeGrading()
+    public static StrokeGradingOptions StrokeGrading() => Read<StrokeGradingOptions>(StrokeGradingOptions.SectionName);
+
+    public static ReviewOptions Reviews() => Read<ReviewOptions>(ReviewOptions.SectionName);
+
+    private static T Read<T>(string section)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
         using var document = JsonDocument.Parse(File.ReadAllText(path), new JsonDocumentOptions
@@ -14,7 +18,6 @@ public static class AppSettings
             CommentHandling = JsonCommentHandling.Skip,
             AllowTrailingCommas = true,
         });
-        return document.RootElement.GetProperty(StrokeGradingOptions.SectionName)
-            .Deserialize<StrokeGradingOptions>(new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+        return document.RootElement.GetProperty(section).Deserialize<T>(JsonSerializerOptions.Web)!;
     }
 }

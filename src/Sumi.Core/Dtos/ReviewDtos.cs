@@ -1,0 +1,22 @@
+using Sumi.Core.Enums;
+
+namespace Sumi.Core.Dtos;
+
+public sealed record MemoryDto(double Stability, double Difficulty, DateTimeOffset ReviewedAt);
+
+/// <param name="Memory">What the previous review returned, or null for the first one.</param>
+/// <param name="Passed">False when the learner gave up.</param>
+/// <param name="HadMistake">Passed, but only after a mistake or after seeing the example.</param>
+/// <param name="Seconds">Time taken, or null when unknown.</param>
+public sealed record ReviewResultDto(
+    string Item, ReviewKind Kind, MemoryDto? Memory, bool Passed, bool HadMistake, double? Seconds);
+
+public sealed record ScheduledReviewDto(string Item, ReviewKind Kind, MemoryDto Memory, DateTimeOffset DueAt);
+
+/// <param name="Sounds">Sounds to choose from when reading.</param>
+public sealed record ReviewCardsDto(IReadOnlyList<ReviewCardDto> Cards, IReadOnlyList<string> Sounds);
+
+/// <param name="Hint">Tells apart letters that share a sound, in Indonesian; null when the sound is enough.</param>
+/// <param name="Strokes">Empty for combinations of letters, which are only read.</param>
+public sealed record ReviewCardDto(
+    string Item, string Sound, string Script, string? Hint, IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes);

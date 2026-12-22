@@ -19,8 +19,11 @@ public static class DependencyInjection
         var grading = configuration.GetSection(StrokeGradingOptions.SectionName).Get<StrokeGradingOptions>()
             ?? throw new InvalidOperationException($"Configuration section '{StrokeGradingOptions.SectionName}' is missing.");
 
+        var reviews = configuration.GetSection(ReviewOptions.SectionName).Get<ReviewOptions>()
+            ?? throw new InvalidOperationException($"Configuration section '{ReviewOptions.SectionName}' is missing.");
+
         var connectionString = configuration.GetConnectionString("Default")
-            ?? throw new InvalidOperationException("ConnectionStrings:Default is missing. See README.md for the setup.");
+            ?? throw new InvalidOperationException("ConnectionStrings:Default is missing. Set it with: dotnet user-secrets set \"ConnectionStrings:Default\" \"...\" --project src/Sumi.Web");
 
         services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
         services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -28,10 +31,13 @@ public static class DependencyInjection
         services.AddScoped<IWritingAttemptRecorder, WritingAttemptRecorder>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(new StrokeGrader(grading));
+        services.AddSingleton(reviews);
+        services.AddSingleton(new FsrsScheduler(reviews));
         services.AddSingleton<ICharacterRepository, SeedCharacterRepository>();
         services.AddSingleton<GradingEvaluator>();
         services.AddSingleton<ILessonRepository, SeedLessonRepository>();
         services.AddScoped<ILessonService, LessonService>();
+        services.AddSingleton<IReviewService, ReviewService>();
         services.AddScoped<ISampleCollectionService, SampleCollectionService>();
         services.AddScoped<IWritingPracticeService, WritingPracticeService>();
         return services;

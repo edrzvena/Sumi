@@ -1,0 +1,85 @@
+using Sumi.Core.Dtos;
+using Sumi.Core.Entities;
+using Sumi.Core.Enums;
+using Sumi.Core.Interfaces.Repositories;
+using Sumi.Core.Interfaces.Services;
+using Sumi.Core.Mappers;
+using Sumi.Core.Options;
+
+namespace Sumi.Core.Services;
+
+/// <summary>Holds no learner data: the caller keeps the memory state. Register as a singleton.</summary>
+public sealed class ReviewService : IReviewService
+{
+    private readonly ICharacterRepository _characters;
+    private readonly FsrsScheduler _scheduler;
+    private readonly ReviewOptions _options;
+    private readonly TimeProvider _time;
+    private readonly Dictionary<string, Taught> _taught;
+    private readonly ILookup<(string Script, string Sound), Taught> _bySound;
+    private readonly IReadOnlyList<string> _sounds;
+
+    public ReviewService(
+        ILessonRepository lessons,
+        ICharacterRepository characters,
+        FsrsScheduler scheduler,
+        ReviewOptions options,
+        TimeProvider time)
+    {
+        _characters = characters;
+        _scheduler = scheduler;
+        _options = options;
+        _time = time;
+
+        var scripts = lessons.GetStages().ToDictionary(s => s.Order, s => s.Title.ToLowerInvariant());
+        _taught = lessons.GetAll()
+            .SelectMany(l => l.Letters.Concat(l.Quiz), (l, r) => new Taught(r.Text, r.Sound, scripts[l.Stage], l.Title))
+            .DistinctBy(t => t.Text)
+            .ToDictionary(t => t.Text);
+        _bySound = _taught.Values.ToLookup(t => (t.Script, t.Sound));
+        _sounds = lessons.GetAll().SelectMany(l => l.Quiz).Select(q => q.Sound).Distinct().ToList();
+    }
+
+    public bool IsKnown(string item) => _taught.ContainsKey(item);
+
+    public IReadOnlyList<ScheduledReviewDto> Schedule(IReadOnlyList<ReviewResultDto> results)
+    {
+        var now = _time.GetUtcNow();
+        return results.Select(result =>
+        {
+            var previous = result.Memory is { } m ? new MemoryState(m.Stability, m.Difficulty, m.ReviewedAt) : null;
+            var memory = _scheduler.Review(previous, Rate(result), now);
+            return new ScheduledReviewDto(
+                result.Item,
+                result.Kind,
+                new MemoryDto(memory.Stability, memory.Difficulty, memory.ReviewedAt),
+                now.AddDays(_scheduler.IntervalDays(memory)));
+        }).ToList();
+    }
+
+    public ReviewCardsDto GetCards(IReadOnlyList<string> items) => new(
+        items.Select(i => _taught.GetValueOrDefault(i)).OfType<Taught>().Select(ToCard).ToList(),
+        _sounds);
+
+    private ReviewCardDto ToCard(Taught taught) => new(
+        taught.Text,
+        taught.Sound,
+        taught.Script,
+        _bySound[(taught.Script, taught.Sound)].Count() > 1 ? taught.Lesson.ToLowerInvariant() : null,
+        _characters.Find(taught.Text)?.Strokes.Select(s => s.ToDtos()).ToList() ?? []);
+
+    private ReviewRating Rate(ReviewResultDto result)
+    {
+        if (!result.Passed)
+            return ReviewRating.Again;
+        if (result.HadMistake)
+            return ReviewRating.Hard;
+
+        // Multiple choice can be guessed, so a quick answer there proves little.
+        var strokes = _characters.Find(result.Item)?.StrokeCount ?? 0;
+        var isQuick = result.Seconds <= _options.EasyBaseSeconds + _options.EasySecondsPerStroke * strokes;
+        return result.Kind == ReviewKind.Write && isQuick ? ReviewRating.Easy : ReviewRating.Good;
+    }
+
+    private sealed record Taught(string Text, string Sound, string Script, string Lesson);
+}

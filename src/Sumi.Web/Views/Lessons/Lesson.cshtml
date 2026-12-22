@@ -7,6 +7,7 @@
 <main class="lesson" id="lesson"
       data-check-url="@Url.Action("Check", "WritingApi")"
       data-grade-url="@Url.Action("Grade", "WritingApi")"
+      data-schedule-url="@Url.Action("Schedule", "ReviewsApi")"
       data-lessons-url="@Url.Action("Index")"
       data-next-url="@(Model.NextSlug is null ? null : Url.Action("Lesson", new { slug = Model.NextSlug }))">
     <h1 class="sr-only">@Model.Title</h1>

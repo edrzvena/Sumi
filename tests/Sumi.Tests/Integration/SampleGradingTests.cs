@@ -35,7 +35,7 @@ public class SampleGradingTests
         public RequiresSamplesFactAttribute()
         {
             if (!File.Exists(FixturePath))
-                Skip = "No handwriting exported yet; see \"Tune the grading\" in README.md.";
+                Skip = "No handwriting exported yet; run the export command of tools/Sumi.DataPipeline.";
         }
     }
 }
