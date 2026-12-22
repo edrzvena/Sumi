@@ -24,12 +24,14 @@ public static class StrokeFeedback
         var written = result.Strokes.Count;
         var expected = result.ExpectedStrokeCount;
         if (written > expected)
-            messages.Add($"Huruf ini hanya punya {expected} goresan.");
+            messages.Add(TooManyStrokes(expected));
         else if (written < expected)
             messages.Add($"Huruf ini punya {expected} goresan, baru {written} yang ditulis.");
 
         return messages;
     }
+
+    public static string TooManyStrokes(int expected) => $"Huruf ini hanya punya {expected} goresan.";
 
     private static string? Describe(StrokeResult result, IReadOnlyList<IReadOnlyList<StrokePoint>> reference)
     {
