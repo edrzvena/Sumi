@@ -44,18 +44,13 @@ public sealed class LessonService(ILessonRepository lessons, ICharacterRepositor
         return new LessonLetterDto(
             character.Char,
             letter.Sound,
+            letter.Kind,
             character.Strokes.Select(s => s.ToDtos()).ToList(),
             character.PrintDiffers ? character.PrintNote : null,
-            kanji.Find(letter.Text)?.Words.Select(ToDto).ToList() ?? []);
+            kanji.Find(letter.Text)?.Words.Select(w => w.ToDto()).ToList() ?? []);
     }
 
     private static bool IsReviewed(Lesson lesson) => lesson.Status == ContentStatus.Reviewed;
-
-    private static WordDto ToDto(Word word) => new(
-        word.Written,
-        word.Reading,
-        word.Meaning,
-        word.Furigana.Select(f => new FuriganaPartDto(f.Text, f.Ruby)).ToList());
 
     private static IReadOnlyList<ReadingDto> ToDtos(IEnumerable<Reading> readings) =>
         readings.Select(r => r.ToDto()).ToList();

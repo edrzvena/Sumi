@@ -14,10 +14,14 @@ public static class SeedData
 
     public static IReadOnlyList<Kanji> Kanji() => Load("kanji.json", KanjiSeedFile.ReadKanji);
 
-    public static IReadOnlyList<Stage> Stages() =>
-        Load("stages.json", stream => JsonSerializer.Deserialize<List<Stage>>(stream, JsonSerializerOptions.Web)!);
+    public static DictionaryFile.Contents Dictionary() => Load("dictionary.json.gz", DictionaryFile.Read);
 
-    private static IReadOnlyList<T> Load<T>(string fileName, Func<Stream, IReadOnlyList<T>> read)
+    public static IReadOnlyList<Character> DictionaryStrokes() => Load("dictionary-strokes.json.gz", DictionaryFile.ReadStrokes);
+
+    public static IReadOnlyList<Stage> Stages() =>
+        Load("stages.json", stream => (IReadOnlyList<Stage>)JsonSerializer.Deserialize<List<Stage>>(stream, JsonSerializerOptions.Web)!);
+
+    private static T Load<T>(string fileName, Func<Stream, T> read)
     {
         var name = $"Sumi.Seed.{fileName}";
         using var stream = typeof(SeedData).Assembly.GetManifestResourceStream(name)

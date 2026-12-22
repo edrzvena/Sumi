@@ -3,6 +3,7 @@ import { schedule } from '../reviews/schedule.js';
 import { hasOwnSound, Speech } from '../speech.js';
 import { Settings } from '../today/settings.js';
 import { trackStudyTime } from '../today/study-log.js';
+import { listenToWords, showListenButtons, wordRow } from '../words.js';
 import { WritingBoard } from '../writing/board.js';
 import { ExamplePlayer } from '../writing/example-player.js';
 import { ManualSession } from '../writing/manual-session.js';
@@ -33,6 +34,8 @@ const speech = new Speech();
 const { isSilent } = new Settings(storage);
 const strictness = byId('strictness');
 const player = new ExamplePlayer();
+/** A kanji opened from the dictionary: no quiz, and it only joins the reviews when the learner asks for it. */
+const isPractice = lesson.quiz.length === 0;
 
 let canHear = false;
 let letterIndex = 0;
@@ -128,6 +131,7 @@ function openQuiz() {
 function openNextStep() {
   if (NEXT_MODE[mode]) openMode(NEXT_MODE[mode]);
   else if (letterIndex + 1 < lesson.letters.length) openLetter(letterIndex + 1);
+  else if (isPractice) location.href = root.dataset.lessonsUrl;
   else openQuiz();
 }
 
@@ -140,8 +144,8 @@ function isNew() {
 }
 
 /** Kanji are taught through words, kana through their sound. */
-function isKanji({ words }) {
-  return words.length > 0;
+function isKanji({ kind }) {
+  return kind === 'meaning';
 }
 
 function nameOf(which) {
@@ -152,7 +156,7 @@ function manualSession({ character }) {
   const created = new ManualSession({
     grade: gradeCharacter,
     onChange: () => {
-      if (created.isComplete) {
+      if (created.isComplete && !isPractice) {
         progress.markWritten(character);
         startReviewing('write', [character]);
         renderSteps('letter');
@@ -267,25 +271,11 @@ function renderMeaning() {
   byId('meaning-count').textContent = `${strokes.length} goresan`;
   byId('meaning-glyph').setAttribute('aria-label', `Kanji ${character} dengan nomor goresan`);
   showReference(byId('meaning-glyph'), strokes, { numbered: true });
-  byId('words').replaceChildren(...words.map(wordRow));
-}
-
-function wordRow({ reading, meaning, furigana }) {
-  const row = byId('word-template').content.cloneNode(true);
-  row.querySelector('.word-text').append(...furigana.map(({ text, ruby }) => {
-    if (!ruby) return text;
-    const node = document.createElement('ruby');
-    const above = document.createElement('rt');
-    above.textContent = ruby;
-    node.append(text, above);
-    return node;
-  }));
-  row.querySelector('.word-meaning').textContent = meaning;
-  const listen = row.querySelector('button');
-  listen.hidden = isSilent || !canHear;
-  listen.setAttribute('aria-label', `Dengar ${reading}`);
-  listen.addEventListener('click', () => speak(reading));
-  return row;
+  byId('words').replaceChildren(...words.map((word) => wordRow(byId('word-template'), word)));
+  byId('words').previousElementSibling.hidden = words.length === 0;
+  showListenButtons(byId('words'), canHear && !isSilent);
+  const link = byId('all-readings');
+  if (link) link.href = `${link.dataset.url}/${encodeURIComponent(character)}`;
 }
 
 function renderBoard() {
@@ -438,7 +428,7 @@ function renderTools() {
 function primaryAction() {
   if (session.isComplete) {
     const nextLetter = lesson.letters[letterIndex + 1];
-    const label = mode !== 'manual' ? 'Lanjut' : nextLetter ? `Lanjut ke ${nameOf(nextLetter)}` : 'Lanjut ke kuis';
+    const label = mode !== 'manual' ? 'Lanjut' : nextLetter ? `Lanjut ke ${nameOf(nextLetter)}` : isPractice ? 'Kembali ke kamus' : 'Lanjut ke kuis';
     return { label, run: openNextStep };
   }
   if (mode !== 'manual') return null;
@@ -477,6 +467,7 @@ byId('steps').addEventListener('click', ({ target }) => {
 byId('modes').addEventListener('click', ({ target }) => {
   if (target.dataset.mode) openMode(target.dataset.mode);
 });
+listenToWords(byId('words'), speak);
 byId('start-writing').addEventListener('click', startWriting);
 byId('listen').addEventListener('click', () => speak(letter().character));
 byId('example').addEventListener('click', () => playExample(letter().strokes));

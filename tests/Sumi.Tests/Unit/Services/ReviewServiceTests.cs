@@ -9,7 +9,7 @@ namespace Sumi.Tests.Unit.Services;
 public class ReviewServiceTests
 {
     private static readonly ReviewService Service = new(
-        new SeedLessonRepository(), new SeedCharacterRepository(), new FsrsScheduler(AppSettings.Reviews()),
+        new SeedLessonRepository(), new SeedCharacterRepository(), new SeedDictionaryRepository(), new FsrsScheduler(AppSettings.Reviews()),
         AppSettings.Reviews(), TimeProvider.System);
 
     private static double Stability(ReviewKind kind = ReviewKind.Write, bool passed = true, bool mistake = false, double? seconds = null) =>
@@ -58,6 +58,16 @@ public class ReviewServiceTests
         Assert.Equal([("水", "air", ReadingKind.Meaning, 4), ("水", "みず", ReadingKind.Word, 0), ("今日", "きょう", ReadingKind.Word, 0)],
             cards.Select(c => (c.Item, c.Sound, c.ReadingKind, c.Strokes.Count)));
         Assert.Equal([null, "air", "hari ini"], cards.Select(c => c.Meaning));
+    }
+
+    [Fact]
+    public void Kanji_added_from_the_dictionary_can_be_reviewed()
+    {
+        var card = Assert.Single(Service.GetCards(["森"], []).Cards);
+
+        Assert.True(Service.IsKnown("森", ReviewKind.Write));
+        Assert.Equal((ReadingKind.Meaning, "kanji", 12), (card.ReadingKind, card.Script, card.Strokes.Count));
+        Assert.NotEmpty(card.Sound);
     }
 
     [Fact]

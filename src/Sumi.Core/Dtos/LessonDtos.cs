@@ -31,11 +31,13 @@ public sealed record LessonDto(
 public sealed record LessonLetterDto(
     string Character,
     string Sound,
+    ReadingKind Kind,
     IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes,
     string? PrintNote,
     IReadOnlyList<WordDto> Words);
 
-public sealed record WordDto(string Written, string Reading, string Meaning, IReadOnlyList<FuriganaPartDto> Furigana);
+/// <param name="Meaning">In Indonesian, or in English when <paramref name="IsTranslated"/> is false.</param>
+public sealed record WordDto(string Written, string Reading, string Meaning, bool IsTranslated, IReadOnlyList<FuriganaPartDto> Furigana);
 
 /// <param name="Ruby">The hiragana above the text, or null when the text is already kana.</param>
 public sealed record FuriganaPartDto(string Text, string? Ruby);

@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Data\Seed\*.json" LogicalName="Sumi.Seed.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\Seed\*.json;Data\Seed\*.json.gz" LogicalName="Sumi.Seed.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

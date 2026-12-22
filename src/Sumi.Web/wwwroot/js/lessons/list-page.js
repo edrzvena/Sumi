@@ -1,5 +1,6 @@
 import { ReviewDeck } from '../reviews/review-deck.js';
 import { Speech } from '../speech.js';
+import { setUpTabs } from '../tabs.js';
 import { Settings } from '../today/settings.js';
 import { deviceStorage } from './device-storage.js';
 import { Progress } from './progress.js';
@@ -8,43 +9,15 @@ const SCRIPT_KEY = 'sumi.script';
 const PREVIEW_LETTERS = 6;
 
 const byId = (id) => document.getElementById(id);
-const tabs = [...document.querySelectorAll('[role="tab"]')];
 const storage = deviceStorage();
 
-// Tabs
-
-function select(tab) {
-  for (const other of tabs) {
-    const isSelected = other === tab;
-    other.setAttribute('aria-selected', isSelected);
-    other.tabIndex = isSelected ? 0 : -1;
-    panelOf(other).hidden = !isSelected;
-  }
-}
-
-function panelOf(tab) {
-  return byId(tab.getAttribute('aria-controls'));
-}
-
-function choose(tab) {
-  select(tab);
+const select = setUpTabs((panelId) => {
   try {
-    storage.setItem(SCRIPT_KEY, panelOf(tab).id);
+    storage.setItem(SCRIPT_KEY, panelId);
   } catch {
     // The page then opens on the first tab next time.
   }
-}
-
-for (const [i, tab] of tabs.entries()) {
-  tab.addEventListener('click', () => choose(tab));
-  tab.addEventListener('keydown', ({ key }) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[key];
-    if (!step) return;
-    const next = tabs.at((i + step) % tabs.length);
-    choose(next);
-    next.focus();
-  });
-}
+});
 
 // Progress
 
@@ -77,7 +50,7 @@ function renderPanel(panel, progress) {
 
 async function render() {
   const progress = new Progress(storage);
-  for (const tab of tabs) renderPanel(panelOf(tab), progress);
+  for (const panel of document.querySelectorAll('[role="tabpanel"]')) renderPanel(panel, progress);
   for (const guide of document.querySelectorAll('[data-guide]')) {
     guide.dataset.done = progress.isGuideFinished(guide.dataset.guide);
   }
@@ -93,8 +66,7 @@ function renderDue(dueCount) {
   byId('review-due').textContent = `${dueCount} yang mulai terlupa`;
 }
 
-const wanted = location.hash.slice(1) || storage.getItem(SCRIPT_KEY);
-select(tabs.find((tab) => panelOf(tab).id === wanted) ?? tabs[0]);
+select(location.hash.slice(1) || storage.getItem(SCRIPT_KEY));
 
 // Also runs when the browser restores this page with the back button.
 window.addEventListener('pageshow', render);

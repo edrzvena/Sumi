@@ -1,0 +1,72 @@
+@model IReadOnlyList<KanjiPartDto>
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = "Cari kanji";
+}
+<main class="lessons" id="search"
+      data-search-url="@Url.Action("Search", "DictionaryApi")"
+      data-parts-url="@Url.Action("Parts", "DictionaryApi")"
+      data-recognize-url="@Url.Action("Recognize", "DictionaryApi")"
+      data-kanji-url="@Url.Action("Index", "Dictionary")"
+      data-lessons-url="@Url.Action("Index", "Lessons")">
+    <h1 class="sr-only">Cari kanji</h1>
+    <div class="modes scripts" role="tablist" aria-label="Cara mencari">
+        <button type="button" role="tab" id="text-tab" aria-controls="text" aria-selected="true">Ketik</button>
+        <button type="button" role="tab" id="drawing-tab" aria-controls="drawing" aria-selected="false">Gambar</button>
+        <button type="button" role="tab" id="parts-tab" aria-controls="parts" aria-selected="false">Bagian</button>
+    </div>
+
+    <section id="text" role="tabpanel" aria-labelledby="text-tab">
+        <label for="query">Arti, cara baca, atau kanjinya</label>
+        <input class="typing-input" id="query" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="air, mizu, 水" />
+        <p class="field-help" id="text-status" role="status"></p>
+        <div class="chart" data-columns="4" id="text-kanji"></div>
+        <h2 id="words-title" hidden>Kata</h2>
+        <ul class="words" id="words"></ul>
+        <p class="lessons-note" id="english-note" hidden>Arti berbahasa Inggris belum diterjemahkan.</p>
+    </section>
+
+    <section id="drawing" role="tabpanel" aria-labelledby="drawing-tab" hidden>
+        <div class="chart candidates" id="drawing-kanji"></div>
+        <p class="field-help" id="drawing-status" role="status">Gambar kanji yang kamu lihat. Urutan goresannya bebas.</p>
+        <div class="board">
+            <svg class="board-guides" viewBox="0 0 342 342" aria-hidden="true">
+                <line x1="171" y1="12" x2="171" y2="330" />
+                <line x1="12" y1="171" x2="330" y2="171" />
+            </svg>
+            <canvas class="board-canvas" id="board" role="img" aria-label="Papan pencarian"></canvas>
+        </div>
+        <div class="tool-buttons">
+            <button type="button" id="undo" disabled>Hapus goresan</button>
+            <button type="button" id="clear" disabled>Bersihkan</button>
+        </div>
+    </section>
+
+    <section id="parts" role="tabpanel" aria-labelledby="parts-tab" hidden>
+        <div class="part-results">
+            <div class="part-status">
+                <p id="parts-status" role="status">Pilih bagian yang kamu kenali.</p>
+                <button type="button" class="link-button" id="parts-clear" hidden>Hapus pilihan</button>
+            </div>
+            <div class="chart" id="parts-kanji"></div>
+        </div>
+        @foreach (var group in Model.GroupBy(p => p.StrokeCount))
+        {
+            <h3>@group.Key goresan</h3>
+            <div class="part-list">
+                @foreach (var part in group)
+                {
+                    <button type="button" class="kana" lang="ja" data-part="@part.Key" aria-pressed="false">@part.Display</button>
+                }
+            </div>
+        }
+    </section>
+    <template id="word-template">
+        <partial name="_Word" model="@(new WordDto("", "", "", true, []))" />
+    </template>
+    <noscript><p class="prose">Pencarian membutuhkan JavaScript. Nyalakan dulu di browsermu.</p></noscript>
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/dictionary/search-page.js" asp-append-version="true"></script>
+}

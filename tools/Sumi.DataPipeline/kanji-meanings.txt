@@ -1,0 +1,2035 @@
+# Indonesian meanings of kanji that no lesson teaches, translated from the English ones in KANJIDIC2.
+# One kanji per line, then its meanings. Drafts that still need a fluent reviewer.
+同 sama
+政 politik, pemerintahan
+事 hal, perkara
+自 diri sendiri
+議 musyawarah, pembahasan
+民 rakyat
+連 membawa serta, bersambung
+発 berangkat, mengeluarkan
+対 berhadapan, lawan
+部 bagian, departemen
+者 orang, pelaku
+党 partai
+地 tanah, bumi
+合 cocok, bergabung
+市 kota, pasar
+業 usaha, pekerjaan
+内 dalam
+相 saling, bersama
+方 arah, cara
+定 menetapkan
+回 kali, berputar
+場 tempat
+員 anggota, pegawai
+選 memilih
+開 membuka
+米 beras, Amerika
+力 kekuatan, tenaga
+問 pertanyaan, soal
+代 menggantikan, generasi
+明 terang, jelas
+実 kenyataan, buah
+関 berkaitan, gerbang
+決 memutuskan
+動 bergerak
+京 ibu kota
+全 seluruh, semua
+表 permukaan, tabel
+戦 perang, bertarung
+経 melewati, garis bujur
+通 melewati, lalu lintas
+最 paling
+氏 marga, tuan
+現 muncul, sekarang
+理 alasan, logika
+調 nada, menyelidiki
+体 tubuh
+化 berubah
+田 sawah
+当 mengenai, tepat
+約 janji, kira-kira
+主 utama, tuan
+題 judul, topik
+首 leher, kepala
+意 maksud, pikiran
+法 hukum, cara
+不 tidak
+作 membuat
+性 sifat, jenis kelamin
+的 sasaran
+要 perlu, pokok
+用 memakai, keperluan
+制 sistem, aturan
+治 memerintah, menyembuhkan
+度 derajat, kali
+務 tugas
+強 kuat
+成 menjadi, terwujud
+期 periode, masa
+公 umum, publik
+持 memegang, memiliki
+野 padang, ladang
+協 kerja sama
+取 mengambil
+都 ibu kota, kota besar
+和 damai, gaya Jepang
+統 menyatukan, memimpin
+以 dengan, sejak
+機 mesin, kesempatan
+平 datar, damai
+総 keseluruhan, umum
+加 menambah, ikut serta
+思 berpikir, merasa
+家 rumah, keluarga
+世 dunia, generasi
+受 menerima
+区 distrik, wilayah
+領 wilayah, menguasai
+県 prefektur
+続 berlanjut
+進 maju
+正 benar
+設 mendirikan, menyediakan
+保 menjaga, mempertahankan
+改 memperbarui, memperbaiki
+数 angka, jumlah
+記 mencatat, tulisan
+院 lembaga
+初 pertama, awal
+指 jari, menunjuk
+権 hak, wewenang
+心 hati, perasaan
+界 dunia, batas
+支 cabang, menopang
+第 nomor urut
+産 melahirkan, menghasilkan
+結 mengikat, menghubungkan
+派 kelompok, aliran
+点 titik
+教 mengajar, ajaran
+報 laporan, kabar
+済 selesai
+府 prefektur kota, kantor pemerintah
+活 hidup, aktif
+原 asal, padang
+共 bersama
+得 memperoleh, untung
+解 menguraikan, menjawab
+交 bergaul, bertukar
+資 modal, sumber daya
+予 sebelumnya
+向 menghadap, menuju
+際 saat, tepi
+査 memeriksa
+勝 menang
+面 permukaan, wajah
+委 mempercayakan
+告 memberitahukan
+軍 tentara
+文 kalimat, tulisan
+反 melawan, anti
+元 asal, mula
+重 berat, penting
+近 dekat
+考 memikirkan
+判 menilai, stempel
+認 mengakui, mengenali
+画 gambar, goresan
+海 laut
+参 datang, ikut serta
+売 menjual
+利 untung, manfaat
+組 kelompok, merakit
+知 mengetahui
+案 rencana, usul
+信 percaya
+策 rencana, siasat
+集 berkumpul, mengumpulkan
+在 berada
+件 perkara, urusan
+団 kelompok
+別 berpisah, lain
+物 benda
+側 sisi
+任 tugas, mempercayakan
+引 menarik
+使 menggunakan, utusan
+求 mencari, meminta
+所 tempat
+次 berikutnya
+品 barang, mutu
+昨 kemarin, lalu
+論 pendapat, teori
+計 mengukur, rencana
+死 mati
+官 pejabat, pemerintah
+増 bertambah
+係 petugas, berkaitan
+感 merasa, perasaan
+特 khusus
+情 perasaan, keadaan
+投 melempar
+示 menunjukkan
+変 berubah, aneh
+打 memukul
+基 dasar
+私 saya, pribadi
+各 setiap
+始 mulai
+島 pulau
+直 langsung, memperbaiki
+両 kedua
+朝 pagi
+革 kulit, pembaruan
+価 harga, nilai
+式 upacara, gaya
+確 pasti
+村 desa
+提 mengajukan, membawa
+運 membawa, nasib
+終 berakhir
+挙 mengangkat, mengajukan
+果 buah, hasil
+勢 tenaga, kekuatan
+減 berkurang
+台 alas, panggung
+広 luas
+容 isi, wujud
+必 pasti, harus
+応 menanggapi
+演 pertunjukan, memerankan
+歳 umur, tahun
+住 tinggal, menghuni
+争 bersaing, bertengkar
+談 berbicara, berunding
+能 kemampuan
+無 tidak ada
+再 lagi, kembali
+位 peringkat, kedudukan
+置 meletakkan
+企 merencanakan
+真 benar, sejati
+流 mengalir, aliran
+格 status, taraf
+有 ada, memiliki
+疑 ragu, curiga
+過 melewati, berlebihan
+局 biro, kantor
+放 melepaskan
+税 pajak
+検 memeriksa
+藤 wisteria
+町 kota kecil
+常 biasa, selalu
+料 biaya, bahan
+沢 rawa, limpahan
+裁 mengadili, memotong kain
+状 keadaan, surat
+工 kerajinan, pekerjaan
+建 membangun
+球 bola
+営 menjalankan usaha
+職 pekerjaan, jabatan
+証 bukti
+与 memberi
+急 bergegas, darurat
+止 berhenti
+送 mengirim, mengantar
+援 menolong
+供 mempersembahkan, menyediakan
+可 boleh, bisa
+役 peran, tugas
+構 susunan, sikap
+割 membagi, membelah
+身 tubuh, diri
+費 biaya
+付 melekat, memasang
+施 melaksanakan, memberi
+切 memotong
+由 alasan, asal
+説 penjelasan, teori
+転 berputar, berguling
+比 membandingkan
+難 sulit
+防 mencegah, melindungi
+補 melengkapi, menambah
+優 unggul, lembut
+夫 suami
+研 mengasah, meneliti
+収 memperoleh, memasukkan
+断 memutus, menolak
+井 sumur
+石 batu
+違 berbeda, salah
+消 padam, menghapus
+境 batas
+神 dewa
+番 giliran, nomor
+規 aturan, standar
+術 teknik, seni
+護 melindungi
+展 mengembangkan, membentangkan
+態 sikap, keadaan
+導 membimbing
+鮮 segar, jelas
+備 persiapan, perlengkapan
+宅 rumah
+害 kerugian, bahaya
+配 membagikan
+副 wakil, sampingan
+算 menghitung
+視 melihat, memandang
+条 pasal
+幹 batang, pokok
+独 sendiri, Jerman
+警 memperingatkan, berjaga
+宮 istana, kuil Shinto
+究 meneliti, mendalami
+育 membesarkan, tumbuh
+席 tempat duduk
+輸 mengangkut
+訪 mengunjungi
+楽 musik, menyenangkan
+起 bangun, terjadi
+着 tiba, memakai
+乗 naik
+述 menyatakan
+残 tersisa
+想 gagasan, membayangkan
+線 garis, jalur
+率 tingkat, memimpin
+病 sakit, penyakit
+農 pertanian
+州 provinsi, negara bagian
+武 militer, bela diri
+声 suara
+質 mutu, sifat
+念 pikiran, keinginan
+待 menunggu
+試 mencoba, ujian
+族 keluarga, suku
+象 gajah, bentuk
+銀 perak
+域 wilayah
+助 menolong
+労 kerja, jerih payah
+例 contoh, kebiasaan
+衛 menjaga, pertahanan
+然 demikian, memang
+早 cepat, awal
+張 merentangkan
+映 memantulkan, menayangkan
+限 batas, membatasi
+親 orang tua, akrab
+額 dahi, jumlah uang
+監 mengawasi
+環 lingkaran, cincin
+験 menguji, pengalaman
+追 mengejar
+審 menilai, menyidangkan
+商 berdagang
+葉 daun
+義 kebenaran, kewajiban
+伝 menyampaikan
+働 bekerja
+形 bentuk
+景 pemandangan
+落 jatuh
+欧 Eropa
+担 memikul, menanggung
+好 suka
+退 mundur
+準 standar, setengah
+賞 hadiah, penghargaan
+訴 menuntut, mengadu
+辺 sekitar, tepi
+造 membuat, membangun
+英 Inggris, unggul
+被 menderita, tertutup
+株 saham, tunggul pohon
+頭 kepala
+技 keterampilan, teknik
+低 rendah
+医 dokter, pengobatan
+復 kembali, memulihkan
+仕 melayani, mengerjakan
+去 pergi, lalu
+姿 sosok, wujud
+味 rasa
+負 kalah, menanggung
+閣 menara, kabinet
+韓 Korea
+渡 menyeberang, menyerahkan
+失 kehilangan
+移 berpindah
+差 selisih, perbedaan
+衆 orang banyak
+個 satuan, perseorangan
+門 gerbang
+写 menyalin, memotret
+評 menilai, ulasan
+課 pelajaran, seksi
+末 akhir, ujung
+守 menjaga, mematuhi
+若 muda
+脳 otak
+極 kutub, sangat
+種 jenis, benih
+美 indah
+岡 bukit
+影 bayangan
+命 nyawa, perintah
+含 mengandung
+福 keberuntungan, kebahagiaan
+蔵 gudang, menyimpan
+量 jumlah, takaran
+望 harapan, menginginkan
+松 pohon pinus
+非 bukan, salah
+撃 menyerang, menembak
+佐 membantu, pembantu
+核 inti, nuklir
+観 mengamati, pandangan
+察 menduga, memahami
+整 merapikan, mengatur
+段 tingkat, anak tangga
+横 samping, mendatar
+融 meleleh, melebur
+型 cetakan, model
+深 dalam
+字 huruf
+答 jawaban
+夜 malam
+製 buatan, memproduksi
+票 kartu suara, tiket
+況 keadaan
+音 bunyi, suara
+申 mengatakan
+様 cara, keadaan
+財 harta, kekayaan
+港 pelabuhan
+識 mengenali, pengetahuan
+注 menuang, memusatkan
+呼 memanggil
+渉 berhubungan, menyeberang
+達 mencapai
+良 baik
+響 bergema
+阪 lereng
+帰 pulang
+針 jarum
+専 khusus, semata
+推 menduga, mendorong
+谷 lembah
+候 musim, iklim
+史 sejarah
+階 lantai, tangga
+程 taraf, kira-kira
+満 penuh
+敗 kalah, gagal
+管 pipa, mengelola
+値 nilai, harga
+歌 lagu, bernyanyi
+突 menusuk, tiba-tiba
+兵 prajurit
+接 menyentuh, menyambung
+請 memohon, meminta
+器 wadah, alat
+士 samurai, orang terpelajar
+光 cahaya
+討 menyerang, membahas
+路 jalan
+悪 buruk, jahat
+科 jurusan, bidang
+攻 menyerang
+崎 tanjung
+督 mengawasi, memimpin
+授 memberi, mengajarkan
+催 menyelenggarakan
+細 tipis, rinci
+効 berkhasiat, efek
+図 gambar, peta
+積 menumpuk, luas
+丸 bulat
+他 lain
+及 mencapai, serta
+湾 teluk
+録 merekam, catatan
+処 menangani
+省 kementerian, menghemat
+旧 lama, dahulu
+室 ruangan
+憲 konstitusi
+太 gemuk, tebal
+橋 jembatan
+歩 berjalan kaki
+離 berpisah, menjauh
+岸 tepi air, pantai
+客 tamu, pelanggan
+風 angin, gaya
+紙 kertas
+激 hebat, keras
+否 menolak, tidak
+周 sekeliling
+師 guru, ahli
+摘 memetik
+材 bahan, kayu
+登 mendaki
+系 sistem, garis keturunan
+批 mengkritik
+郎 putra, laki-laki
+易 mudah, ramalan
+健 sehat
+黒 hitam
+戸 pintu
+速 cepat
+存 ada, mengetahui
+春 musim semi
+飛 terbang
+殺 membunuh
+央 tengah
+券 tiket, kupon
+赤 merah
+号 nomor, julukan
+単 tunggal, sederhana
+盟 persekutuan, sumpah
+座 duduk, tempat duduk
+青 biru, hijau
+破 merobek, merusak
+編 menyusun, merajut
+捜 mencari
+竹 bambu
+除 menyingkirkan, kecuali
+完 lengkap, selesai
+降 turun
+超 melampaui
+責 menyalahkan, tanggung jawab
+並 berjajar, biasa
+療 mengobati
+従 mengikuti, mematuhi
+修 mempelajari, memperbaiki
+捕 menangkap
+隊 pasukan, regu
+危 berbahaya
+採 memetik, mengambil
+織 menenun
+森 hutan
+競 bersaing, berlomba
+拡 memperluas
+故 mendiang, alasan
+館 gedung
+振 mengayun, melambai
+給 memberi, gaji
+屋 toko, atap
+介 menengahi
+弁 kelopak, pidato
+根 akar
+色 warna
+苦 menderita, pahit
+就 mulai bekerja, menempati
+迎 menyambut, menjemput
+走 berlari
+販 berjualan
+園 taman, kebun
+具 alat, perlengkapan
+異 berbeda, aneh
+歴 riwayat, perjalanan waktu
+辞 kata, berhenti kerja
+将 jenderal, pemimpin
+秋 musim gugur
+因 sebab
+献 mempersembahkan
+厳 ketat, khidmat
+馬 kuda
+愛 cinta, kasih
+幅 lebar
+維 mengikat, serat
+富 kekayaan, kaya
+浜 pantai
+遺 meninggalkan, mewariskan
+彼 dia, itu
+般 umum, segala
+未 belum
+塁 benteng, base
+貿 perdagangan
+講 kuliah, ceramah
+邦 negeri, Jepang
+舞 menari
+林 hutan kecil
+装 berpakaian, memasang
+諸 berbagai
+夏 musim panas
+素 unsur, polos
+亡 meninggal, binasa
+劇 drama
+河 sungai
+遣 mengutus, mengirim
+航 berlayar
+抗 melawan
+冷 dingin
+模 meniru, contoh
+雄 jantan, gagah
+適 cocok
+婦 wanita, istri
+鉄 besi
+寄 mendekat, mampir
+益 manfaat, keuntungan
+込 padat, masuk ke dalam
+顔 wajah
+緊 tegang, ketat
+類 jenis
+児 anak kecil
+余 sisa, berlebih
+禁 larangan
+印 tanda, cap
+逆 terbalik, menentang
+王 raja
+返 mengembalikan, membalas
+標 tanda, sasaran
+換 menukar
+久 lama
+短 pendek
+油 minyak
+妻 istri
+暴 kekerasan, mengamuk
+輪 roda, lingkaran
+占 meramal, menduduki
+宣 mengumumkan
+背 punggung, tinggi badan
+昭 terang, jelas
+廃 menghapus, terbengkalai
+植 menanam
+熱 panas, demam
+宿 penginapan
+薬 obat
+江 teluk kecil
+清 jernih, murni
+習 belajar
+険 curam, berbahaya
+頼 meminta tolong, mengandalkan
+僚 rekan kerja, pejabat
+覚 mengingat, terbangun
+吉 keberuntungan
+盛 makmur, ramai
+船 kapal
+倍 kali lipat
+均 rata
+億 seratus juta
+途 jalan, tengah jalan
+圧 tekanan
+芸 seni, keterampilan
+許 mengizinkan, memaafkan
+皇 kaisar
+臨 menghadapi, menghadiri
+踏 menginjak
+署 kantor, tanda tangan
+抜 mencabut
+壊 merusak, rusak
+債 utang
+便 praktis, pos
+伸 memanjang, merentang
+留 tinggal, menahan
+罪 dosa, kejahatan
+停 berhenti
+興 minat, membangkitkan
+爆 meledak
+陸 daratan
+玉 permata, bola
+源 sumber
+儀 upacara, tata cara
+波 ombak, gelombang
+創 menciptakan, luka
+障 menghalangi
+継 mewarisi, meneruskan
+筋 otot, urat
+狙 membidik
+帯 sabuk, zona
+延 memperpanjang, menunda
+羽 bulu, sayap
+努 berusaha keras
+固 keras, mengeras
+闘 bertarung
+精 roh, tenaga
+則 aturan
+葬 mengubur, pemakaman
+乱 kacau, kerusuhan
+避 menghindar
+普 umum, luas
+散 berserakan, tersebar
+司 mengurus, pejabat
+康 kesehatan, tenteram
+測 mengukur
+豊 melimpah, subur
+洋 samudra, gaya Barat
+静 tenang, sunyi
+善 kebaikan
+逮 menangkap
+婚 pernikahan
+厚 tebal
+喜 gembira
+齢 usia
+囲 mengelilingi
+卒 lulus, prajurit
+迫 mendesak
+略 singkatan, siasat
+承 menyetujui, menerima
+浮 mengapung
+惑 bingung, tergoda
+崩 runtuh
+順 urutan, patuh
+紀 zaman, catatan
+聴 mendengarkan
+脱 melepas, meloloskan diri
+旅 perjalanan
+絶 terputus, putus
+級 tingkat, kelas
+幸 bahagia, keberuntungan
+岩 batu karang
+練 berlatih, mengasah
+押 menekan, mendorong
+軽 ringan
+倒 roboh, menjatuhkan
+了 selesai, memahami
+庁 kantor pemerintah
+博 berwawasan luas, doktor
+城 kastel, benteng
+患 menderita sakit
+締 mengikat, mengencangkan
+等 setara, dan lain-lain
+救 menyelamatkan
+執 memegang, melaksanakan
+層 lapisan
+版 cetakan, edisi
+老 tua, menua
+令 perintah
+角 sudut, tanduk
+絡 terjalin, melilit
+損 kerugian, rusak
+房 rumbai, kamar
+募 merekrut, menggalang
+曲 lagu, membengkok
+撤 menarik diri, menyingkirkan
+裏 belakang, sisi balik
+払 membayar, menyapu
+削 menyerut, mengurangi
+密 rahasia, padat
+庭 halaman, taman
+徒 murid, jalan kaki
+措 mengesampingkan, menangani
+仏 Buddha, Prancis
+績 prestasi, hasil kerja
+築 membangun
+貨 barang, uang
+志 cita-cita, niat
+混 bercampur
+載 memuat
+昇 naik
+池 kolam
+陣 barisan, kubu
+我 aku, diri
+勤 bekerja, rajin
+為 demi, berbuat
+血 darah
+遅 lambat, terlambat
+抑 menekan, menahan
+幕 tirai, babak
+居 berada, tinggal
+染 mewarnai, ternoda
+温 hangat
+雑 campur aduk, kasar
+招 mengundang
+奈 Nara, bagaimana
+季 musim
+困 kesulitan, bingung
+星 bintang
+傷 luka, melukai
+永 abadi, lama
+択 memilih
+秀 unggul
+著 menulis buku, menonjol
+徴 tanda, memungut
+誌 majalah, catatan
+庫 gudang
+弾 peluru, memetik alat musik
+償 mengganti rugi
+刊 menerbitkan
+像 patung, gambar
+功 jasa, keberhasilan
+拠 landasan, berdasarkan
+香 aroma, dupa
+欠 kurang, tidak ada
+更 memperbarui, larut malam
+秘 rahasia
+拒 menolak
+刑 hukuman
+坂 tanjakan, lereng
+刻 mengukir, mencincang
+底 dasar
+賛 setuju, memuji
+塚 gundukan tanah
+致 menyebabkan, melakukan
+抱 memeluk
+繰 menggulung, mengulang
+服 pakaian, patuh
+犯 kejahatan, melanggar
+尾 ekor
+描 menggambar, melukiskan
+布 kain, menyebarkan
+恐 takut
+寺 kuil Buddha
+鈴 lonceng kecil
+盤 papan, piringan
+息 napas, putra
+宇 langit, atap
+項 butir, pokok bahasan
+喪 berkabung, kehilangan
+伴 menyertai
+遠 jauh
+養 memelihara, mengasuh
+懸 bergantung, mempertaruhkan
+戻 kembali
+街 kota, jalan kota
+巨 raksasa
+震 berguncang, gemetar
+願 permohonan, harapan
+絵 gambar, lukisan
+希 harapan, langka
+越 melampaui, menyeberangi
+契 perjanjian
+掲 memasang, menampilkan
+躍 melompat
+棄 membuang, meninggalkan
+欲 keinginan, nafsu
+痛 sakit, nyeri
+触 menyentuh
+邸 rumah besar, kediaman
+依 bergantung
+籍 daftar resmi, keanggotaan
+汚 kotor, mengotori
+縮 menyusut
+還 kembali
+枚 lembar
+属 termasuk, tergolong
+笑 tertawa
+互 saling
+複 ganda, rangkap
+慮 pertimbangan
+郵 pos
+束 ikat, mengikat
+仲 hubungan
+栄 jaya, kemakmuran
+札 kartu, uang kertas
+枠 bingkai, kerangka
+似 mirip
+夕 petang
+恵 anugerah, berkah
+板 papan
+列 barisan, deretan
+露 embun, terungkap
+沖 lepas pantai
+探 mencari, menjelajah
+逃 melarikan diri
+借 meminjam
+緩 longgar, melonggarkan
+節 ruas, musim
+需 permintaan, kebutuhan
+骨 tulang
+射 menembak, memanah
+傾 miring, condong
+届 sampai, melaporkan
+曜 hari dalam seminggu
+遊 bermain
+迷 tersesat, bimbang
+夢 mimpi
+巻 gulungan, jilid
+購 membeli
+揮 mengayunkan, mengerahkan
+君 kamu, penguasa
+燃 terbakar
+充 mengisi, mencukupi
+閉 menutup
+緒 tali, permulaan
+跡 jejak, bekas
+包 membungkus
+駐 menetap, berhenti
+貢 upeti, menyumbang
+鹿 rusa
+弱 lemah
+却 mundur, menolak
+端 ujung, tepi
+賃 upah, sewa
+折 melipat, patah
+紹 memperkenalkan
+獲 menangkap, memperoleh
+郡 kabupaten
+併 menggabungkan
+草 rumput
+徹 menembus, tuntas
+貴 berharga, mulia
+埼 tanjung
+衝 bertabrakan
+焦 hangus, gelisah
+奪 merampas
+雇 mempekerjakan
+災 bencana
+浦 teluk kecil, pesisir
+暮 senja, penghidupan
+替 mengganti, menukar
+析 menguraikan
+預 menitipkan, menyimpan
+焼 membakar, memanggang
+簡 sederhana, ringkas
+譲 menyerahkan, mengalah
+称 sebutan, memuji
+肉 daging
+納 menyetor, menyimpan
+樹 pohon
+挑 menantang
+章 bab, lencana
+臓 organ dalam
+律 hukum, irama
+誘 mengajak, memikat
+紛 tercampur, membingungkan
+貸 meminjamkan
+至 sampai, mencapai
+宗 agama, aliran
+促 mendorong, mendesak
+慎 berhati-hati
+控 menahan diri, mencatat
+贈 menghadiahkan
+握 menggenggam
+照 menyinari
+宙 angkasa
+酒 sake, minuman keras
+俊 cemerlang, berbakat
+銭 uang, koin
+薄 tipis, encer
+堂 aula, balai
+渋 sepat, enggan
+群 kawanan, kelompok
+銃 senapan
+悲 sedih
+秒 detik
+操 mengendalikan
+携 membawa, terlibat
+奥 bagian dalam
+診 memeriksa pasien
+詰 mengisi padat, menekan
+託 menitipkan
+晴 cerah
+撮 memotret
+誕 kelahiran
+侵 menyerbu, melanggar
+括 mengikat, merangkum
+掛 menggantung
+謝 meminta maaf, berterima kasih
+双 pasangan
+孝 bakti kepada orang tua
+刺 menusuk, duri
+到 tiba, mencapai
+駆 berlari, menggerakkan
+寝 tidur, berbaring
+透 tembus pandang
+津 pelabuhan
+壁 dinding
+稲 tanaman padi
+仮 sementara
+暗 gelap
+裂 robek, terbelah
+敏 cekatan, peka
+鳥 burung
+純 murni
+是 benar, ini
+飯 nasi, makanan
+排 menolak, mengeluarkan
+裕 berlebih, lapang
+堅 keras, kokoh
+訳 menerjemahkan, alasan
+盗 mencuri
+芝 rumput halaman
+綱 tali besar
+吸 mengisap, menghirup
+典 kitab, upacara
+賀 mengucapkan selamat
+扱 menangani
+顧 menoleh, meninjau kembali
+看 menjaga, melihat
+訟 menggugat
+戒 memperingatkan, larangan
+祉 kesejahteraan
+誉 kehormatan
+歓 kegembiraan
+勉 berusaha keras
+奏 memainkan musik
+勧 menganjurkan
+騒 ribut, berisik
+翌 berikutnya
+陽 matahari, positif
+閥 klik, golongan
+甲 zirah, tempurung
+快 menyenangkan, nyaman
+縄 tali
+片 sebelah, kepingan
+郷 kampung halaman
+敬 menghormati
+揺 bergoyang
+免 membebaskan, mengampuni
+既 sudah
+薦 merekomendasikan
+隣 sebelah, tetangga
+悩 risau, bermasalah
+華 bunga, kemegahan
+泉 mata air
+御 imbuhan hormat, mengendalikan
+範 teladan, batasan
+隠 bersembunyi
+冬 musim dingin
+徳 kebajikan
+皮 kulit
+哲 filsafat, bijak
+漁 menangkap ikan
+杉 pohon sugi
+里 kampung
+釈 menjelaskan
+己 diri sendiri
+荒 kasar, ganas
+貯 menabung
+硬 keras, kaku
+妥 tepat, damai
+威 wibawa, mengancam
+豪 hebat, mewah
+熊 beruang
+歯 gigi
+滞 tertunda, mandek
+微 halus, sedikit
+隆 menonjol, makmur
+埋 mengubur, menimbun
+症 gejala
+暫 sementara, sebentar
+忠 kesetiaan
+倉 gudang
+昼 siang
+茶 teh
+肝 hati (organ)
+柱 tiang
+喚 berteriak, memanggil
+沿 menyusuri
+妙 aneh, luar biasa
+唱 melantunkan
+祭 perayaan, memuja
+袋 kantong
+索 mencari, tali
+誠 ketulusan
+忘 lupa
+襲 menyerang
+雪 salju
+筆 kuas tulis
+吹 meniup, bertiup
+訓 ajaran, bacaan Jepang
+懇 ramah, akrab
+浴 mandi, bermandikan
+俳 haiku, aktor
+童 anak
+宝 harta karun
+柄 pola, gagang
+驚 terkejut
+麻 rami, mati rasa
+封 segel, menutup
+胸 dada
+娘 anak perempuan, gadis
+砂 pasir
+塩 garam
+誤 keliru
+剤 obat, ramuan
+瀬 arus deras, dangkalan
+趣 maksud, cita rasa
+陥 terperosok, jatuh
+斎 penyucian diri
+貫 menembus
+仙 pertapa sakti
+慰 menghibur
+賢 cerdas, bijak
+序 urutan, kata pengantar
+弟 adik laki-laki
+旬 sepuluh hari, musim puncak
+腕 lengan, keahlian
+兼 merangkap
+聖 suci
+旨 maksud, pokok
+即 seketika, yaitu
+洗 mencuci
+柳 pohon dedalu
+舎 pondok, bangunan
+偽 palsu, bohong
+較 membandingkan
+覇 kekuasaan, kejuaraan
+兆 pertanda, triliun
+床 lantai, tempat tidur
+畑 ladang
+慣 terbiasa
+詳 rinci
+毛 rambut, bulu
+緑 hijau
+尊 mulia, menghargai
+抵 menahan, menentang
+脅 mengancam
+祝 merayakan
+礼 sopan santun, terima kasih
+窓 jendela
+柔 lembut, lunak
+茂 rimbun
+犠 pengorbanan
+旗 bendera
+距 jarak
+雅 anggun
+飾 menghias
+網 jaring
+竜 naga
+詩 puisi
+昔 dahulu kala
+繁 rimbun, ramai
+殿 balairung, tuan
+濃 pekat, kental
+翼 sayap
+牛 sapi
+茨 semak berduri
+潟 laguna
+敵 musuh
+魅 memikat
+嫌 tidak suka, benci
+斉 serentak
+液 cairan
+貧 miskin
+敷 menggelar, menghampar
+擁 memeluk, melindungi
+衣 pakaian
+肩 bahu
+圏 lingkup, kawasan
+零 nol
+酸 asam
+兄 kakak laki-laki
+罰 hukuman
+怒 marah
+滅 musnah, hancur
+泳 berenang
+礎 batu fondasi
+腐 busuk
+祖 leluhur
+幼 masa kecil, kanak-kanak
+脚 kaki
+荷 barang bawaan
+潮 pasang surut, air laut
+梅 plum Jepang
+泊 menginap
+尽 habis, mengerahkan
+杯 gelas, cawan
+僕 saya (laki-laki), pelayan
+桜 sakura
+滑 licin, tergelincir
+孤 sendirian, yatim piatu
+黄 kuning
+炎 nyala api, radang
+賠 ganti rugi
+句 frasa, bait
+寿 umur panjang
+鋼 baja
+頑 keras kepala
+甘 manis
+臣 abdi, menteri
+鎖 rantai
+彩 mewarnai, warna
+摩 menggosok
+浅 dangkal
+励 berusaha giat, menyemangati
+掃 menyapu
+雲 awan
+掘 menggali
+縦 tegak lurus
+輝 bersinar
+蓄 menimbun, menyimpan
+軸 poros, sumbu
+巡 berkeliling
+疲 lelah
+稼 mencari nafkah
+瞬 sekejap, berkedip
+捨 membuang
+皆 semua
+砲 meriam
+軟 lunak
+噴 menyembur
+沈 tenggelam
+誇 bangga
+祥 pertanda baik
+牲 hewan kurban
+秩 ketertiban
+帝 kaisar
+唆 menghasut
+鳴 berbunyi, berkicau
+阻 menghalangi
+泰 tenteram, Thailand
+賄 suap, menyediakan
+撲 memukul
+凍 membeku
+堀 parit
+腹 perut
+菊 krisan
+絞 memeras, mencekik
+乳 susu, payudara
+煙 asap
+縁 jodoh, tepi
+唯 hanya
+膨 menggembung
+矢 anak panah
+耐 menahan, tahan
+恋 cinta, asmara
+塾 tempat les
+漏 bocor
+紅 merah tua
+慶 kegembiraan, perayaan
+猛 ganas, dahsyat
+芳 harum
+懲 menghukum, jera
+郊 pinggiran kota
+剣 pedang
+腰 pinggang
+炭 arang
+踊 menari
+彰 terang, nyata
+棋 shogi, permainan papan
+丁 blok kota
+冊 buku, jilid
+恒 tetap, selalu
+眠 tidur, mengantuk
+揚 mengangkat, menggoreng
+冒 menantang risiko
+勇 keberanian
+曽 dahulu, pernah
+械 mesin, perkakas
+倫 etika
+陳 menyatakan, memamerkan
+憶 mengingat
+怖 menakutkan
+犬 anjing
+菜 sayuran
+潜 menyelam, bersembunyi
+珍 langka
+梨 pir
+仁 welas asih
+克 mengatasi, menaklukkan
+岳 puncak gunung
+概 garis besar, umumnya
+拘 menahan, terikat
+墓 makam
+黙 diam
+須 wajib, mutlak perlu
+偏 condong, berat sebelah
+雰 suasana, kabut
+卵 telur
+遇 bertemu, memperlakukan
+湖 danau
+諮 berkonsultasi
+狭 sempit
+喫 makan, minum
+卓 meja, unggul
+干 kering, mengeringkan
+頂 puncak, menerima
+虫 serangga
+刷 mencetak
+亀 kura-kura
+糧 bekal, bahan pangan
+湯 air panas
+箱 kotak
+簿 buku catatan
+炉 tungku
+牧 menggembala
+殊 istimewa
+殖 berkembang biak
+艦 kapal perang
+溶 larut, meleleh
+輩 sesama, rekan
+穴 lubang
+奇 aneh, ganjil
+慢 malas, sombong
+鶴 burung jenjang
+謀 merencanakan, bersekongkol
+暖 hangat
+拍 bertepuk, ketukan
+朗 ceria, lantang
+丈 panjang, tinggi
+鉱 bijih, mineral
+寛 lapang dada, santai
+覆 menutupi, terbalik
+胞 kantung, sel
+泣 menangis
+涙 air mata
+隔 memisahkan, selang
+浄 bersih, menyucikan
+匹 ekor (hewan kecil), sepadan
+没 tenggelam, lenyap
+暇 waktu luang
+肺 paru-paru
+孫 cucu
+貞 kesetiaan, kesucian
+鑑 teladan, mencermati
+飼 memelihara hewan
+陰 teduh, bayangan
+銘 ukiran tulisan, nama pembuat
+鋭 tajam
+随 mengikuti
+烈 hebat, berkobar
+尋 bertanya, mencari
+稿 naskah
+枝 ranting, dahan
+丹 merah
+啓 membuka, mencerahkan
+丘 bukit
+棟 bangunan, bubungan atap
+壌 tanah
+漫 tanpa sengaja, meluap
+玄 misterius, hitam
+粘 lengket
+悟 sadar, memahami
+舗 toko, mengaspal
+妊 mengandung
+塗 mengecat, mengoles
+熟 matang
+軒 atap teritis, satuan rumah
+恩 budi baik
+毒 racun
+騰 melonjak
+往 pergi
+豆 kacang
+遂 mencapai, melaksanakan
+晩 malam
+狂 gila
+叫 berteriak
+栃 kastanya kuda
+岐 bercabang
+陛 yang mulia
+緯 garis lintang
+培 membudidayakan
+衰 melemah, merosot
+艇 perahu
+屈 membungkuk, menyerah
+径 garis tengah, jalan kecil
+淡 tipis, samar
+抽 menarik keluar
+披 membuka, mengungkapkan
+廷 istana, pengadilan
+錦 brokat
+准 setengah, semi
+暑 panas (cuaca)
+拝 menyembah, memuja
+奨 menganjurkan
+妹 adik perempuan
+浸 merendam
+剰 berlebih
+胆 empedu, nyali
+氷 es
+繊 halus, serat
+駒 kuda muda, bidak
+乾 kering
+虚 kosong, hampa
+棒 tongkat
+寒 dingin (cuaca)
+霊 roh
+帳 buku catatan, tirai
+悔 menyesal
+諭 menasihati
+祈 berdoa
+惨 mengenaskan
+虐 menganiaya
+翻 membalik, berkibar
+墜 jatuh dari ketinggian
+沼 rawa
+据 memasang, menempatkan
+肥 pupuk, gemuk
+徐 perlahan
+糖 gula
+搭 menaiki, memuat
+姉 kakak perempuan
+髪 rambut
+忙 sibuk
+盾 perisai
+脈 pembuluh, denyut nadi
+滝 air terjun
+拾 memungut
+軌 jalur roda, rel
+俵 karung jerami
+妨 mengganggu, menghalangi
+粉 tepung, bubuk
+擦 menggosok, lecet
+鯨 paus
+漢 Tiongkok
+糸 benang
+荘 vila, penginapan
+諾 persetujuan
+雷 petir, guntur
+漂 terapung, hanyut
+懐 merindukan, saku dada
+勘 firasat, menimbang
+綿 kapas
+栽 menanam
+才 bakat, umur
+拐 menculik
+駄 muatan kuda, sia-sia
+添 menambahkan, menyertai
+汗 keringat
+冠 mahkota
+斜 miring
+銅 tembaga
+鏡 cermin
+浪 ombak, mengembara
+亜 Asia, nomor dua
+覧 melihat
+詐 menipu
+壇 mimbar, panggung
+勲 jasa besar
+魔 iblis, setan
+酬 imbalan, membalas
+紫 ungu
+湿 lembap
+紋 lambang keluarga, pola
+卸 grosir
+奮 bersemangat, membangkitkan
+欄 kolom, pagar
+逸 menyimpang, terlepas
+涯 tepi, batas
+拓 membuka lahan
+眼 mata
+瓶 botol
+獄 penjara
+尚 masih, lagi pula
+阜 bukit
+彫 mengukir, memahat
+咲 mekar
+穏 tenang, tenteram
+顕 tampak, nyata
+巧 terampil
+矛 tombak
+垣 pagar
+召 memanggil
+欺 menipu
+釣 memancing
+缶 kaleng
+粧 berdandan
+隻 satuan kapal, sebelah
+葛 kudzu
+脂 lemak
+粛 khidmat, tertib
+愚 bodoh
+蒸 mengukus, uap
+遭 mengalami, tertimpa
+架 memasang melintang, rak
+鬼 raksasa, setan
+庶 rakyat biasa
+肌 kulit
+稚 kekanak-kanakan, muda
+靴 sepatu
+滋 bergizi
+幻 ilusi, khayalan
+煮 merebus
+姫 putri
+誓 bersumpah
+耕 membajak
+把 menggenggam, ikat
+践 menjalankan, menginjak
+呈 menyajikan, mempersembahkan
+疎 renggang, jauh
+仰 menengadah, memandang tinggi
+鈍 tumpul, lamban
+恥 malu, aib
+剛 kokoh, tangguh
+疾 cepat, penyakit
+征 menaklukkan
+砕 menghancurkan, pecah
+謡 lagu, nyanyian
+嫁 menantu perempuan, menikah
+謙 rendah hati
+后 permaisuri
+嘆 mengeluh, meratap
+菌 kuman, jamur
+鎌 sabit
+巣 sarang
+泥 lumpur
+頻 berulang kali
+琴 koto, kecapi
+班 regu, kelompok
+棚 rak
+潔 bersih, suci
+酷 kejam, parah
+宰 memimpin, mengelola
+廊 lorong
+寂 sepi
+隅 sudut, pojok
+偶 kebetulan, genap
+伏 tiarap, menunduk
+灯 lampu
+辛 pedas, pahit
+磨 mengasah, menggosok
+碁 go (permainan papan)
+俗 adat, duniawi
+漠 gurun, samar
+邪 jahat, sesat
+晶 kristal
+麦 gandum
+墨 tinta hitam
+鎮 menenangkan
+洞 gua
+履 memakai alas kaki, menjalankan
+劣 lebih rendah, kalah mutu
+那 apa
+殴 memukul, menghajar
+娠 hamil
+奉 mempersembahkan, mengabdi
+憂 murung, khawatir
+朴 sederhana, polos
+亭 paviliun, rumah makan
+姓 nama keluarga
+筒 tabung, silinder
+鼻 hidung
+怪 aneh, mencurigakan
+粒 butir
+詞 kata, kelas kata
+偉 hebat, agung
+酔 mabuk
+惜 menyayangkan, sayang
+穫 memanen
+佳 bagus, indah
+潤 basah, makmur
+悼 berduka, meratapi
+乏 kekurangan, langka
+胃 lambung
+該 yang bersangkutan
+赴 menuju, berangkat
+桑 murbei
+髄 sumsum, inti
+虎 harimau
+盆 nampan, perayaan Obon
+穂 bulir
+壮 gagah, megah
+堤 tanggul
+飢 kelaparan
+傍 di samping, sisi
+疫 wabah
+累 menumpuk, melibatkan
+痴 bodoh, dungu
+搬 mengangkut
+畳 tatami, melipat
+癒 menyembuhkan, sembuh
+寸 ukuran, sedikit
+郭 kompleks berpagar, benteng
+机 meja
+尿 air kencing
+凶 malapetaka, jahat
+吐 memuntahkan, meludah
+宴 perjamuan
+賓 tamu kehormatan
+虜 tawanan
+膚 kulit
+陶 tembikar
+鐘 lonceng
+憾 menyesali
+畿 wilayah sekitar ibu kota
+磁 magnet, porselen
+弥 semakin
+昆 serangga, keturunan
+粗 kasar
+訂 mengoreksi
+芽 tunas
+尻 pantat
+傘 payung
+騎 menunggang kuda
+寧 tenang, lebih baik
+濯 mencuci
+循 beredar, mengikuti
+忍 menahan, bersabar
+猫 kucing
+怠 malas, melalaikan
+如 seperti
+寮 asrama
+塔 menara, pagoda
+沸 mendidih
+鉛 timbal
+珠 mutiara
+凝 membeku, tekun
+苗 bibit
+獣 binatang buas
+哀 kesedihan, iba
+跳 melompat
+灰 abu
+匠 perajin, ahli
+菓 kue, manisan
+垂 menjuntai
+蛇 ular
+澄 jernih
+縫 menjahit
+僧 biksu
+幾 berapa, beberapa
+眺 memandang
+唐 Dinasti Tang, Tiongkok
+呉 memberi, Kerajaan Wu
+凡 biasa, umum
+憩 beristirahat
+媛 putri, wanita cantik
+溝 selokan, parit
+恭 hormat, santun
+刈 memotong, memangkas
+睡 tidur, mengantuk
+錯 kacau, tercampur
+伯 paman, pangkat count
+帽 topi
+穀 biji-bijian
+柿 kesemek
+陵 makam kaisar, bukit
+霧 kabut
+魂 jiwa
+枯 layu, mengering
+弊 keburukan, penyalahgunaan
+妃 permaisuri, putri
+舶 kapal besar
+餓 kelaparan
+腎 ginjal
+窮 terdesak, melarat
+掌 telapak tangan, mengurus
+麗 elok
+臭 bau busuk
+釜 kuali, ketel
+悦 kegirangan
+刃 mata pisau
+縛 mengikat
+暦 kalender
+宜 baik, sepatutnya
+盲 buta
+粋 gaya, murni
+辱 mempermalukan
+轄 mengendalikan, membawahi
+猿 monyet
+弦 senar, tali busur
+窒 menyumbat
+炊 menanak
+洪 banjir besar
+摂 mengambil, mewakili
+飽 jenuh, bosan
+冗 mubazir, berlebihan
+涼 sejuk
+桃 persik
+狩 berburu
+舟 perahu
+貝 kerang
+朱 merah vermilion
+渦 pusaran
+紳 pria terhormat
+枢 poros, pusat
+碑 monumen, prasasti
+鍛 menempa, melatih
+刀 pedang
+鼓 gendang
+裸 telanjang
+符 tanda, simbol
+猶 masih, lagi pula
+塊 gumpalan, bongkah
+旋 berputar
+弓 busur
+幣 uang
+膜 selaput
+扇 kipas
+脇 ketiak, samping
+腸 usus
+憎 membenci
+槽 bak, tangki
+鍋 panci
+慈 belas kasih
+皿 piring
+肯 menyetujui
+伐 menebang, menyerang
+漬 mengasinkan, merendam
+燥 kering
+糾 menyelidiki, menjalin
+墳 makam, gundukan
+坪 satuan luas (3,3 m²)
+畜 ternak
+紺 biru tua
+慌 panik, tergesa
+娯 hiburan
+舌 lidah
+羅 kain tipis, menjajarkan
+坊 anak laki-laki, biksu
+峡 ngarai
+俸 gaji
+厘 seperseratus, seperseribu
+峰 puncak
+醸 menyeduh, memfermentasi
+弔 belasungkawa
+乙 kedua, unik
+汁 kuah, sari
+尼 biksuni, biarawati
+遍 merata, di mana-mana
+衡 seimbang, timbangan
+薫 semerbak
+瓦 genting
+猟 berburu
+羊 domba
+款 pasal, keakraban
+閲 memeriksa, meninjau
+偵 memata-matai
+喝 membentak
+敢 berani
+胎 rahim, janin
+酵 fermentasi
+憤 geram
+豚 babi
+遮 menghalangi, memotong
+扉 daun pintu
+硫 belerang
+赦 mengampuni
+挫 patah semangat, terkilir
+挟 menjepit
+窃 mencuri
+泡 busa, gelembung
+又 lagi, juga
+慨 mengeluh, geram
+紡 memintal
+恨 dendam
+肪 lemak
+扶 membantu
+戯 bermain-main, bergurau
+忌 menghindari, tabu
+濁 keruh
+奔 berlari kencang
+斗 satuan takaran (18 liter), gayung
+迅 cepat
+肖 menyerupai
+鉢 mangkuk, pot
+朽 lapuk
+殻 cangkang, kulit luar
+享 menikmati, menerima
+藩 wilayah daimyo
+沙 pasir
+曇 mendung
+媒 perantara
+鶏 ayam
+禅 Zen
+嘱 mempercayakan
+胴 batang tubuh
+迭 bergantian
+挿 menyisipkan
+嵐 badai
+椎 tulang belakang, kastanya
+絹 sutra
+陪 mendampingi
+剖 membedah
+譜 notasi musik, silsilah
+悠 santai, jauh
+淑 anggun, lembut
+帆 layar kapal
+暁 fajar
+傑 hebat, menonjol
+笛 seruling, peluit
+奴 budak, orang itu
+誰 siapa
+錠 kunci, tablet
+拳 kepalan tangan
+遷 berpindah, beralih
+拙 kikuk, tidak mahir
+侍 samurai, melayani
+尺 satuan panjang (30 cm), ukuran
+峠 celah gunung, puncak
+篤 tulus, parah
+渇 haus, kering
+俺 aku (laki-laki)
+叔 paman, bibi
+雌 betina
+堪 menahan, sanggup
+叙 menceritakan, menganugerahkan
+酢 cuka
+吟 melantunkan
+逓 beruntun, meneruskan
+痕 bekas
+袖 lengan baju
+甚 amat sangat
+妖 memikat, gaib
+闇 kegelapan
+崇 memuja, mengagungkan
+漆 pernis
+岬 tanjung
+癖 kebiasaan
+愉 senang
+捉 menangkap
+礁 karang
+屯 markas, berkumpul
+姻 pernikahan
+賭 bertaruh
+擬 meniru
+塀 tembok pagar
+唇 bibir
+睦 rukun, akrab
+閑 senggang
+幽 terpencil, samar
+曹 pejabat, sesama
+詠 menggubah puisi
+卑 rendah, hina
+侮 meremehkan
+鋳 mengecor logam
+抹 mengoles, menghapus
+尉 perwira
+隷 budak, tunduk
+禍 malapetaka
+酪 produk susu
+茎 tangkai
+汎 meluas, pan-
+頃 sekitar, waktu
+帥 panglima
+逝 wafat
+滴 tetes
+汽 uap
+謎 teka-teki
+匿 menyembunyikan
+爪 kuku, cakar
+鍵 kunci
+襟 kerah
+蛍 kunang-kunang
+寡 sedikit, janda
+痢 diare
+庸 biasa, sedang
+坑 lubang galian
+藍 nila
+賊 perampok, pemberontak
+搾 memeras
+臼 lesung, lumpang
+畔 tepi, pematang
+唄 lagu
+孔 lubang
+呂 tulang punggung
+拷 menyiksa
+嬢 nona, putri
+渓 lembah sungai
+翁 kakek, pria tua
+廉 murah, jujur
+牙 taring
+謹 dengan hormat, menahan diri
+瞳 pupil mata
+湧 memancar, menyembul
+窯 tanur
+褒 memuji
+醜 buruk rupa
+升 satuan takaran (1,8 liter)
+殉 mati demi sesuatu
+煩 merepotkan, gundah
+枕 bantal
+劾 mendakwa
+堕 merosot, jatuh
+丼 mangkuk nasi
+租 pajak, sewa
+桟 palang, dermaga
+惧 takut, gentar
+婿 menantu laki-laki
+慕 merindukan, mengagumi
+罷 berhenti, menghentikan
+矯 meluruskan, membetulkan
+某 seseorang, tertentu
+囚 tahanan
+虹 pelangi
+泌 mengeluarkan cairan
+漸 berangsur-angsur
+膳 meja saji, hidangan
+蚊 nyamuk
+厄 kesialan
+藻 ganggang
+嫡 pewaris sah
+呪 kutukan
+斬 menebas
+怨 dendam
+串 tusuk sate
+嚇 mengancam
+凸 cembung
+腫 bengkak, tumor
+韻 rima
+霜 embun beku
+餅 kue mochi
+硝 sendawa, nitrat
+箸 sumpit
+勅 titah kaisar
+棺 peti mati
+儒 Konghucu
+斑 bercak
+摯 sungguh-sungguh
+愁 sedih, pilu
+楼 menara, bangunan tinggi
+眉 alis
+薪 kayu bakar
+堆 menumpuk
+褐 cokelat
+賜 menganugerahkan
+繕 memperbaiki, menambal
+栓 sumbat
+芯 inti, sumbu
+蜜 madu
+凹 cekung
+艶 kilau
+伺 berkunjung, menanyakan
+股 paha, selangkangan
+匂 bau, harum
+玩 bermain-main
+錬 menempa, melatih
+蜂 lebah
+衷 isi hati
+逐 mengejar, mengusir
+斥 menolak, mengusir
+詔 maklumat kaisar
+椅 kursi
+挨 mendekat
+憧 mendambakan
+宵 awal malam
+妄 sembarangan, khayalan
+酌 menuangkan sake
+蚕 ulat sutra
+餌 umpan, pakan
+頒 membagikan
+肢 anggota badan
+謄 menyalin
+脊 tulang punggung
+嗣 pewaris
+凄 mengerikan, dahsyat
+嫉 iri, cemburu
+膝 lutut
+恣 semaunya
+畝 bedengan, guludan
+抄 kutipan, petikan
+麺 mi
+戴 menerima, mengenakan
+爽 segar
+裾 kelim, kaki gunung
+惰 malas
+蛮 barbar
+旺 giat, berkembang
+冥 gelap, alam baka
+壱 satu (dalam dokumen)
+瑠 lapis lazuli
+侯 bangsawan, marquis
+麓 kaki gunung
+弧 busur lingkaran
+稽 memikirkan, berlatih
+蹴 menendang
+訃 kabar duka
+蓋 tutup
+畏 segan, takut
+喉 tenggorokan
+附 melampirkan, melekat
+但 tetapi
+芋 umbi, ubi
+拭 mengelap
+婆 nenek
+貼 menempelkan
+倣 mencontoh
+諦 menyerah, kebenaran
+煎 menyangrai, menyeduh
+緻 halus, teliti
+哺 menyusui
+罵 memaki
+乞 memohon
+倹 hemat
+嗅 mencium bau
+蔑 menghina
+繭 kepompong
+巾 kain lap, handuk
+斤 kati, kapak
+勾 membengkok
+且 lagi pula, sekaligus
+旦 pagi, fajar
+氾 meluap
+丙 ketiga
+𠮟 memarahi
+伎 keahlian
+弐 dua (dalam dokumen)
+吏 pejabat
+汰 menyaring, menyeleksi
+肘 siku
+冶 melebur logam
+沃 subur
+弄 mempermainkan
+宛 dialamatkan kepada
+苛 menyiksa, kejam
+采 dadu, memetik
+妬 cemburu
+刹 kuil
+拉 menculik, menyeret
+咽 tenggorokan, tersedak
+柵 pagar
+拶 mendesak
+勃 bangkit tiba-tiba
+昧 gelap, bodoh
+侶 teman, pendamping
+桁 balok, digit
+酎 arak
+捗 ada kemajuan
+朕 kami (sebutan diri kaisar)
+耗 berkurang, aus
+剝 mengupas, terkelupas
+萎 layu
+淫 cabul
+崖 tebing
+舷 sisi kapal
+梗 menyumbat, batang bunga
+戚 kerabat, sedih
+唾 ludah
+捻 memuntir
+羞 malu
+貪 serakah
+僅 hanya sedikit
+痩 kurus
+痘 cacar
+喩 perumpamaan
+虞 kekhawatiran
+窟 gua
+詣 berziarah
+隙 celah
+塞 menutup, menyumbat
+羨 iri
+腺 kelenjar
+詮 pembahasan
+塑 memodelkan tanah liat
+遡 menelusuri ke hulu
+遜 rendah hati
+溺 tenggelam, larut dalam
+頓 tiba-tiba, segera
+賂 suap
+傲 sombong
+毀 merusak
+彙 mengumpulkan sejenis
+慄 gemetar ketakutan
+楷 gaya tulisan kaisho
+塡 mengisi
+箇 satuan benda, butir
+綻 terbuka jahitannya, merekah
+貌 rupa
+瘍 bisul
+箋 kertas surat
+辣 pedas, tajam
+謁 menghadap raja
+遵 mematuhi
+潰 meremukkan
+賦 pungutan, sajak
+蔽 menutupi
+璃 kaca, lapis lazuli
+嘲 mengejek
+憬 mendambakan
+踪 jejak
+骸 kerangka, mayat
+墾 membuka lahan
+醒 terbangun, sadar
+諧 selaras
+錮 mengurung
+頰 pipi
+臆 ragu, isi hati
+爵 gelar bangsawan
+瞭 jelas
+曖 samar
+顎 rahang, dagu
+濫 berlebihan, meluap
+璧 permata
+璽 segel kaisar
+籠 keranjang, mengurung diri
+鬱 murung

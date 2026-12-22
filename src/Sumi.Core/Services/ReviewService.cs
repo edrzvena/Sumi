@@ -12,6 +12,7 @@ namespace Sumi.Core.Services;
 public sealed class ReviewService : IReviewService
 {
     private readonly ICharacterRepository _characters;
+    private readonly IDictionaryRepository _dictionary;
     private readonly FsrsScheduler _scheduler;
     private readonly ReviewOptions _options;
     private readonly TimeProvider _time;
@@ -22,11 +23,13 @@ public sealed class ReviewService : IReviewService
     public ReviewService(
         ILessonRepository lessons,
         ICharacterRepository characters,
+        IDictionaryRepository dictionary,
         FsrsScheduler scheduler,
         ReviewOptions options,
         TimeProvider time)
     {
         _characters = characters;
+        _dictionary = dictionary;
         _scheduler = scheduler;
         _options = options;
         _time = time;
@@ -40,7 +43,7 @@ public sealed class ReviewService : IReviewService
         _readings = lessons.GetAll().SelectMany(l => l.Quiz).Distinct().Select(q => q.ToDto()).ToList();
     }
 
-    public bool IsKnown(string item, ReviewKind kind) => _taught.ContainsKey((item, kind == ReviewKind.Word));
+    public bool IsKnown(string item, ReviewKind kind) => Find(item, kind == ReviewKind.Word) is not null;
 
     public IReadOnlyList<ScheduledReviewDto> Schedule(IReadOnlyList<ReviewResultDto> results)
     {
@@ -59,11 +62,21 @@ public sealed class ReviewService : IReviewService
 
     public ReviewCardsDto GetCards(IReadOnlyList<string> items, IReadOnlyList<string> words) => new(
         items.Select(i => (i, IsWord: false)).Concat(words.Select(w => (w, IsWord: true)))
-            .Select(key => _taught.GetValueOrDefault(key))
+            .Select(key => Find(key.Item1, key.IsWord))
             .OfType<Taught>()
             .Select(ToCard)
             .ToList(),
         _readings);
+
+    /// <summary>Kanji that no lesson teaches can come from the dictionary.</summary>
+    private Taught? Find(string item, bool isWord)
+    {
+        if (_taught.TryGetValue((item, isWord), out var taught))
+            return taught;
+        return !isWord && _dictionary.FindKanji(item)?.DisplayMeaning() is { } meaning
+            ? new Taught(new Reading(item, meaning, ReadingKind.Meaning), "kanji", null)
+            : null;
+    }
 
     private ReviewCardDto ToCard(Taught taught)
     {
@@ -75,7 +88,7 @@ public sealed class ReviewService : IReviewService
             kind,
             meaning,
             taught.Script,
-            isAmbiguous ? string.Join(" ", taught.Lesson.Letters.Select(l => l.Text).Where(l => l != text)) : null,
+            isAmbiguous ? string.Join(" ", taught.Lesson!.Letters.Select(l => l.Text).Where(l => l != text)) : null,
             kind == ReadingKind.Word ? [] : _characters.Find(text)?.Strokes.Select(s => s.ToDtos()).ToList() ?? []);
     }
 
@@ -92,7 +105,7 @@ public sealed class ReviewService : IReviewService
         return result.Kind == ReviewKind.Write && isQuick ? ReviewRating.Easy : ReviewRating.Good;
     }
 
-    private sealed record Taught(Reading Reading, string Script, Lesson Lesson)
+    private sealed record Taught(Reading Reading, string Script, Lesson? Lesson)
     {
         /// <summary>A kanji and a word can be written the same way.</summary>
         public (string Text, bool IsWord) Key => (Reading.Text, Reading.Kind == ReadingKind.Word);

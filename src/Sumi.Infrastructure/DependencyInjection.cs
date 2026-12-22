@@ -35,6 +35,9 @@ public static class DependencyInjection
         services.AddSingleton(new FsrsScheduler(reviews));
         services.AddSingleton<ICharacterRepository, SeedCharacterRepository>();
         services.AddSingleton<IKanjiRepository, SeedKanjiRepository>();
+        services.AddSingleton<IDictionaryRepository, SeedDictionaryRepository>();
+        services.AddSingleton<KanjiRecognizer>();
+        services.AddSingleton<IDictionaryService, DictionaryService>();
         services.AddSingleton<GradingEvaluator>();
         services.AddSingleton<ILessonRepository, SeedLessonRepository>();
         services.AddScoped<ILessonService, LessonService>();

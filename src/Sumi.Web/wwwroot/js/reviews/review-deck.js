@@ -12,15 +12,30 @@ export class ReviewDeck {
     this.#load();
   }
 
-  /** Starts keeping items that are not in the deck yet, due at once. Returns the ones that were new. */
-  add(items, now = new Date()) {
+  /**
+   * Starts keeping items that are not in the deck yet, due at once. Returns the ones that were new.
+   * @param source 'curriculum' for lessons, 'personal' for what the learner picked
+   */
+  add(items, now = new Date(), source = 'curriculum') {
     this.#load();
     const added = items.filter((item) => !this.#entries.has(keyOf(item)));
     for (const { item, kind } of added) {
-      this.#set({ item, kind, source: 'curriculum', memory: null, dueAt: now.toISOString() });
+      this.#set({ item, kind, source, memory: null, dueAt: now.toISOString() });
     }
     this.#save();
     return added;
+  }
+
+  /** Stops keeping items. */
+  remove(items) {
+    this.#load();
+    for (const item of items) this.#entries.delete(keyOf(item));
+    this.#save();
+  }
+
+  /** Why an item is in the deck, or null when it is not. */
+  sourceOf(item) {
+    return this.#sorted().find((entry) => entry.item === item && entry.kind !== 'word')?.source ?? null;
   }
 
   /** Takes over what the server scheduled. */

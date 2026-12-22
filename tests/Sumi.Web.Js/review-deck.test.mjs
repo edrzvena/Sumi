@@ -72,3 +72,12 @@ test('items that need sound are left out in silence but stay due', () => {
   assert.deepEqual(deck.due(at(1), { canHear: false }).map(({ kind }) => kind), ['read']);
   assert.equal(deck.due(at(1)).length, 2);
 });
+
+test('personal items keep their source and can be taken out again', () => {
+  const storage = memoryStorage();
+  const deck = new ReviewDeck(storage);
+  deck.add([{ item: '森', kind: 'write' }], at(1), 'personal');
+  assert.equal(new ReviewDeck(storage).sourceOf('森'), 'personal');
+  deck.remove([{ item: '森', kind: 'write' }]);
+  assert.equal(new ReviewDeck(storage).sourceOf('森'), null);
+});

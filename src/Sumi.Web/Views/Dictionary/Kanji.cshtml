@@ -1,0 +1,126 @@
+@model KanjiPageDto
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = $"Kanji {Model.Char}";
+    var used = Model.Readings.Where(r => r.Words.Count > 0).ToList();
+    var unused = Model.Readings.Where(r => r.Words.Count == 0).ToList();
+    var hasEnglish = !Model.IsTranslated && Model.Meaning is not null
+        || used.SelectMany(r => r.Words).Concat(Model.WholeWords).Concat(Model.IrregularWords).Any(w => !w.IsTranslated);
+    var hasIndonesian = Model.IsTranslated
+        || used.SelectMany(r => r.Words).Concat(Model.WholeWords).Concat(Model.IrregularWords).Any(w => w.IsTranslated);
+    var facts = new List<string> { $"{Model.StrokeCount} goresan" };
+    if (Model.Grade is <= 6)
+    {
+        facts.Add($"diajarkan di kelas {Model.Grade} SD di Jepang");
+    }
+    else if (Model.Grade is 8)
+    {
+        facts.Add("dipakai sehari-hari di Jepang");
+    }
+    if (Model.OldJlptLevel is { } level)
+    {
+        facts.Add($"level {level} di ujian JLPT lama");
+    }
+}
+<main class="kanji-page" id="kanji" data-character="@Model.Char">
+    <div class="meaning-head">
+        @if (Model.Strokes.Count > 0)
+        {
+            <svg class="hand-glyph" viewBox="0 0 109 109" id="glyph" role="img" aria-label="Kanji @Model.Char dengan nomor goresan"></svg>
+        }
+        else
+        {
+            <span class="print-glyph" lang="ja">@Model.Char</span>
+        }
+        <div>
+            <h1><span class="sr-only" lang="ja">@Model.Char</span> <span lang="@(Model.IsTranslated ? null : "en")">@(Model.Meaning ?? "Artinya tidak tercatat")</span></h1>
+            <p>@string.Join(", ", facts).</p>
+            @if (Model.Strokes.Count > 0)
+            {
+                <button type="button" class="link-button" id="play">Putar cara menulisnya</button>
+            }
+        </div>
+    </div>
+    @if (Model.Strokes.Count > 0)
+    {
+        <a class="button-primary" asp-action="Write" asp-route-character="@Model.Char">Latihan menulis</a>
+    }
+    else
+    {
+        <p class="field-help">Data goresan kanji ini belum ada, jadi belum bisa dilatih menulis.</p>
+    }
+    @if (Model.Meaning is not null)
+    {
+        <button type="button" class="button-secondary" id="add">Tambah ke latihanku</button>
+        <p class="field-help" id="add-note" role="status"></p>
+    }
+
+    @if (Model.Readings.Count > 0)
+    {
+        <h2>Cara baca</h2>
+    }
+    @foreach (var reading in used)
+    {
+        <h3><span class="kana" lang="ja">@reading.Reading</span> @reading.Latin <small>@(reading.IsChinese ? "bacaan asal Tiongkok" : "bacaan Jepang asli")</small></h3>
+        <ul class="words">
+            @foreach (var word in reading.Words)
+            {
+                <partial name="_Word" model="word" />
+            }
+        </ul>
+    }
+    @if (Model.IrregularWords.Count > 0)
+    {
+        <h3>Bacaan khusus</h3>
+        <ul class="words">
+            @foreach (var word in Model.IrregularWords)
+            {
+                <partial name="_Word" model="word" />
+            }
+        </ul>
+    }
+    @if (Model.WholeWords.Count > 0)
+    {
+        <h3>Dibaca sebagai satu kesatuan</h3>
+        <ul class="words">
+            @foreach (var word in Model.WholeWords)
+            {
+                <partial name="_Word" model="word" />
+            }
+        </ul>
+    }
+    @if (unused.Count > 0)
+    {
+        <h3>Tidak ada di kata umum</h3>
+        <p class="unused-readings">
+            @foreach (var reading in unused)
+            {
+                <span><span class="kana" lang="ja">@reading.Reading</span> @reading.Latin</span>
+            }
+        </p>
+    }
+
+    @if (Model.Parts.Count > 0)
+    {
+        <h2>Bagian pembentuknya</h2>
+        <div class="part-list">
+            @foreach (var part in Model.Parts)
+            {
+                <a class="kana" lang="ja" asp-action="Index" asp-route-parts="@part.Key" aria-label="Cari kanji lain dengan @part.Display">@part.Display</a>
+            }
+        </div>
+    }
+    @if (hasEnglish)
+    {
+        <p class="lessons-note">Arti berbahasa Inggris belum diterjemahkan.</p>
+    }
+    @if (hasIndonesian)
+    {
+        <p class="lessons-note">Arti bahasa Indonesianya belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+    }
+</main>
+<script type="application/json" id="strokes">@Json.Serialize(Model.Strokes)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/dictionary/kanji-page.js" asp-append-version="true"></script>
+}

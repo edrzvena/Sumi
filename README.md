@@ -67,6 +67,20 @@ The tests do not need the database.
    dotnet run --project tools/Sumi.DataPipeline -- export tests/Sumi.Tests/Fixtures/Samples/hiragana.jsonl
    ```
 
+## Update the dictionary
+
+The licence of the dictionary data asks for an update every month.
+
+1. Put these files, unpacked where needed, in one folder: `jmdict-eng-common`, `kanjidic2-en`, `kanjidic2-all`, `radkfile` and `kradfile` from [jmdict-simplified](https://github.com/scriptin/jmdict-simplified/releases), `JmdictFurigana.json` from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana/releases), and [`JMdict_e.gz`](http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz), still compressed.
+2. Clone [KanjiVG](https://github.com/KanjiVG/kanjivg).
+3. Rebuild the data files:
+
+   ```bash
+   dotnet run --project tools/Sumi.DataPipeline -- dictionary <kanjivg>/kanji <folder> src/Sumi.Infrastructure/Data/Seed
+   ```
+
+Indonesian meanings live in `tools/Sumi.DataPipeline/kanji-meanings.txt` and, for kanji in lessons, `kanji-selection.txt`.
+
 ## Configuration
 
 | Key | Purpose | Where |
@@ -80,4 +94,4 @@ The tests do not need the database.
 
 Stroke data comes from [KanjiVG](https://kanjivg.tagaini.net), copyright (C) 2009/2010/2011 Ulrich Apel, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Data derived from it is under the same licence.
 
-The beginner kanji, their example words and readings come from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) and used in conformance with its [licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0), through [jmdict-simplified](https://github.com/scriptin/jmdict-simplified). Furigana comes from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana). The Indonesian meanings are our own drafts, under the same licence.
+The dictionary, the beginner kanji, their example words and readings come from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) and used in conformance with its [licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0), as are the parts of kanji from [RADKFILE and KRADFILE](https://www.edrdg.org/krad/kradinf.html), through [jmdict-simplified](https://github.com/scriptin/jmdict-simplified). Furigana comes from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana). The Indonesian meanings are our own drafts, under the same licence.
