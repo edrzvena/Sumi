@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Sumi.Core.Interfaces.Repositories;
 using Sumi.Infrastructure.Data.Samples;
 
 namespace Sumi.DataPipeline;
@@ -11,12 +10,9 @@ public static class ExportCommand
     {
         await using var services = SampleDatabase.BuildServices();
         await using var scope = services.CreateAsyncScope();
-        var samples = await scope.ServiceProvider.GetRequiredService<IStrokeSampleRepository>().GetAllAsync();
+        var samples = await SampleDatabase.GetHumanSamplesAsync(scope.ServiceProvider);
         if (samples.Count == 0)
-        {
-            Console.Error.WriteLine("No samples yet. Collect them at /samples first.");
             return 1;
-        }
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outputPath))!);
         await using var file = File.Create(outputPath);

@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Sumi.Core.Dtos;
 using Sumi.Core.Enums;
-using Sumi.Core.Interfaces.Repositories;
 using Sumi.Core.Services;
 
 namespace Sumi.DataPipeline;
@@ -19,12 +18,9 @@ public static class EvaluateCommand
         await using var services = SampleDatabase.BuildServices();
         await using var scope = services.CreateAsyncScope();
 
-        var samples = await scope.ServiceProvider.GetRequiredService<IStrokeSampleRepository>().GetAllAsync();
+        var samples = await SampleDatabase.GetHumanSamplesAsync(scope.ServiceProvider);
         if (samples.Count == 0)
-        {
-            Console.Error.WriteLine("No samples yet. Collect them at /samples first.");
             return 1;
-        }
 
         var writers = samples.Select(s => s.Writer).Distinct().Count();
         Console.WriteLine($"{samples.Count} samples from {writers} writers");

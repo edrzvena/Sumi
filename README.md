@@ -46,7 +46,7 @@ The tests do not need the database.
 
 ## Tune the grading
 
-1. Have at least three people write samples at `/samples`, each with their own code. To let phones on the same Wi-Fi open the page, start the app with:
+1. Have at least three people write samples at `/samples`, each with their own code. Codes starting with `BOT-` are for scripts; steps 2 and 4 ignore them. To let phones on the same Wi-Fi open the page, start the app with:
 
    ```bash
    dotnet run --project src/Sumi.Web --launch-profile http --urls http://0.0.0.0:5296
