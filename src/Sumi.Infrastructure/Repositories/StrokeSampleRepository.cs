@@ -7,6 +7,9 @@ namespace Sumi.Infrastructure.Repositories;
 
 public sealed class StrokeSampleRepository(AppDbContext dbContext) : IStrokeSampleRepository
 {
+    public async Task<IReadOnlyList<StrokeSample>> GetAllAsync() =>
+        await dbContext.StrokeSamples.AsNoTracking().OrderBy(s => s.Id).ToListAsync();
+
     public async Task<IReadOnlyList<StrokeSample>> GetByWriterAsync(string writer) =>
         await dbContext.StrokeSamples.AsNoTracking().Where(s => s.Writer == writer).ToListAsync();
 

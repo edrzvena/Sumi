@@ -10,6 +10,8 @@ public sealed class FakeStrokeSampleRepository : IStrokeSampleRepository, IUnitO
 
     public List<StrokeSample> Saved { get; } = [];
 
+    public Task<IReadOnlyList<StrokeSample>> GetAllAsync() => Task.FromResult<IReadOnlyList<StrokeSample>>(Saved);
+
     public Task<IReadOnlyList<StrokeSample>> GetByWriterAsync(string writer) =>
         Task.FromResult<IReadOnlyList<StrokeSample>>(Saved.Where(s => s.Writer == writer).ToList());
 

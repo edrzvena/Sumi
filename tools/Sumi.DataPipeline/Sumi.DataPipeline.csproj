@@ -10,10 +10,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Same store as Sumi.Web, so both use one connection string. -->
+    <UserSecretsId>69029b5f-aefc-4249-a309-079ae36ff114</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="print-differences.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\Sumi.Web\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

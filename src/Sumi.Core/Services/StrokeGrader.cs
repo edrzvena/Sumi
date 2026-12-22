@@ -46,6 +46,10 @@ public sealed class StrokeGrader(StrokeGradingOptions options)
         InputDevice device) =>
         GradeCharacter(character, [.. previousStrokes, newStroke], strictness, device).Strokes[^1];
 
+    /// <summary>Measures one stroke against one reference stroke without judging it.</summary>
+    public StrokeScores Compare(IReadOnlyList<StrokePoint> userStroke, IReadOnlyList<StrokePoint> referenceStroke) =>
+        Measure(Resample(userStroke), Resample(referenceStroke));
+
     private CharacterGradeResult GradeAgainst(
         IReadOnlyList<IReadOnlyList<StrokePoint>> reference,
         IReadOnlyList<IReadOnlyList<StrokePoint>> user,
