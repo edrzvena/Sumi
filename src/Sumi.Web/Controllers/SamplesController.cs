@@ -6,6 +6,6 @@ namespace Sumi.Web.Controllers;
 [RequiresSampleCollection]
 public class SamplesController : Controller
 {
-    [HttpGet("/uji-coba")]
+    [HttpGet("/samples")]
     public IActionResult Index() => View();
 }

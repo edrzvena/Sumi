@@ -108,36 +108,36 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
 
     [Theory]
     [InlineData("/", "Coba tulis huruf pertamamu")]
-    [InlineData("/belajar", "Bunyi gabungan 3")]
-    [InlineData("/belajar/a", "id=\"lesson-data\"")]
+    [InlineData("/lessons", "Bunyi gabungan 3")]
+    [InlineData("/lessons/a", "id=\"lesson-data\"")]
     public async Task Pages_are_Indonesian_and_link_to_data_sources(string url, string content)
     {
         var html = await _client.GetStringAsync(url);
 
         Assert.Contains("<html lang=\"id\">", html);
         Assert.Contains(content, html);
-        Assert.Contains("href=\"/sumber-data\"", html);
+        Assert.Contains("href=\"/data-sources\"", html);
     }
 
     [Fact]
     public async Task Unreviewed_lessons_are_labelled()
     {
-        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/belajar"));
-        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/belajar/ka"));
+        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/lessons"));
+        Assert.Contains("belum diperiksa", await _client.GetStringAsync("/lessons/ka"));
     }
 
     [Fact]
     public async Task Every_lesson_opens_and_unknown_ones_are_not_found()
     {
         foreach (var lesson in SeedData.HiraganaLessons())
-            Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync($"/belajar/{lesson.Slug}")).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/belajar/tidak-ada")).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync($"/lessons/{lesson.Slug}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/lessons/missing")).StatusCode);
     }
 
     [Fact]
     public async Task Data_sources_page_credits_KanjiVG_and_its_license()
     {
-        var html = await _client.GetStringAsync("/sumber-data");
+        var html = await _client.GetStringAsync("/data-sources");
 
         Assert.Contains("KanjiVG", html);
         Assert.Contains("CC BY-SA 3.0", html);

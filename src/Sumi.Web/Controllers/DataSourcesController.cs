@@ -4,6 +4,6 @@ namespace Sumi.Web.Controllers;
 
 public class DataSourcesController : Controller
 {
-    [HttpGet("/sumber-data")]
+    [HttpGet("/data-sources")]
     public IActionResult Index() => View();
 }

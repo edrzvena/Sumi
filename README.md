@@ -1,55 +1,66 @@
 # Sumi (墨)
 
-Web belajar menulis huruf Jepang dari nol untuk orang Indonesia. Setiap goresan dinilai: urutan, arah, dan bentuknya.
+A web app that teaches Indonesian speakers to write Japanese from zero. Every stroke is graded on its order, direction and shape. The interface is in Indonesian; the code is in English.
 
-## Menjalankan di komputer sendiri
+## Run it locally
 
-Butuh .NET SDK 10 dan Docker.
+You need the .NET 10 SDK and Docker.
 
-1. Buat database PostgreSQL. Ganti `PASSWORD` dengan password pilihanmu.
+1. Create the PostgreSQL database. Replace `PASSWORD` with one of your own.
 
    ```bash
    docker run --name sumi-postgres -e POSTGRES_USER=sumi -e POSTGRES_PASSWORD=PASSWORD -e POSTGRES_DB=sumi \
      -p 127.0.0.1:5433:5432 -v sumi-postgres:/var/lib/postgresql -d postgres:18
    ```
 
-2. Simpan alamat database di user-secrets, bukan di `appsettings.json`.
+2. Keep the connection string in user-secrets, not in `appsettings.json`.
 
    ```bash
    dotnet user-secrets set "ConnectionStrings:Default" \
      "Host=localhost;Port=5433;Database=sumi;Username=sumi;Password=PASSWORD" --project src/Sumi.Web
    ```
 
-3. Buat tabelnya. Ulangi langkah ini setiap kali ada migration baru.
+3. Create the tables. Repeat this whenever there is a new migration.
 
    ```bash
    dotnet tool restore
    dotnet ef database update --project src/Sumi.Infrastructure --startup-project src/Sumi.Web
    ```
 
-4. Jalankan, lalu buka http://localhost:5296.
+4. Start the app and open http://localhost:5296.
 
    ```bash
    dotnet run --project src/Sumi.Web --launch-profile http
    ```
 
-Setelah komputer dinyalakan ulang, hidupkan lagi databasenya dengan `docker start sumi-postgres`.
+After restarting the computer, bring the database back with `docker start sumi-postgres`.
 
-## Test
+## Tests
 
 ```bash
 dotnet test
-node --test tests/Sumi.Web.Js/*.test.mjs   # butuh Node.js 22 atau lebih baru
+node --test tests/Sumi.Web.Js/*.test.mjs   # needs Node.js 22 or later
 ```
 
-Test tidak membutuhkan database.
+The tests do not need the database.
 
-## Konfigurasi
+## Tune the grading
 
-| Kunci | Isi | Tempat |
+1. Have at least three people write samples at `/samples`, each with their own code.
+2. Measure the current thresholds against those samples:
+
+   ```bash
+   dotnet run --project tools/Sumi.DataPipeline -- evaluate
+   ```
+
+3. Adjust `StrokeGrading` in `src/Sumi.Web/appsettings.json` and measure again.
+
+## Configuration
+
+| Key | Purpose | Where |
 | --- | --- | --- |
-| `ConnectionStrings:Default` | Alamat database PostgreSQL | user-secrets, atau environment variable `ConnectionStrings__Default` di server |
-| `SampleCollection:Enabled` | Menyalakan halaman pengumpulan data uji di `/uji-coba` | `appsettings.Development.json`; di server biarkan mati |
-| `StrokeGrading` | Ambang batas penilaian goresan | `appsettings.json` |
+| `ConnectionStrings:Default` | PostgreSQL connection string | user-secrets, or the environment variable `ConnectionStrings__Default` on a server |
+| `SampleCollection:Enabled` | Turns on the `/samples` page for testers | on in `appsettings.Development.json`; leave it off on a server |
+| `StrokeGrading` | Grading thresholds | `appsettings.json` |
 
-Lisensi data pihak ketiga ada di [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Licences of third-party data are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

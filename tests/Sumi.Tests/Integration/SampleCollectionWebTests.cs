@@ -29,7 +29,7 @@ public class SampleCollectionWebTests(TestWebApplicationFactory factory) : IClas
     {
         var client = Client(enabled: false);
 
-        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/uji-coba")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/samples")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/samples?writer=W1")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.PostAsJsonAsync("/api/samples", Sample(ThreeStrokes))).StatusCode);
     }
@@ -38,7 +38,7 @@ public class SampleCollectionWebTests(TestWebApplicationFactory factory) : IClas
     public async Task Writer_saves_a_sample_and_gets_the_next_task()
     {
         var client = Client(enabled: true);
-        Assert.Contains("Kode penulis", await client.GetStringAsync("/uji-coba"));
+        Assert.Contains("Kode penulis", await client.GetStringAsync("/samples"));
 
         var response = await client.PostAsJsonAsync("/api/samples", Sample(ThreeStrokes));
         response.EnsureSuccessStatusCode();

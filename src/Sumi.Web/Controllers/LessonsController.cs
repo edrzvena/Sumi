@@ -5,13 +5,13 @@ namespace Sumi.Web.Controllers;
 
 public class LessonsController(ILessonService lessons) : Controller
 {
-    [HttpGet("/belajar")]
+    [HttpGet("/lessons")]
     public IActionResult Index() => View(lessons.GetAll());
 
-    [HttpGet("/belajar/{slug}")]
+    [HttpGet("/lessons/{slug}")]
     public IActionResult Lesson(string slug) =>
         lessons.Get(slug) is { } lesson ? View(lesson) : NotFound();
 
-    [HttpGet("/tulis")]
+    [HttpGet("/write")]
     public IActionResult Write() => RedirectToAction(nameof(Lesson), new { slug = lessons.GetAll()[0].Slug });
 }

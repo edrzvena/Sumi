@@ -93,19 +93,19 @@
       "quiz": [{"text": "ぱ", "sound": "pa"}, {"text": "ぴ", "sound": "pi"}, {"text": "ぷ", "sound": "pu"}, {"text": "ぺ", "sound": "pe"}, {"text": "ぽ", "sound": "po"}]
     },
     {
-      "slug": "gabungan-1",
+      "slug": "combined-1",
       "title": "Bunyi gabungan 1",
       "letters": [{"text": "ゃ", "sound": "ya kecil"}, {"text": "ゅ", "sound": "yu kecil"}, {"text": "ょ", "sound": "yo kecil"}],
       "quiz": [{"text": "きゃ", "sound": "kya"}, {"text": "きゅ", "sound": "kyu"}, {"text": "きょ", "sound": "kyo"}, {"text": "しゃ", "sound": "sha"}, {"text": "しゅ", "sound": "shu"}, {"text": "しょ", "sound": "sho"}, {"text": "ちゃ", "sound": "cha"}, {"text": "ちゅ", "sound": "chu"}, {"text": "ちょ", "sound": "cho"}]
     },
     {
-      "slug": "gabungan-2",
+      "slug": "combined-2",
       "title": "Bunyi gabungan 2",
       "letters": [{"text": "っ", "sound": "tsu kecil"}],
       "quiz": [{"text": "にゃ", "sound": "nya"}, {"text": "にゅ", "sound": "nyu"}, {"text": "にょ", "sound": "nyo"}, {"text": "ひゃ", "sound": "hya"}, {"text": "ひゅ", "sound": "hyu"}, {"text": "ひょ", "sound": "hyo"}, {"text": "みゃ", "sound": "mya"}, {"text": "みゅ", "sound": "myu"}, {"text": "みょ", "sound": "myo"}, {"text": "りゃ", "sound": "rya"}, {"text": "りゅ", "sound": "ryu"}, {"text": "りょ", "sound": "ryo"}]
     },
     {
-      "slug": "gabungan-3",
+      "slug": "combined-3",
       "title": "Bunyi gabungan 3",
       "letters": [],
       "quiz": [{"text": "ぎゃ", "sound": "gya"}, {"text": "ぎゅ", "sound": "gyu"}, {"text": "ぎょ", "sound": "gyo"}, {"text": "じゃ", "sound": "ja"}, {"text": "じゅ", "sound": "ju"}, {"text": "じょ", "sound": "jo"}, {"text": "びゃ", "sound": "bya"}, {"text": "びゅ", "sound": "byu"}, {"text": "びょ", "sound": "byo"}, {"text": "ぴゃ", "sound": "pya"}, {"text": "ぴゅ", "sound": "pyu"}, {"text": "ぴょ", "sound": "pyo"}]
