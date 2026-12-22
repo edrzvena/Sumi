@@ -5,7 +5,7 @@ using Sumi.Core.Enums;
 
 namespace Sumi.Infrastructure.Data.Seed;
 
-/// <summary>JSON file of lessons; the review status applies to every lesson in the file.</summary>
+/// <summary>JSON file of lessons; the stage and review status apply to every lesson in the file.</summary>
 public static class LessonSeedFile
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
@@ -22,13 +22,14 @@ public static class LessonSeedFile
         {
             Slug = l.Slug,
             Title = l.Title,
+            Stage = file.Stage,
             Status = file.Status,
             Letters = l.Letters,
             Quiz = l.Quiz,
         }).ToList();
     }
 
-    private sealed record SeedFile(ContentStatus Status, List<SeedLesson> Lessons);
+    private sealed record SeedFile(int Stage, ContentStatus Status, List<SeedLesson> Lessons);
 
     private sealed record SeedLesson(string Slug, string Title, List<Reading> Letters, List<Reading> Quiz);
 }

@@ -1,34 +1,41 @@
-@model IReadOnlyList<LessonSummaryDto>
+@model IReadOnlyList<StageDto>
 @{
     Layout = "_SumiLayout";
-    ViewData["Title"] = "Pelajaran hiragana";
-    var letterCount = Model.Sum(l => l.Letters.Count);
+    ViewData["Title"] = "Pelajaran";
+    var first = Model[0].Lessons[0];
 }
 <main class="lessons">
-    <h1>Hiragana</h1>
-    <div class="track" aria-hidden="true"><div class="track-fill" id="track-fill"></div></div>
-    <p class="lessons-count"><span id="written-count">0</span> dari @letterCount huruf sudah bisa kamu tulis utuh.</p>
-    <a class="button-primary" id="continue" asp-action="Lesson" asp-route-slug="@Model[0].Slug">Mulai dari @Model[0].Title.ToLowerInvariant()</a>
+    <h1>Pelajaran</h1>
+    <a class="button-primary" id="continue" asp-action="Lesson" asp-route-slug="@first.Slug">Mulai dari @first.Title.ToLowerInvariant()</a>
 
-    <ol class="lesson-list">
-        @foreach (var lesson in Model)
-        {
-            var preview = lesson.Letters.Count > 0 ? lesson.Letters : lesson.Quiz.Take(3);
-            <li>
-                <a class="lesson-row" asp-action="Lesson" asp-route-slug="@lesson.Slug"
-                   data-slug="@lesson.Slug" data-title="@lesson.Title"
-                   data-letters="@string.Concat(lesson.Letters.Select(l => l.Text))">
-                    <span>
-                        <span class="lesson-title">@lesson.Title</span>
-                        <span class="lesson-state">@(lesson.Letters.Count > 0 ? $"{lesson.Letters.Count} huruf dan kuis" : "Kuis membaca")</span>
-                    </span>
-                    <span class="kana" lang="ja">@string.Join(" ", preview.Select(l => l.Text))</span>
-                </a>
-            </li>
-        }
-    </ol>
+    @foreach (var stage in Model)
+    {
+        <section class="stage" id="stage-@stage.Order" aria-labelledby="stage-@stage.Order-title" data-title="@stage.Title">
+            <h2 id="stage-@stage.Order-title">@stage.Title</h2>
+            <div class="track" aria-hidden="true"><div class="track-fill"></div></div>
+            <p class="lessons-count"><span class="written-count">0</span> dari @stage.Lessons.Sum(l => l.Letters.Count) huruf sudah bisa kamu tulis utuh.</p>
+            <p class="stage-goal">Setelah tahap ini kamu bisa @stage.Achievement.</p>
+            <ol class="lesson-list">
+                @foreach (var lesson in stage.Lessons)
+                {
+                    var preview = lesson.Letters.Count > 0 ? lesson.Letters : lesson.Quiz.Take(4);
+                    <li>
+                        <a class="lesson-row" asp-action="Lesson" asp-route-slug="@lesson.Slug"
+                           data-slug="@lesson.Slug" data-title="@lesson.Title"
+                           data-letters="@string.Concat(lesson.Letters.Select(l => l.Text))">
+                            <span>
+                                <span class="lesson-title">@lesson.Title</span>
+                                <span class="lesson-state">@(lesson.Letters.Count > 0 ? $"{lesson.Letters.Count} huruf dan kuis" : "Kuis membaca")</span>
+                            </span>
+                            <span class="kana" lang="ja">@string.Join(" ", preview.Select(l => l.Text))</span>
+                        </a>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
     <p class="lessons-note">Progresmu disimpan di perangkat ini. Goresan latihanmu kami simpan tanpa nama untuk memperbaiki penilaiannya.</p>
-    @if (Model.Any(l => !l.IsReviewed))
+    @if (Model.Any(s => s.Lessons.Any(l => !l.IsReviewed)))
     {
         <p class="lessons-note">Cara baca di pelajaran ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
     }

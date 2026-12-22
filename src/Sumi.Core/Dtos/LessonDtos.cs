@@ -2,6 +2,9 @@ namespace Sumi.Core.Dtos;
 
 public sealed record ReadingDto(string Text, string Sound);
 
+/// <param name="Achievement">What the learner can do after this stage, continuing "Setelah tahap ini kamu bisa ...".</param>
+public sealed record StageDto(int Order, string Title, string Achievement, IReadOnlyList<LessonSummaryDto> Lessons);
+
 public sealed record LessonSummaryDto(
     string Slug,
     string Title,

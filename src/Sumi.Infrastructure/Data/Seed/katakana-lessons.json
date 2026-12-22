@@ -1,0 +1,121 @@
+{
+  "source": "Readings: the matching hiragana in hiragana-lessons.json, U+0060 code points below",
+  "stage": 2,
+  "status": "draft",
+  "lessons": [
+    {
+      "slug": "katakana-a",
+      "title": "Baris a",
+      "letters": [{"text": "ア", "sound": "a"}, {"text": "イ", "sound": "i"}, {"text": "ウ", "sound": "u"}, {"text": "エ", "sound": "e"}, {"text": "オ", "sound": "o"}],
+      "quiz": [{"text": "ア", "sound": "a"}, {"text": "イ", "sound": "i"}, {"text": "ウ", "sound": "u"}, {"text": "エ", "sound": "e"}, {"text": "オ", "sound": "o"}]
+    },
+    {
+      "slug": "katakana-ka",
+      "title": "Baris ka",
+      "letters": [{"text": "カ", "sound": "ka"}, {"text": "キ", "sound": "ki"}, {"text": "ク", "sound": "ku"}, {"text": "ケ", "sound": "ke"}, {"text": "コ", "sound": "ko"}],
+      "quiz": [{"text": "カ", "sound": "ka"}, {"text": "キ", "sound": "ki"}, {"text": "ク", "sound": "ku"}, {"text": "ケ", "sound": "ke"}, {"text": "コ", "sound": "ko"}]
+    },
+    {
+      "slug": "katakana-sa",
+      "title": "Baris sa",
+      "letters": [{"text": "サ", "sound": "sa"}, {"text": "シ", "sound": "shi"}, {"text": "ス", "sound": "su"}, {"text": "セ", "sound": "se"}, {"text": "ソ", "sound": "so"}],
+      "quiz": [{"text": "サ", "sound": "sa"}, {"text": "シ", "sound": "shi"}, {"text": "ス", "sound": "su"}, {"text": "セ", "sound": "se"}, {"text": "ソ", "sound": "so"}]
+    },
+    {
+      "slug": "katakana-ta",
+      "title": "Baris ta",
+      "letters": [{"text": "タ", "sound": "ta"}, {"text": "チ", "sound": "chi"}, {"text": "ツ", "sound": "tsu"}, {"text": "テ", "sound": "te"}, {"text": "ト", "sound": "to"}],
+      "quiz": [{"text": "タ", "sound": "ta"}, {"text": "チ", "sound": "chi"}, {"text": "ツ", "sound": "tsu"}, {"text": "テ", "sound": "te"}, {"text": "ト", "sound": "to"}]
+    },
+    {
+      "slug": "katakana-na",
+      "title": "Baris na",
+      "letters": [{"text": "ナ", "sound": "na"}, {"text": "ニ", "sound": "ni"}, {"text": "ヌ", "sound": "nu"}, {"text": "ネ", "sound": "ne"}, {"text": "ノ", "sound": "no"}],
+      "quiz": [{"text": "ナ", "sound": "na"}, {"text": "ニ", "sound": "ni"}, {"text": "ヌ", "sound": "nu"}, {"text": "ネ", "sound": "ne"}, {"text": "ノ", "sound": "no"}]
+    },
+    {
+      "slug": "katakana-ha",
+      "title": "Baris ha",
+      "letters": [{"text": "ハ", "sound": "ha"}, {"text": "ヒ", "sound": "hi"}, {"text": "フ", "sound": "fu"}, {"text": "ヘ", "sound": "he"}, {"text": "ホ", "sound": "ho"}],
+      "quiz": [{"text": "ハ", "sound": "ha"}, {"text": "ヒ", "sound": "hi"}, {"text": "フ", "sound": "fu"}, {"text": "ヘ", "sound": "he"}, {"text": "ホ", "sound": "ho"}]
+    },
+    {
+      "slug": "katakana-ma",
+      "title": "Baris ma",
+      "letters": [{"text": "マ", "sound": "ma"}, {"text": "ミ", "sound": "mi"}, {"text": "ム", "sound": "mu"}, {"text": "メ", "sound": "me"}, {"text": "モ", "sound": "mo"}],
+      "quiz": [{"text": "マ", "sound": "ma"}, {"text": "ミ", "sound": "mi"}, {"text": "ム", "sound": "mu"}, {"text": "メ", "sound": "me"}, {"text": "モ", "sound": "mo"}]
+    },
+    {
+      "slug": "katakana-ya",
+      "title": "Baris ya",
+      "letters": [{"text": "ヤ", "sound": "ya"}, {"text": "ユ", "sound": "yu"}, {"text": "ヨ", "sound": "yo"}],
+      "quiz": [{"text": "ヤ", "sound": "ya"}, {"text": "ユ", "sound": "yu"}, {"text": "ヨ", "sound": "yo"}]
+    },
+    {
+      "slug": "katakana-ra",
+      "title": "Baris ra",
+      "letters": [{"text": "ラ", "sound": "ra"}, {"text": "リ", "sound": "ri"}, {"text": "ル", "sound": "ru"}, {"text": "レ", "sound": "re"}, {"text": "ロ", "sound": "ro"}],
+      "quiz": [{"text": "ラ", "sound": "ra"}, {"text": "リ", "sound": "ri"}, {"text": "ル", "sound": "ru"}, {"text": "レ", "sound": "re"}, {"text": "ロ", "sound": "ro"}]
+    },
+    {
+      "slug": "katakana-wa",
+      "title": "Baris wa dan n",
+      "letters": [{"text": "ワ", "sound": "wa"}, {"text": "ヲ", "sound": "wo"}, {"text": "ン", "sound": "n"}],
+      "quiz": [{"text": "ワ", "sound": "wa"}, {"text": "ヲ", "sound": "wo"}, {"text": "ン", "sound": "n"}]
+    },
+    {
+      "slug": "katakana-ga",
+      "title": "Baris ga",
+      "letters": [{"text": "ガ", "sound": "ga"}, {"text": "ギ", "sound": "gi"}, {"text": "グ", "sound": "gu"}, {"text": "ゲ", "sound": "ge"}, {"text": "ゴ", "sound": "go"}],
+      "quiz": [{"text": "ガ", "sound": "ga"}, {"text": "ギ", "sound": "gi"}, {"text": "グ", "sound": "gu"}, {"text": "ゲ", "sound": "ge"}, {"text": "ゴ", "sound": "go"}]
+    },
+    {
+      "slug": "katakana-za",
+      "title": "Baris za",
+      "letters": [{"text": "ザ", "sound": "za"}, {"text": "ジ", "sound": "ji"}, {"text": "ズ", "sound": "zu"}, {"text": "ゼ", "sound": "ze"}, {"text": "ゾ", "sound": "zo"}],
+      "quiz": [{"text": "ザ", "sound": "za"}, {"text": "ジ", "sound": "ji"}, {"text": "ズ", "sound": "zu"}, {"text": "ゼ", "sound": "ze"}, {"text": "ゾ", "sound": "zo"}]
+    },
+    {
+      "slug": "katakana-da",
+      "title": "Baris da",
+      "letters": [{"text": "ダ", "sound": "da"}, {"text": "ヂ", "sound": "ji"}, {"text": "ヅ", "sound": "zu"}, {"text": "デ", "sound": "de"}, {"text": "ド", "sound": "do"}],
+      "quiz": [{"text": "ダ", "sound": "da"}, {"text": "ヂ", "sound": "ji"}, {"text": "ヅ", "sound": "zu"}, {"text": "デ", "sound": "de"}, {"text": "ド", "sound": "do"}]
+    },
+    {
+      "slug": "katakana-ba",
+      "title": "Baris ba",
+      "letters": [{"text": "バ", "sound": "ba"}, {"text": "ビ", "sound": "bi"}, {"text": "ブ", "sound": "bu"}, {"text": "ベ", "sound": "be"}, {"text": "ボ", "sound": "bo"}],
+      "quiz": [{"text": "バ", "sound": "ba"}, {"text": "ビ", "sound": "bi"}, {"text": "ブ", "sound": "bu"}, {"text": "ベ", "sound": "be"}, {"text": "ボ", "sound": "bo"}]
+    },
+    {
+      "slug": "katakana-pa",
+      "title": "Baris pa",
+      "letters": [{"text": "パ", "sound": "pa"}, {"text": "ピ", "sound": "pi"}, {"text": "プ", "sound": "pu"}, {"text": "ペ", "sound": "pe"}, {"text": "ポ", "sound": "po"}],
+      "quiz": [{"text": "パ", "sound": "pa"}, {"text": "ピ", "sound": "pi"}, {"text": "プ", "sound": "pu"}, {"text": "ペ", "sound": "pe"}, {"text": "ポ", "sound": "po"}]
+    },
+    {
+      "slug": "katakana-combined-1",
+      "title": "Bunyi gabungan 1",
+      "letters": [{"text": "ャ", "sound": "ya kecil"}, {"text": "ュ", "sound": "yu kecil"}, {"text": "ョ", "sound": "yo kecil"}],
+      "quiz": [{"text": "キャ", "sound": "kya"}, {"text": "キュ", "sound": "kyu"}, {"text": "キョ", "sound": "kyo"}, {"text": "シャ", "sound": "sha"}, {"text": "シュ", "sound": "shu"}, {"text": "ショ", "sound": "sho"}, {"text": "チャ", "sound": "cha"}, {"text": "チュ", "sound": "chu"}, {"text": "チョ", "sound": "cho"}]
+    },
+    {
+      "slug": "katakana-combined-2",
+      "title": "Bunyi gabungan 2",
+      "letters": [{"text": "ッ", "sound": "tsu kecil"}],
+      "quiz": [{"text": "ニャ", "sound": "nya"}, {"text": "ニュ", "sound": "nyu"}, {"text": "ニョ", "sound": "nyo"}, {"text": "ヒャ", "sound": "hya"}, {"text": "ヒュ", "sound": "hyu"}, {"text": "ヒョ", "sound": "hyo"}, {"text": "ミャ", "sound": "mya"}, {"text": "ミュ", "sound": "myu"}, {"text": "ミョ", "sound": "myo"}, {"text": "リャ", "sound": "rya"}, {"text": "リュ", "sound": "ryu"}, {"text": "リョ", "sound": "ryo"}]
+    },
+    {
+      "slug": "katakana-combined-3",
+      "title": "Bunyi gabungan 3",
+      "letters": [],
+      "quiz": [{"text": "ギャ", "sound": "gya"}, {"text": "ギュ", "sound": "gyu"}, {"text": "ギョ", "sound": "gyo"}, {"text": "ジャ", "sound": "ja"}, {"text": "ジュ", "sound": "ju"}, {"text": "ジョ", "sound": "jo"}, {"text": "ビャ", "sound": "bya"}, {"text": "ビュ", "sound": "byu"}, {"text": "ビョ", "sound": "byo"}, {"text": "ピャ", "sound": "pya"}, {"text": "ピュ", "sound": "pyu"}, {"text": "ピョ", "sound": "pyo"}]
+    },
+    {
+      "slug": "katakana-look-alikes",
+      "title": "Huruf mirip",
+      "letters": [],
+      "quiz": [{"text": "シ", "sound": "shi"}, {"text": "ツ", "sound": "tsu"}, {"text": "ソ", "sound": "so"}, {"text": "ン", "sound": "n"}]
+    }
+  ]
+}

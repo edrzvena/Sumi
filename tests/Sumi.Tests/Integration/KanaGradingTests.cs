@@ -7,37 +7,31 @@ using Sumi.Tests.Helpers;
 
 namespace Sumi.Tests.Integration;
 
-/// <summary>Runs the real hiragana data through the grader with the real configured thresholds.</summary>
-public class HiraganaGradingTests
+/// <summary>Runs the real kana data through the grader with the real configured thresholds.</summary>
+public class KanaGradingTests
 {
-    private static readonly IReadOnlyList<Character> Hiragana = SeedData.Hiragana();
+    private static readonly IReadOnlyList<Character> Kana = SeedData.Characters();
     private static readonly StrokeGrader Grader = new(AppSettings.StrokeGrading());
 
-    public static TheoryData<string> AllHiragana()
+    public static TheoryData<string> AllKana()
     {
         var data = new TheoryData<string>();
-        foreach (var c in SeedData.Hiragana())
+        foreach (var c in SeedData.Characters())
             data.Add(c.Char);
         return data;
     }
 
-    private static Character Get(string ch) => Hiragana.Single(c => c.Char == ch);
+    private static Character Get(string ch) => Kana.Single(c => c.Char == ch);
 
     [Fact]
-    public void Seed_covers_basic_voiced_and_small_hiragana_but_not_obsolete_ones()
+    public void Seed_covers_basic_voiced_and_small_kana_but_not_obsolete_ones()
     {
-        var chars = Hiragana.Select(c => c.Char).ToHashSet();
+        Assert.Equal(81, Kana.Count(c => c.Script == Script.Hiragana));
+        Assert.Equal(81, Kana.Count(c => c.Script == Script.Katakana));
 
-        Assert.Equal(81, chars.Count);
-        Assert.Contains("あ", chars);
-        Assert.Contains("ん", chars);
-        Assert.Contains("が", chars);
-        Assert.Contains("ぱ", chars);
-        Assert.Contains("ゃ", chars);
-        Assert.Contains("っ", chars);
-        Assert.DoesNotContain("ゐ", chars);
-        Assert.DoesNotContain("ゑ", chars);
-        Assert.All(Hiragana, c => Assert.Equal(Script.Hiragana, c.Script));
+        var chars = Kana.Select(c => c.Char).ToHashSet();
+        Assert.All("あんがぱゃっアンガパャッ", c => Assert.Contains(c.ToString(), chars));
+        Assert.All("ゐゑヰヱ", c => Assert.DoesNotContain(c.ToString(), chars));
     }
 
     [Fact]
@@ -53,14 +47,14 @@ public class HiraganaGradingTests
     [Fact]
     public void Characters_whose_print_form_differs_carry_a_note()
     {
-        var flagged = Hiragana.Where(c => c.PrintDiffers).Select(c => c.Char).Order().ToArray();
+        var flagged = Kana.Where(c => c.PrintDiffers).Select(c => c.Char).Order().ToArray();
 
         Assert.Equal(["き", "さ", "り"], flagged);
-        Assert.All(Hiragana.Where(c => c.PrintDiffers), c => Assert.False(string.IsNullOrWhiteSpace(c.PrintNote)));
+        Assert.All(Kana.Where(c => c.PrintDiffers), c => Assert.False(string.IsNullOrWhiteSpace(c.PrintNote)));
     }
 
     [Theory]
-    [MemberData(nameof(AllHiragana))]
+    [MemberData(nameof(AllKana))]
     public void Reference_strokes_pass_at_every_strictness(string ch)
     {
         var character = Get(ch);
@@ -73,7 +67,7 @@ public class HiraganaGradingTests
     }
 
     [Theory]
-    [MemberData(nameof(AllHiragana))]
+    [MemberData(nameof(AllKana))]
     public void Every_stroke_long_enough_to_have_a_direction_is_caught_when_reversed(string ch)
     {
         var character = Get(ch);
@@ -105,5 +99,17 @@ public class HiraganaGradingTests
         Assert.Equal(StrokeStatus.WrongOrder, result.Strokes[1].Status);
         Assert.Equal(0, result.Strokes[1].MatchedReference);
         Assert.Equal(StrokeStatus.Correct, result.Strokes[2].Status);
+    }
+
+    [Theory]
+    [InlineData("シ", "ツ")]
+    [InlineData("ソ", "ン")]
+    public void Look_alike_katakana_are_not_accepted_for_each_other(string one, string other)
+    {
+        foreach (var strictness in Enum.GetValues<Strictness>())
+        {
+            Assert.False(Grader.GradeCharacter(Get(one), Get(other).Strokes, strictness, InputDevice.Mouse).Passed);
+            Assert.False(Grader.GradeCharacter(Get(other), Get(one).Strokes, strictness, InputDevice.Mouse).Passed);
+        }
     }
 }

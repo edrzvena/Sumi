@@ -2,7 +2,7 @@
 
 ## KanjiVG
 
-Stroke data in `src/Sumi.Infrastructure/Data/Seed/hiragana.json` and the test fixture
+Stroke data in `src/Sumi.Infrastructure/Data/Seed/hiragana.json` and `katakana.json`, and the test fixture
 `tests/Sumi.Tests/Fixtures/KanjiVg/03042.svg` are derived from KanjiVG.
 
 - Project: https://kanjivg.tagaini.net

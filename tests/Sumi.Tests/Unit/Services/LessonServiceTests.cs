@@ -9,19 +9,22 @@ namespace Sumi.Tests.Unit.Services;
 
 public class LessonServiceTests
 {
-    private static Lesson Lesson(string slug, Reading[] letters, Reading[] quiz, ContentStatus status = ContentStatus.Draft) =>
-        new() { Slug = slug, Title = $"Baris {slug}", Status = status, Letters = letters, Quiz = quiz };
+    private static Lesson Lesson(string slug, Reading[] letters, Reading[] quiz, int stage = 1, ContentStatus status = ContentStatus.Draft) =>
+        new() { Slug = slug, Title = $"Baris {slug}", Stage = stage, Status = status, Letters = letters, Quiz = quiz };
 
     private static readonly LessonService Service = new(
         new FakeLessonRepository(
             Lesson("satu", [new("x", "eks")], [new("x", "eks")]),
-            Lesson("dua", [], [new("xx", "eks-eks"), new("y", "eks")], ContentStatus.Reviewed)),
+            Lesson("dua", [], [new("xx", "eks-eks"), new("y", "eks")], 2, ContentStatus.Reviewed)),
         new FakeCharacterRepository(Strokes.Character(Strokes.Line((1, 2), (3, 4)))));
 
     [Fact]
-    public void Lists_lessons_in_teaching_order()
+    public void Groups_lessons_by_stage_in_teaching_order()
     {
-        Assert.Equal(["satu", "dua"], Service.GetAll().Select(l => l.Slug));
+        var stages = Service.GetStages();
+
+        Assert.Equal(["Tahap 1", "Tahap 2"], stages.Select(s => s.Title));
+        Assert.Equal(["satu", "dua"], stages.Select(s => Assert.Single(s.Lessons).Slug));
     }
 
     [Fact]

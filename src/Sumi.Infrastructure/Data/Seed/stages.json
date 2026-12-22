@@ -1,0 +1,12 @@
+[
+  {
+    "order": 1,
+    "title": "Hiragana",
+    "achievement": "membaca kata sederhana yang ditulis dengan hiragana, seperti すし (sushi) dan おにぎり (onigiri)"
+  },
+  {
+    "order": 2,
+    "title": "Katakana",
+    "achievement": "membaca kata serapan, seperti コーヒー (kopi) dan インドネシア (Indonesia)"
+  }
+]

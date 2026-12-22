@@ -9,9 +9,15 @@ namespace Sumi.Core.Services;
 
 public sealed class LessonService(ILessonRepository lessons, ICharacterRepository characters) : ILessonService
 {
-    public IReadOnlyList<LessonSummaryDto> GetAll() => lessons.GetAll()
-        .Select(l => new LessonSummaryDto(l.Slug, l.Title, IsReviewed(l), ToDtos(l.Letters), ToDtos(l.Quiz)))
-        .ToList();
+    public IReadOnlyList<StageDto> GetStages()
+    {
+        var byStage = lessons.GetAll().ToLookup(
+            l => l.Stage,
+            l => new LessonSummaryDto(l.Slug, l.Title, IsReviewed(l), ToDtos(l.Letters), ToDtos(l.Quiz)));
+        return lessons.GetStages()
+            .Select(s => new StageDto(s.Order, s.Title, s.Achievement, byStage[s.Order].ToList()))
+            .ToList();
+    }
 
     public LessonDto? Get(string slug)
     {

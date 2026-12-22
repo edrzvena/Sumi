@@ -9,6 +9,9 @@ public sealed class Lesson
 
     public required string Title { get; init; }
 
+    /// <summary>The <see cref="Entities.Stage.Order"/> of the stage it belongs to.</summary>
+    public required int Stage { get; init; }
+
     public required ContentStatus Status { get; init; }
 
     /// <summary>Characters to write; empty for lessons that only practise reading.</summary>

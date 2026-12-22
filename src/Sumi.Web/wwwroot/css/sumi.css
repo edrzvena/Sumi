@@ -127,9 +127,13 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 .lessons { flex: 1; padding: 16px 24px 24px; }
 .lessons h1 { font: 700 2.125rem/1.25 var(--font-display); }
+.lessons > .button-primary { margin-top: 16px; }
+.stage { margin-top: 36px; }
+.stage h2 { font: 700 1.625rem/1.25 var(--font-display); }
+.stage-goal { color: var(--color-text-secondary); font-size: 0.875rem; }
 .track { height: 6px; margin-top: 12px; border-radius: 3px; background: var(--color-border-hairline); overflow: hidden; }
 .track-fill { width: 0; height: 100%; border-radius: 3px; background: var(--color-text-primary); }
-.lessons-count { margin: 8px 0 20px; color: var(--color-text-secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.lessons-count { margin: 8px 0 4px; color: var(--color-text-secondary); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .lesson-list { margin: 20px 0 16px; padding: 0; list-style: none; }
 .lesson-list li { border-bottom: 1px solid var(--color-board-guide); }
 .lesson-row {

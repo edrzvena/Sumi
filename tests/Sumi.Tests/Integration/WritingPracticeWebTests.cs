@@ -10,7 +10,7 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
 {
     private const string CheckUrl = "/api/writing/check";
 
-    private static readonly object[][] A = SeedData.Hiragana().Single(c => c.Char == "あ").Strokes
+    private static readonly object[][] A = SeedData.Characters().Single(c => c.Char == "あ").Strokes
         .Select(stroke => stroke.Select(p => (object)new { x = p.X, y = p.Y }).ToArray())
         .ToArray();
 
@@ -109,6 +109,9 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
     [Theory]
     [InlineData("/", "Coba tulis huruf pertamamu")]
     [InlineData("/lessons", "Bunyi gabungan 3")]
+    [InlineData("/lessons", "Baris a")]
+    [InlineData("/lessons", "id=\"stage-2\"")]
+    [InlineData("/lessons/katakana-a", "id=\"lesson-data\"")]
     [InlineData("/lessons/a", "id=\"lesson-data\"")]
     public async Task Pages_are_Indonesian_and_link_to_data_sources(string url, string content)
     {
@@ -129,7 +132,7 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
     [Fact]
     public async Task Every_lesson_opens_and_unknown_ones_are_not_found()
     {
-        foreach (var lesson in SeedData.HiraganaLessons())
+        foreach (var lesson in SeedData.Lessons())
             Assert.Equal(HttpStatusCode.OK, (await _client.GetAsync($"/lessons/{lesson.Slug}")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await _client.GetAsync("/lessons/missing")).StatusCode);
     }

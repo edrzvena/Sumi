@@ -4,8 +4,8 @@ namespace Sumi.Core.Interfaces.Services;
 
 public interface ILessonService
 {
-    /// <summary>Every lesson in teaching order.</summary>
-    IReadOnlyList<LessonSummaryDto> GetAll();
+    /// <summary>Every stage with its lessons, in teaching order.</summary>
+    IReadOnlyList<StageDto> GetStages();
 
     LessonDto? Get(string slug);
 }

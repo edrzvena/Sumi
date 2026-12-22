@@ -2,8 +2,8 @@ using Sumi.DataPipeline;
 
 switch (args)
 {
-    case ["seed", var kanjiDir, var outputPath]:
-        return await SeedCommand.RunAsync(kanjiDir, outputPath);
+    case ["seed", var kanjiDir, var seedDir]:
+        return await SeedCommand.RunAsync(kanjiDir, seedDir);
 
     case ["evaluate"]:
         return await EvaluateCommand.RunAsync();
@@ -15,7 +15,7 @@ switch (args)
         Console.Error.WriteLine("""
             Usage, from the solution folder:
 
-              dotnet run --project tools/Sumi.DataPipeline -- seed <kanjivg>/kanji src/Sumi.Infrastructure/Data/Seed/hiragana.json
+              dotnet run --project tools/Sumi.DataPipeline -- seed <kanjivg>/kanji src/Sumi.Infrastructure/Data/Seed
                   Rebuild the stroke data from KanjiVG.
 
               dotnet run --project tools/Sumi.DataPipeline -- evaluate
