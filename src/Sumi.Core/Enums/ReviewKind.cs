@@ -13,4 +13,7 @@ public enum ReviewKind
 
     /// <summary>See a word with kanji and choose how it is read.</summary>
     Word,
+
+    /// <summary>See a word and choose what it means. The item is its JMdict number, because some words are written alike.</summary>
+    Vocabulary,
 }

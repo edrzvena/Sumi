@@ -40,6 +40,8 @@ public static class DependencyInjection
         services.AddSingleton<IDictionaryService, DictionaryService>();
         services.AddSingleton<GradingEvaluator>();
         services.AddSingleton<ILessonRepository, SeedLessonRepository>();
+        services.AddSingleton<IVocabularyRepository, SeedVocabularyRepository>();
+        services.AddSingleton<IVocabularyService, VocabularyService>();
         services.AddScoped<ILessonService, LessonService>();
         services.AddSingleton<IReviewService, ReviewService>();
         services.AddScoped<ISampleCollectionService, SampleCollectionService>();

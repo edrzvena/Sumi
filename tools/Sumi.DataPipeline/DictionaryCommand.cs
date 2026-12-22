@@ -1,7 +1,4 @@
-using System.IO.Compression;
 using System.Text.Json;
-using System.Xml;
-using System.Xml.Linq;
 using Sumi.Core.Entities;
 using Sumi.Infrastructure.Data.Seed;
 using Sumi.Infrastructure.Providers.KanjiVg;
@@ -10,11 +7,10 @@ namespace Sumi.DataPipeline;
 
 /// <summary>
 /// Builds the kanji dictionary from KANJIDIC2, JMdict, RADKFILE and KRADFILE (https://www.edrdg.org, CC BY-SA 4.0),
-/// JmdictFurigana (CC BY-SA) and KanjiVG (CC BY-SA 3.0). The EDRDG licence asks for an update every month.
+/// JmdictFurigana (CC BY-SA), the JLPT levels of kanji-data (MIT) and KanjiVG (CC BY-SA 3.0). The EDRDG licence asks for an update every month.
 /// </summary>
 public static class DictionaryCommand
 {
-    private const int MaxMeanings = 5;
     private const double StrokeTolerance = 0.15; // too small to see on a 109 wide board
 
     /// <summary>What RADKFILE writes with a kanji because its own character set lacked the real part.</summary>
@@ -32,10 +28,14 @@ public static class DictionaryCommand
         var kanjiMeanings = ReadMeanings();
         foreach (var kanji in selected)
             kanjiMeanings[kanji.Char] = kanji.Meaning;
-        var wordMeanings = selected.SelectMany(k => k.Words).ToDictionary(w => (w.Written, w.Reading), w => w.Meaning);
+        // Where both files translate a word, the one picked for its kanji wins.
+        var wordMeanings = selected.SelectMany(k => k.Words).Select(w => (Key: (w.Written, w.Reading), w.Meaning))
+            .Concat(VocabularySelection.Read().Select(w => (Key: (w.Written, w.Reading), w.Meaning)))
+            .DistinctBy(w => w.Key)
+            .ToDictionary(w => w.Key, w => w.Meaning);
 
         var parts = await ReadPartsAsync(datasetsDir);
-        var kanjiList = await ReadKanjiAsync(datasetsDir, kanjiMeanings);
+        var kanjiList = await ReadKanjiAsync(datasetsDir, kanjiMeanings, await Datasets.ReadKanjiLevelsAsync(datasetsDir));
         var words = ReadWords(datasetsDir, await Datasets.ReadFuriganaAsync(datasetsDir), wordMeanings);
 
         var unknown = kanjiMeanings.Keys.Except(kanjiList.Select(k => k.Char)).ToList();
@@ -74,7 +74,8 @@ public static class DictionaryCommand
             .ToList();
     }
 
-    private static async Task<List<DictionaryKanji>> ReadKanjiAsync(string dir, Dictionary<string, string> meanings)
+    private static async Task<List<DictionaryKanji>> ReadKanjiAsync(
+        string dir, Dictionary<string, string> meanings, Dictionary<string, int> levels)
     {
         using var partsFile = await Datasets.OpenAsync(dir, "kradfile-*.json");
         var parts = partsFile.RootElement.GetProperty("kanji");
@@ -95,13 +96,14 @@ public static class DictionaryCommand
                 return new DictionaryKanji(
                     literal,
                     meanings.GetValueOrDefault(literal),
-                    Values("meanings", "lang", "en").Take(MaxMeanings).ToList(),
+                    Values("meanings", "lang", "en").Take(JmdictReader.MaxMeanings).ToList(),
                     Values("readings", "type", "ja_on"),
                     Values("readings", "type", "ja_kun"),
                     misc.GetProperty("strokeCounts")[0].GetInt32(),
                     Number(misc, "grade"),
                     Number(misc, "frequency"),
-                    Number(misc, "jlptLevel"),
+                    // Level 4 and 3 before 2010 became N5 and N4.
+                    levels.TryGetValue(literal, out var level) ? level : Number(misc, "jlptLevel") is { } old and >= 3 ? old + 1 : null,
                     parts.TryGetProperty(literal, out var own) ? own.EnumerateArray().Select(p => p.GetString()!).ToList() : []);
             })
             .OrderBy(k => k.Frequency ?? int.MaxValue)
@@ -120,55 +122,23 @@ public static class DictionaryCommand
         Dictionary<(string, string), string> meanings)
     {
         var words = new List<(int Rank, DictionaryWord Word)>();
-        using var zip = new GZipStream(File.OpenRead(Path.Combine(dir, "JMdict_e.gz")), CompressionMode.Decompress);
-        using var reader = XmlReader.Create(zip, new XmlReaderSettings { DtdProcessing = DtdProcessing.Parse, MaxCharactersFromEntities = 0 });
-        reader.ReadToFollowing("entry");
-        while (reader.NodeType == XmlNodeType.Element || reader.ReadToFollowing("entry"))
+        foreach (var entry in JmdictReader.ReadEntries(dir))
         {
-            if (reader.Name != "entry")
-                break;
-            var entry = (XElement)XNode.ReadFrom(reader);
-            reader.MoveToContent();
-
             var candidates =
-                from k in entry.Elements("k_ele")
-                from r in entry.Elements("r_ele")
-                where r.Element("re_nokanji") is null
-                let written = k.Element("keb")!.Value
-                let reading = r.Element("reb")!.Value
-                let limits = r.Elements("re_restr").Select(e => e.Value).ToList()
-                where limits.Count == 0 || limits.Contains(written)
-                where furigana.ContainsKey((written, reading))
-                let rank = Math.Max(Rank(k.Elements("ke_pri")), Rank(r.Elements("re_pri")))
+                from s in entry.Spellings()
+                let key = (s.Written, s.Reading)
+                where furigana.ContainsKey(key)
+                let rank = Math.Max(JmdictReader.Rank(s.Spelling.Elements("ke_pri")), JmdictReader.Rank(s.Sound.Elements("re_pri")))
                 where rank < int.MaxValue
-                orderby meanings.ContainsKey((written, reading)) ? 0 : 1, rank
-                select (rank, written, reading);
-            if (candidates.FirstOrDefault() is not { written: not null } best)
+                orderby meanings.ContainsKey(key) ? 0 : 1, rank
+                select (rank, key);
+            if (candidates.FirstOrDefault() is not { key.Written: not null } best)
                 continue;
 
-            var key = (best.written, best.reading);
             words.Add((best.rank, new DictionaryWord(
-                entry.Element("ent_seq")!.Value,
-                best.written,
-                best.reading,
-                meanings.GetValueOrDefault(key),
-                entry.Elements("sense").First().Elements("gloss").Select(g => g.Value).Take(MaxMeanings).ToList(),
-                furigana[key])));
+                entry.Id(), best.key.Written, best.key.Reading, meanings.GetValueOrDefault(best.key), entry.Meanings(), furigana[best.key])));
         }
         return words.OrderBy(w => w.Rank).Select(w => w.Word).ToList();
-    }
-
-    /// <summary>
-    /// Lower is more common. The nf labels count newspaper words in groups of 500; ichi1 marks basic vocabulary,
-    /// which newspapers underrate.
-    /// </summary>
-    private static int Rank(IEnumerable<XElement> labels)
-    {
-        var names = labels.Select(l => l.Value).ToList();
-        if (!names.Any(n => n is "ichi1" or "news1" or "spec1" or "spec2" or "gai1"))
-            return int.MaxValue;
-        var newspaper = names.Where(n => n.StartsWith("nf")).Select(n => int.Parse(n[2..])).DefaultIfEmpty(49).Min();
-        return names.Contains("ichi1") ? newspaper : newspaper + 25;
     }
 
     private static Character? ReadStrokes(string kanjiDir, string kanji)

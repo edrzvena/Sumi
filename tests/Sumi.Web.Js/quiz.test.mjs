@@ -85,3 +85,21 @@ test('kanji meanings and word readings are never offered as each other\'s choice
   }
   assert.equal(quiz.doneCount, 8);
 });
+
+test('never offers two answers that share a meaning', () => {
+  const item = { text: '去年', sound: 'tahun lalu', kind: 'vocabulary' };
+  const known = [
+    item,
+    { text: '昨年', sound: 'tahun lalu, tahun kemarin', kind: 'vocabulary' },
+    ...['besok', 'kemarin', 'hari ini'].map((sound) => ({ text: sound, sound, kind: 'vocabulary' })),
+  ];
+  for (let i = 0; i < 30; i++) {
+    assert.deepEqual([...new Quiz({ items: [item], known }).current.choices].sort(), ['besok', 'hari ini', 'kemarin', 'tahun lalu']);
+  }
+});
+
+test('sentences may share words between commas', () => {
+  const sentences = ['Kemarin, saya libur.', 'Kemarin, saya tidur.', 'Ayah guru.', 'Ibu dokter.']
+    .map((sound, i) => ({ text: `${i}`, sound, kind: 'sentence' }));
+  assert.equal(new Quiz({ items: sentences, known: [] }).current.choices.length, 4);
+});

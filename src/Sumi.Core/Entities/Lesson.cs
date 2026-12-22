@@ -10,6 +10,9 @@ public sealed class Lesson
     /// <summary>The <see cref="Entities.Stage.Order"/> of the stage it belongs to.</summary>
     public required int Stage { get; init; }
 
+    /// <summary>Estimated JLPT level of kanji lessons, from 5 (easiest) to 1; null for kana.</summary>
+    public int? Level { get; init; }
+
     public required ContentStatus Status { get; init; }
 
     /// <summary>Characters to write; empty for lessons that only practise reading.</summary>

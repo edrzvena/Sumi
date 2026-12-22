@@ -1,14 +1,9 @@
+import { furiganaNodes } from './furigana.js';
+
 /** Fills a copy of the `_Word` template. */
 export function wordRow(template, { reading, meaning, isTranslated, furigana }) {
   const row = template.content.cloneNode(true);
-  row.querySelector('.word-text').replaceChildren(...furigana.map(({ text, ruby }) => {
-    if (!ruby) return text;
-    const node = document.createElement('ruby');
-    const above = document.createElement('rt');
-    above.textContent = ruby;
-    node.append(text, above);
-    return node;
-  }));
+  row.querySelector('.word-text').replaceChildren(...furiganaNodes(furigana));
   const shown = row.querySelector('.word-meaning');
   shown.textContent = meaning;
   if (!isTranslated) shown.lang = 'en';

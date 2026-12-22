@@ -109,7 +109,7 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
     [Theory]
     [InlineData("/", "Coba tulis huruf pertamamu")]
     [InlineData("/lessons", "href=\"/lessons/ka#き\"")]
-    [InlineData("/lessons/kanji-3", "hari Minggu")]
+    [InlineData("/lessons/n5-kanji-3", "hari Minggu")]
     [InlineData("/", "Mode tanpa suara")]
     [InlineData("/lessons", "href=\"/intro\"")]
     [InlineData("/lessons", "href=\"/typing\"")]
@@ -149,8 +149,9 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
         var html = await _client.GetStringAsync("/lessons");
 
         Assert.DoesNotContain("Baris ", html);
-        Assert.Equal(3, html.Split("role=\"tabpanel\"").Length - 1);
-        Assert.Equal(75 + 33 + 75 + 33 + 103, html.Split("class=\"tile\"").Length - 1);
+        Assert.Equal(4, html.Split("role=\"tabpanel\"").Length - 1);
+        var easiest = SeedData.Lessons().Where(l => l.Level == 5).Sum(l => l.Letters.Count);
+        Assert.Equal(75 + 33 + 75 + 33 + easiest, html.Split("class=\"tile\"").Length - 1);
     }
 
     [Fact]
@@ -158,7 +159,7 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
     {
         var html = await _client.GetStringAsync("/data-sources");
 
-        Assert.All(["KANJIDIC2", "JMdict", "JmdictFurigana", "CC BY-SA 4.0"], name => Assert.Contains(name, html));
+        Assert.All(["KANJIDIC2", "JMdict", "JmdictFurigana", "CC BY-SA 4.0", "Jonathan Waller", "TALPCo", "kanji-data", "CC BY 4.0"], name => Assert.Contains(name, html));
 
         Assert.Contains("KanjiVG", html);
         Assert.Contains("CC BY-SA 3.0", html);

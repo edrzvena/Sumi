@@ -1,0 +1,1473 @@
+# Everyday words of N5 and N4, grouped by topic, in teaching order.
+# "= level topic" starts a topic; below it: JMdict number | written | reading | Indonesian meaning
+# Spelling and reading must exist in JMdict; the pipeline stops when one does not.
+# The levels are Jonathan Waller's estimates (CC BY). His list has no greetings; those, the words for Japan and Indonesia,
+# father, mother, bookshop and supermarket were added. The Indonesian meanings are drafts that still need a fluent reviewer.
+
+= N5 Sapaan
+1289400 | こんにちは | こんにちは | halo, selamat siang
+1002340 | おはようございます | おはようございます | selamat pagi
+1289480 | こんばんは | こんばんは | selamat malam (saat bertemu)
+1001780 | おやすみなさい | おやすみなさい | selamat tidur
+1291050 | さようなら | さようなら | selamat tinggal
+1541040 | ありがとうございます | ありがとうございます | terima kasih
+1295060 | すみません | すみません | permisi, maaf
+1270680 | ごめんなさい | ごめんなさい | maafkan saya
+1625780 | はじめまして | はじめまして | salam kenal (saat pertama bertemu)
+2133750 | よろしくお願いします | よろしくおねがいします | mohon bantuannya (penutup perkenalan)
+1001720 | お願いします | おねがいします | tolong, saya mohon
+1410800 | いただきます | いただきます | selamat makan (diucapkan sebelum makan)
+1005080 | ごちそうさまでした | ごちそうさまでした | terima kasih atas makanannya
+1012550 | もしもし | もしもし | halo (di telepon)
+
+= N5 Perkenalan
+1311110 | 私 | わたし | saya
+1531710 | 名前 | なまえ | nama
+1023890 | インドネシア | インドネシア | Indonesia
+1582710 | 日本 | にほん | Jepang
+1464700 | 日本人 | にほんじん | orang Jepang
+1010080 | はい | はい | ya
+1583250 | いいえ | いいえ | tidak, bukan
+1206900 | 学生 | がくせい | pelajar, mahasiswa
+1387990 | 先生 | せんせい | guru
+1580640 | 人 | ひと | orang
+1592250 | 国 | くに | negara
+1009000 | どうも | どうも | terima kasih, halo
+1189130 | どうぞ | どうぞ | silakan
+1540170 | 友達 | ともだち | teman
+1223615 | あなた | あなた | Anda
+1304970 | 仕事 | しごと | pekerjaan
+1198550 | 会社 | かいしゃ | perusahaan
+1159980 | 医者 | いしゃ | dokter
+1184270 | ください | ください | tolong, minta
+1552750 | 留学生 | りゅうがくせい | pelajar asing
+1203620 | 外国 | がいこく | luar negeri
+1203650 | 外国人 | がいこくじん | orang asing
+1413240 | 大学 | だいがく | universitas
+1206730 | 学校 | がっこう | sekolah
+2842390 | 私 | わたくし | saya (sopan)
+1001140 | ええ | ええ | ya (santai)
+1318610 | 自分 | じぶん | diri sendiri
+1516925 | 方 | かた | orang (sopan), cara
+
+= N5 Ini, itu, di mana
+1628530 | これ | これ | ini
+1006970 | それ | それ | itu (dekat lawan bicara)
+1000580 | あれ | あれ | itu (jauh)
+1582920 | この | この | ... ini
+1006830 | その | その | ... itu
+1000430 | あの | あの | ... itu (jauh)
+1288810 | ここ | ここ | di sini
+1006670 | そこ | そこ | di situ
+1000320 | あそこ | あそこ | di sana
+1577140 | どこ | どこ | di mana
+1009290 | どれ | どれ | yang mana
+1920240 | どの | どの | ... yang mana
+1004500 | こちら | こちら | sebelah sini
+1006780 | そちら | そちら | sebelah situ
+1483185 | あちら | あちら | sebelah sana
+1189360 | どちら | どちら | yang mana (dari dua), ke mana
+1004880 | こんな | こんな | seperti ini
+1277140 | 向こう | むこう | di seberang sana
+
+= N5 Kata tanya
+1577100 | 何 | なに | apa
+1416830 | 誰 | だれ | siapa
+1188760 | いつ | いつ | kapan
+2846738 | 何 | なん | apa, berapa
+1219980 | いくら | いくら | berapa harganya
+1219960 | いくつ | いくつ | berapa buah, umur berapa
+1577120 | なぜ | なぜ | mengapa
+1466940 | どうして | どうして | kenapa
+1008910 | どう | どう | bagaimana
+2845606 | いかが | いかが | bagaimana (sopan)
+1189370 | どなた | どなた | siapa (sopan)
+1416840 | 誰か | だれか | seseorang
+
+= N5 Angka
+1160790 | 一 | いち | satu
+1461140 | 二 | に | dua
+1579350 | 三 | さん | tiga
+1579470 | 四 | し | empat
+1268060 | 五 | ご | lima
+1585310 | 六 | ろく | enam
+1319210 | 七 | しち | tujuh
+1583090 | 八 | はち | delapan
+1578150 | 九 | きゅう | sembilan
+1579840 | 十 | じゅう | sepuluh
+1488000 | 百 | ひゃく | seratus
+1388740 | 千 | せん | seribu
+1584460 | 万 | まん | sepuluh ribu
+2839962 | ゼロ | ゼロ | nol (zero)
+1557630 | 零 | れい | nol
+1478750 | 半 | はん | setengah
+1479890 | 半分 | はんぶん | separuh
+1482290 | 番号 | ばんごう | nomor
+
+= N5 Menghitung benda dan orang
+1160820 | 一つ | ひとつ | satu buah
+1461160 | 二つ | ふたつ | dua buah
+1299740 | 三つ | みっつ | tiga buah
+1307040 | 四つ | よっつ | empat buah
+1268070 | 五つ | いつつ | lima buah
+1585315 | 六つ | むっつ | enam buah
+1319220 | 七つ | ななつ | tujuh buah
+1583095 | 八つ | やっつ | delapan buah
+1243600 | 九つ | ここのつ | sembilan buah
+1576150 | 一人 | ひとり | satu orang
+1582670 | 二人 | ふたり | dua orang
+1414170 | 大人 | おとな | orang dewasa
+1600790 | 二十歳 | はたち | umur dua puluh tahun
+1414220 | 大勢 | おおぜい | banyak orang
+
+= N5 Keluarga
+1192150 | 家族 | かぞく | keluarga
+1497610 | 父 | ちち | ayah saya
+1514990 | 母 | はは | ibu saya
+1602710 | 両親 | りょうしん | kedua orang tua
+1002650 | お母さん | おかあさん | ibu (orang lain)
+1002590 | お父さん | おとうさん | ayah (orang lain)
+1001830 | お兄さん | おにいさん | kakak laki-laki
+1001990 | お姉さん | おねえさん | kakak perempuan
+1249900 | 兄 | あに | kakak laki-laki saya
+1307630 | 姉 | あね | kakak perempuan saya
+1581930 | 弟 | おとうと | adik laki-laki
+1524590 | 妹 | いもうと | adik perempuan
+1249960 | 兄弟 | きょうだい | saudara kandung
+1307850 | 子供 | こども | anak
+1002320 | おじいさん | おじいさん | kakek
+1002330 | おばあさん | おばあさん | nenek
+2261490 | おじさん | おじさん | paman
+2261500 | おばさん | おばさん | bibi
+1179330 | 奥さん | おくさん | istri (orang lain)
+1254790 | 結婚 | けっこん | pernikahan
+1419990 | 男 | おとこ | laki-laki
+1344930 | 女 | おんな | perempuan
+1420010 | 男の子 | おとこのこ | anak laki-laki
+1344970 | 女の子 | おんなのこ | anak perempuan
+1192280 | 家庭 | かてい | rumah tangga
+1202170 | 皆さん | みなさん | semuanya, hadirin
+1202150 | みんな | みんな | semua orang
+
+= N5 Hari
+1579110 | 今日 | きょう | hari ini
+1584660 | 明日 | あした | besok
+1579260 | 昨日 | きのう | kemarin
+1584640 | あさって | あさって | lusa
+1576050 | 一昨日 | おととい | kemarin dulu
+1255890 | 月曜日 | げつようび | hari Senin
+1194290 | 火曜日 | かようび | hari Selasa
+1372190 | 水曜日 | すいようび | hari Rabu
+1534890 | 木曜日 | もくようび | hari Kamis
+1243320 | 金曜日 | きんようび | hari Jumat
+1445590 | 土曜日 | どようび | hari Sabtu
+1464900 | 日曜日 | にちようび | hari Minggu
+1524720 | 毎日 | まいにち | setiap hari
+1227500 | 休み | やすみ | libur, istirahat
+
+= N5 Jam dan waktu
+1315920 | 時間 | じかん | waktu, jam
+1288850 | 今 | いま | sekarang
+1269060 | 午前 | ごぜん | pagi (sebelum pukul 12)
+1268990 | 午後 | ごご | siang (setelah pukul 12)
+1428280 | 朝 | あさ | pagi
+1426250 | 昼 | ひる | siang
+1542790 | 夕方 | ゆうがた | sore
+1482110 | 晩 | ばん | malam
+1536350 | 夜 | よる | malam hari
+1579100 | 今朝 | けさ | tadi pagi
+1289470 | 今晩 | こんばん | malam ini
+1542640 | 昨夜 | ゆうべ | tadi malam
+1524700 | 毎朝 | まいあさ | setiap pagi
+1524730 | 毎晩 | まいばん | setiap malam
+1269320 | 後 | あと | nanti, setelah
+1392580 | 前 | まえ | sebelum, depan
+1387210 | 先 | さき | lebih dulu, depan
+
+= N5 Minggu, bulan, tahun
+1289220 | 今週 | こんしゅう | minggu ini
+1548010 | 来週 | らいしゅう | minggu depan
+1387870 | 先週 | せんしゅう | minggu lalu
+1524690 | 毎週 | まいしゅう | setiap minggu
+1289100 | 今月 | こんげつ | bulan ini
+1547900 | 来月 | らいげつ | bulan depan
+1387500 | 先月 | せんげつ | bulan lalu
+1584350 | 毎月 | まいげつ | setiap bulan
+1162130 | 一月 | ひとつき | satu bulan
+1579130 | 今年 | ことし | tahun ini
+1548220 | 来年 | らいねん | tahun depan
+1231690 | 去年 | きょねん | tahun lalu
+1584360 | 毎年 | まいねん | setiap tahun
+1576060 | 一昨年 | おととし | dua tahun lalu
+1293660 | 再来年 | さらいねん | dua tahun lagi
+1468060 | 年 | とし | tahun, umur
+1419110 | 誕生日 | たんじょうび | hari ulang tahun
+
+= N5 Tanggal
+2225040 | 一日 | ついたち | tanggal satu
+1462900 | 二日 | ふつか | tanggal dua, dua hari
+1301330 | 三日 | みっか | tanggal tiga, tiga hari
+1307320 | 四日 | よっか | tanggal empat, empat hari
+1268570 | 五日 | いつか | tanggal lima, lima hari
+1561470 | 六日 | むいか | tanggal enam, enam hari
+1579630 | 七日 | なのか | tanggal tujuh, tujuh hari
+1476920 | 八日 | ようか | tanggal delapan, delapan hari
+1243850 | 九日 | ここのか | tanggal sembilan, sembilan hari
+1335000 | 十日 | とおか | tanggal sepuluh, sepuluh hari
+1600850 | 二十日 | はつか | tanggal dua puluh, dua puluh hari
+1576260 | 一日 | いちにち | satu hari
+1039220 | カレンダー | カレンダー | kalender
+
+= N5 Makanan
+1270590 | ご飯 | ごはん | nasi, makanan
+1358340 | 食べ物 | たべもの | makanan
+1586330 | 朝ご飯 | あさごはん | sarapan
+1602340 | 昼ご飯 | ひるごはん | makan siang
+1601340 | 晩ご飯 | ばんごはん | makan malam
+1584910 | 夕飯 | ゆうはん | makan malam (santai)
+1513065 | お弁当 | おべんとう | bekal makanan
+1103090 | パン | パン | roti
+1549140 | 卵 | たまご | telur
+1463520 | 肉 | にく | daging
+1231580 | 牛肉 | ぎゅうにく | daging sapi
+1457440 | 豚肉 | ぶたにく | daging babi
+1253020 | 鶏肉 | とりにく | daging ayam
+1578010 | 魚 | さかな | ikan
+1537370 | 野菜 | やさい | sayuran
+1193060 | 果物 | くだもの | buah
+1039140 | カレー | カレー | kari
+1001710 | お菓子 | おかし | kue, camilan
+1153520 | 飴 | あめ | permen
+1554310 | 料理 | りょうり | masakan
+
+= N5 Minuman dan bumbu
+1600430 | 飲み物 | のみもの | minuman
+1371260 | 水 | みず | air
+1002430 | お茶 | おちゃ | teh hijau
+1280770 | 紅茶 | こうちゃ | teh hitam
+1049180 | コーヒー | コーヒー | kopi
+1231590 | 牛乳 | ぎゅうにゅう | susu sapi
+1329015 | お酒 | おさけ | minuman beralkohol
+1291600 | 砂糖 | さとう | gula
+1576630 | 塩 | しお | garam
+1595020 | しょうゆ | しょうゆ | kecap asin
+1098620 | バター | バター | mentega
+
+= N5 Di meja makan
+1358280 | 食べる | たべる | makan
+1169870 | 飲む | のむ | minum
+1486650 | おいしい | おいしい | enak
+1495000 | まずい | まずい | tidak enak
+1213400 | 甘い | あまい | manis
+1365850 | 辛い | からい | pedas
+1299685 | お皿 | おさら | piring
+1037670 | カップ | カップ | cangkir
+1050390 | コップ | コップ | gelas
+1597530 | ちゃわん | ちゃわん | mangkuk nasi
+1476410 | 箸 | はし | sumpit
+1072590 | スプーン | スプーン | sendok
+1110110 | フォーク | フォーク | garpu
+1089890 | ナイフ | ナイフ | pisau
+1358550 | 食堂 | しょくどう | kantin
+1145310 | レストラン | レストラン | restoran
+1226440 | 喫茶店 | きっさてん | kedai kopi
+
+= N5 Rumah
+1191730 | 家 | いえ | rumah
+1499320 | 部屋 | へや | kamar
+1084810 | トイレ | トイレ | toilet
+1002100 | お手洗い | おてあらい | kamar kecil
+2220600 | お風呂 | おふろ | bak mandi
+1500100 | 風呂 | ふろ | mandi air panas
+1412640 | 台所 | だいどころ | dapur
+1263400 | 玄関 | げんかん | pintu masuk rumah
+1436130 | 庭 | にわ | halaman
+1401400 | 窓 | まど | jendela
+1087820 | ドア | ドア | pintu
+1266970 | 戸 | と | pintu geser
+1203090 | 階段 | かいだん | tangga
+1560670 | 廊下 | ろうか | lorong
+1017760 | アパート | アパート | apartemen
+1257540 | 建物 | たてもの | bangunan
+1584800 | 門 | もん | gerbang
+1260490 | 鍵 | かぎ | kunci
+1030630 | エレベーター | エレベーター | lift
+
+= N5 Barang di rumah
+1078630 | テーブル | テーブル | meja
+1220210 | 机 | つくえ | meja belajar
+1157070 | いす | いす | kursi
+1119650 | ベッド | ベッド | tempat tidur
+1522980 | 本棚 | ほんだな | rak buku
+1080510 | テレビ | テレビ | televisi
+1138860 | ラジオ | ラジオ | radio
+1557110 | 冷蔵庫 | れいぞうこ | kulkas
+1070790 | ストーブ | ストーブ | alat pemanas
+1443000 | 電気 | でんき | listrik, lampu
+1316140 | 時計 | とけい | jam
+1382590 | せっけん | せっけん | sabun
+1194870 | 花瓶 | かびん | vas bunga
+1585650 | 箱 | はこ | kotak
+1201940 | 灰皿 | はいざら | asbak
+2784220 | マッチ | マッチ | korek api
+1078750 | テープ | テープ | pita, kaset
+1078810 | テープレコーダー | テープレコーダー | alat perekam kaset
+1144940 | レコード | レコード | piringan hitam
+1138960 | ラジカセ | ラジカセ | radio kaset
+1138900 | ラジオカセット | ラジオカセット | radio dengan pemutar kaset
+1502390 | 物 | もの | barang, benda
+
+= N5 Sekolah
+1044070 | クラス | クラス | kelas
+1237150 | 教室 | きょうしつ | ruang kelas
+1379380 | 生徒 | せいと | murid
+1330290 | 授業 | じゅぎょう | pelajaran di kelas
+1337270 | 宿題 | しゅくだい | PR, tugas rumah
+1079760 | テスト | テスト | ujian, tes
+1320760 | 質問 | しつもん | pertanyaan
+1536010 | 問題 | もんだい | soal, masalah
+1512670 | 勉強 | べんきょう | belajar
+1333070 | 習う | ならう | mempelajari
+1206050 | 覚える | おぼえる | menghafal, mengingat
+1559160 | 練習 | れんしゅう | latihan
+1370420 | 図書館 | としょかん | perpustakaan
+1297960 | 作文 | さくぶん | karangan
+1505470 | 文章 | ぶんしょう | teks, tulisan
+1156800 | 意味 | いみ | arti
+
+= N5 Alat tulis dan bacaan
+1522150 | 本 | ほん | buku
+1318970 | 辞書 | じしょ | kamus
+1315140 | 字引 | じびき | kamus (kata lama)
+1093450 | ノート | ノート | buku tulis
+1178590 | 鉛筆 | えんぴつ | pensil
+1121380 | ペン | ペン | pena
+1123590 | ボールペン | ボールペン | bolpoin
+1526360 | 万年筆 | まんねんひつ | pulpen tinta
+1311530 | 紙 | かみ | kertas
+1299400 | 雑誌 | ざっし | majalah
+1362360 | 新聞 | しんぶん | koran
+1120410 | ページ | ページ | halaman buku
+1050590 | コピー | コピー | fotokopi
+1421290 | 地図 | ちず | peta
+
+= N5 Bahasa
+1264540 | 言葉 | ことば | kata, bahasa
+1174420 | 英語 | えいご | bahasa Inggris
+1464530 | 日本語 | にほんご | bahasa Jepang
+1961880 | インドネシア語 | インドネシアご | bahasa Indonesia
+1213170 | 漢字 | かんじ | kanji
+1600900 | 話 | はなし | cerita, pembicaraan
+1562350 | 話す | はなす | berbicara
+1587040 | 言う | いう | berkata
+1591110 | 聞く | きく | mendengar, bertanya
+1456360 | 読む | よむ | membaca
+1343950 | 書く | かく | menulis
+1236900 | 教える | おしえる | mengajar, memberi tahu
+1449540 | 答える | こたえる | menjawab
+1606560 | 分かる | わかる | mengerti
+1420470 | 知る | しる | mengetahui
+1519210 | 忘れる | わすれる | lupa
+2005860 | もう一度 | もういちど | sekali lagi
+1013050 | ゆっくり | ゆっくり | pelan-pelan
+
+= N5 Kota
+1603990 | 町 | まち | kota kecil
+1406820 | 村 | むら | desa
+1175140 | 駅 | えき | stasiun
+1273270 | 公園 | こうえん | taman
+1243490 | 銀行 | ぎんこう | bank
+1542430 | 郵便局 | ゆうびんきょく | kantor pos
+1490220 | 病院 | びょういん | rumah sakit
+1582120 | 店 | みせ | toko
+1066710 | スーパー | スーパー | pasar swalayan
+1522240 | 本屋 | ほんや | toko buku
+1083590 | デパート | デパート | toserba
+1476960 | 八百屋 | やおや | toko sayur
+1122650 | ホテル | ホテル | hotel
+1173750 | 映画館 | えいがかん | bioskop
+1413890 | 大使館 | たいしかん | kedutaan besar
+1272500 | 交番 | こうばん | pos polisi
+1252330 | 警官 | けいかん | polisi
+1002120 | おまわりさん | おまわりさん | pak polisi
+1343100 | 所 | ところ | tempat
+
+= N5 Kendaraan
+1323080 | 車 | くるま | mobil
+1318400 | 自動車 | じどうしゃ | mobil (kendaraan)
+1318290 | 自転車 | じてんしゃ | sepeda
+1098390 | バス | バス | bus
+1443530 | 電車 | でんしゃ | kereta listrik
+1420900 | 地下鉄 | ちかてつ | kereta bawah tanah
+1076190 | タクシー | タクシー | taksi
+1485470 | 飛行機 | ひこうき | pesawat terbang
+1385170 | 切符 | きっぷ | karcis
+1355120 | 乗る | のる | naik
+1589500 | 降りる | おりる | turun dari kendaraan
+1310620 | 止まる | とまる | berhenti
+1402540 | 走る | はしる | berlari
+1514320 | 歩く | あるく | berjalan kaki
+1429700 | 飛ぶ | とぶ | terbang
+
+= N5 Arah dan letak
+1171010 | 右 | みぎ | kanan
+1290800 | 左 | ひだり | kiri
+1352130 | 上 | うえ | atas
+1184140 | 下 | した | bawah
+1423310 | 中 | なか | dalam, tengah
+1203250 | 外 | そと | luar
+1269410 | 後ろ | うしろ | belakang
+1403830 | そば | そば | dekat, sisi
+1555830 | 隣 | となり | sebelah, tetangga
+1180570 | 横 | よこ | samping
+1512070 | 辺 | へん | sekitar
+1242160 | 近く | ちかく | dekat sini
+1520670 | 北 | きた | utara
+1459870 | 南 | みなみ | selatan
+1447440 | 東 | ひがし | timur
+1380840 | 西 | にし | barat
+1454080 | 道 | みち | jalan
+1592970 | 交差点 | こうさてん | perempatan
+1206110 | 角 | かど | sudut jalan
+1237410 | 橋 | はし | jembatan
+1580600 | まっすぐ | まっすぐ | lurus
+1239730 | 曲る | まがる | berbelok
+1582820 | 入口 | いりぐち | pintu masuk
+1338850 | 出口 | でぐち | pintu keluar
+1335640 | 縦 | たて | arah tegak
+
+= N5 Belanja
+1589730 | 買い物 | かいもの | belanja
+1001820 | お金 | おかね | uang
+1296970 | 財布 | さいふ | dompet
+1473740 | 買う | かう | membeli
+1473950 | 売る | うる | menjual
+1283190 | 高い | たかい | mahal, tinggi
+1153670 | 安い | やすい | murah
+1207590 | かかる | かかる | memakan waktu atau biaya
+1259210 | 見せる | みせる | memperlihatkan
+1547330 | 欲しい | ほしい | menginginkan
+1338180 | 出す | だす | mengeluarkan, mengirim
+1444610 | 渡す | わたす | menyerahkan
+1396130 | 全部 | ぜんぶ | semua, seluruhnya
+
+= N5 Pakaian
+1500940 | 服 | ふく | pakaian
+1546020 | 洋服 | ようふく | pakaian gaya Barat
+1061520 | シャツ | シャツ | kaus, kemeja
+1148640 | ワイシャツ | ワイシャツ | kemeja putih
+1074270 | セーター | セーター | sweter
+1049000 | コート | コート | mantel
+1580340 | 上着 | うわぎ | jaket
+1472740 | 背広 | せびろ | setelan jas
+1074260 | ズボン | ズボン | celana panjang
+1067470 | スカート | スカート | rok
+1246700 | 靴 | くつ | sepatu
+1246740 | 靴下 | くつした | kaus kaki
+1073900 | スリッパ | スリッパ | sandal rumah
+1519170 | 帽子 | ぼうし | topi
+1092820 | ネクタイ | ネクタイ | dasi
+1123880 | ボタン | ボタン | kancing
+1124970 | ポケット | ポケット | saku
+1096420 | ハンカチ | ハンカチ | saputangan
+1577670 | 眼鏡 | めがね | kacamata
+1208910 | かばん | かばん | tas
+1301940 | 傘 | かさ | payung
+1423000 | 着る | きる | memakai (baju)
+1607260 | 履く | はく | memakai (sepatu, celana)
+1416400 | 脱ぐ | ぬぐ | melepas pakaian
+1436570 | 締める | しめる | mengikat (dasi)
+
+= N5 Tubuh dan kesehatan
+1409140 | 体 | からだ | badan
+1582310 | 頭 | あたま | kepala
+1604890 | 目 | め | mata
+1317170 | 耳 | みみ | telinga
+1486720 | 鼻 | はな | hidung
+1275640 | 口 | くち | mulut
+1313000 | 歯 | は | gigi
+1327190 | 手 | て | tangan
+1404630 | 足 | あし | kaki
+1002610 | おなか | おなか | perut
+2147990 | 背 | せ | tinggi badan
+1380440 | 声 | こえ | suara
+1490230 | 病気 | びょうき | sakit, penyakit
+1583720 | 風邪 | かぜ | masuk angin
+1538160 | 薬 | くすり | obat
+1432680 | 痛い | いたい | sakit, nyeri
+1260720 | 元気 | げんき | sehat, bersemangat
+1483740 | 疲れる | つかれる | lelah
+1227560 | 休む | やすむ | beristirahat
+1310730 | 死ぬ | しぬ | meninggal, mati
+1414150 | 大丈夫 | だいじょうぶ | tidak apa-apa
+
+= N5 Kegiatan sehari-hari
+1223640 | 起きる | おきる | bangun
+1360010 | 寝る | ねる | tidur
+1390930 | 洗う | あらう | mencuci
+1523940 | 磨く | みがく | menyikat, menggosok
+1547450 | あびる | あびる | mandi, mengguyur badan
+1061820 | シャワー | シャワー | pancuran mandi
+1390980 | 洗濯 | せんたく | mencuci pakaian
+1399790 | 掃除 | そうじ | membersihkan ruangan
+1451150 | 働く | はたらく | bekerja
+1240825 | 勤める | つとめる | bekerja di
+1598550 | 出かける | でかける | pergi keluar
+1221270 | 帰る | かえる | pulang
+1578850 | 行く | いく | pergi
+1547720 | 来る | くる | datang
+1334040 | 住む | すむ | tinggal, menetap
+1157170 | する | する | melakukan
+1012980 | やる | やる | melakukan, memberi
+1597890 | 作る | つくる | membuat
+1305990 | 使う | つかう | memakai, menggunakan
+
+= N5 Kegiatan di sekitar
+1586270 | 開く | あく | terbuka
+1202450 | 開ける | あける | membuka
+1436560 | 閉まる | しまる | tertutup
+1508590 | 閉める | しめる | menutup
+1495770 | つける | つける | menyalakan, memasang
+1350110 | 消す | けす | mematikan, menghapus
+1350040 | 消える | きえる | padam, menghilang
+1465610 | 入れる | いれる | memasukkan
+1465590 | 入る | はいる | masuk
+1338240 | 出る | でる | keluar
+1291800 | 座る | すわる | duduk
+1597040 | 立つ | たつ | berdiri
+1421850 | 置く | おく | meletakkan
+1326980 | 取る | とる | mengambil
+1315720 | 持つ | もつ | memegang, punya
+1180470 | 押す | おす | mendorong, menekan
+1169250 | 引く | ひく | menarik
+1384830 | 切る | きる | memotong
+1352320 | 上げる | あげる | memberi, menaikkan
+1291330 | 差す | さす | membuka payung
+1427900 | 貼る | はる | menempelkan
+1207610 | かける | かける | menelepon, menggantungkan
+
+= N5 Kegiatan bersama
+1198180 | 会う | あう | bertemu
+1410590 | 待つ | まつ | menunggu
+1266440 | 呼ぶ | よぶ | memanggil
+1548370 | 頼む | たのむ | meminta, memesan
+1512130 | 返す | かえす | mengembalikan
+1411160 | 貸す | かす | meminjamkan
+1323560 | 借りる | かりる | meminjam
+1163400 | 一緒 | いっしょ | bersama
+1327720 | 手紙 | てがみ | surat
+1385070 | 切手 | きって | prangko
+1546590 | はがき | はがき | kartu pos
+1499690 | 封筒 | ふうとう | amplop surat
+1125150 | ポスト | ポスト | kotak pos
+1443840 | 電話 | でんわ | telepon
+1508380 | 並ぶ | ならぶ | berbaris
+1508390 | 並べる | ならべる | menjajarkan
+1444680 | 渡る | わたる | menyeberang
+1316380 | 次 | つぎ | berikutnya
+1422970 | 着く | つく | tiba
+1529530 | なくす | なくす | menghilangkan
+1289590 | 困る | こまる | kesulitan
+1589600 | 終る | おわる | selesai
+1307500 | 始まる | はじまる | mulai
+
+= N5 Hobi dan hiburan
+1542160 | 遊ぶ | あそぶ | bermain
+1193180 | 歌 | うた | lagu
+1588120 | 歌う | うたう | bernyanyi
+1183720 | 音楽 | おんがく | musik
+1202270 | 絵 | え | gambar, lukisan
+1173720 | 映画 | えいが | film
+1073210 | スポーツ | スポーツ | olahraga
+1042820 | ギター | ギター | gitar
+1419370 | 弾く | ひく | memainkan alat musik
+1174340 | 泳ぐ | およぐ | berenang
+1115150 | プール | プール | kolam renang
+1352570 | 登る | のぼる | mendaki
+1303620 | 散歩 | さんぽ | jalan-jalan santai
+1553170 | 旅行 | りょこう | perjalanan, wisata
+1038350 | カメラ | カメラ | kamera
+1321900 | 写真 | しゃしん | foto
+1298790 | 撮る | とる | memotret
+1109380 | フィルム | フィルム | rol film
+1100760 | パーティー | パーティー | pesta
+1597150 | たばこ | たばこ | rokok
+1228260 | 吸う | すう | mengisap
+1091500 | ニュース | ニュース | berita
+1577280 | 暇 | ひま | waktu luang
+1195430 | 荷物 | にもつ | barang bawaan
+1191420 | 夏休み | なつやすみ | liburan musim panas
+
+= N5 Cuaca dan musim
+1438690 | 天気 | てんき | cuaca
+1171900 | 雨 | あめ | hujan
+1386500 | 雪 | ゆき | salju
+1499720 | 風 | かぜ | angin
+1376460 | 晴れ | はれ | cerah
+1376470 | 晴れる | はれる | menjadi cerah
+1592340 | 曇り | くもり | mendung
+1457560 | 曇る | くもる | menjadi mendung
+1282790 | 降る | ふる | turun (hujan, salju)
+1370760 | 吹く | ふく | bertiup
+1341000 | 春 | はる | musim semi
+1191320 | 夏 | なつ | musim panas
+1332650 | 秋 | あき | musim gugur
+1446070 | 冬 | ふゆ | musim dingin
+1343460 | 暑い | あつい | panas (cuaca)
+1210360 | 寒い | さむい | dingin (cuaca)
+1586420 | 暖かい | あたたかい | hangat
+1554370 | 涼しい | すずしい | sejuk
+
+= N5 Alam dan binatang
+1302680 | 山 | やま | gunung
+1390020 | 川 | かわ | sungai
+1201190 | 海 | うみ | laut
+1421700 | 池 | いけ | kolam
+1245290 | 空 | そら | langit
+1194500 | 花 | はな | bunga
+1534520 | 木 | き | pohon
+1297210 | 咲く | さく | mekar
+1451470 | 動物 | どうぶつ | binatang
+1258330 | 犬 | いぬ | anjing
+1467640 | 猫 | ねこ | kucing
+1430250 | 鳥 | とり | burung
+1532870 | 鳴く | なく | berkicau, bersuara (binatang)
+1120990 | ペット | ペット | hewan peliharaan
+
+= N5 Warna dan bentuk
+1357600 | 色 | いろ | warna
+2013900 | 赤 | あか | merah
+1383240 | 赤い | あかい | berwarna merah
+1381380 | 青 | あお | biru
+1381390 | 青い | あおい | berwarna biru
+1474900 | 白 | しろ | putih
+1474910 | 白い | しろい | berwarna putih
+1287410 | 黒 | くろ | hitam
+1287420 | 黒い | くろい | berwarna hitam
+1576760 | 黄色 | きいろ | kuning
+1182030 | 黄色い | きいろい | berwarna kuning
+1422720 | 茶色 | ちゃいろ | cokelat
+1555300 | 緑 | みどり | hijau
+1604230 | 丸い | まるい | bulat
+
+= N5 Kata sifat: ukuran
+1588880 | 大きい | おおきい | besar
+1347750 | 小さい | ちいさい | kecil
+1412890 | 大きな | おおきな | besar (di depan benda)
+2136180 | 小さな | ちいさな | kecil (di depan benda)
+1429750 | 長い | ながい | panjang
+1418620 | 短い | みじかい | pendek
+1278410 | 広い | ひろい | luas
+1237680 | 狭い | せまい | sempit
+1408180 | 太い | ふとい | tebal, gemuk
+1295510 | 細い | ほそい | kurus, ramping
+1434180 | 低い | ひくい | rendah
+1275320 | 厚い | あつい | tebal
+1475480 | 薄い | うすい | tipis
+1335750 | 重い | おもい | berat
+1252560 | 軽い | かるい | ringan
+1407460 | 多い | おおい | banyak
+1348910 | 少ない | すくない | sedikit
+
+= N5 Kata sifat: keadaan
+1361490 | 新しい | あたらしい | baru
+1265070 | 古い | ふるい | lama, tua
+1605820 | 良い | よい | baik, bagus
+2820690 | いい | いい | bagus, baik
+1151260 | 悪い | わるい | buruk
+1467720 | 熱い | あつい | panas (disentuh)
+1556730 | 冷たい | つめたい | dingin (disentuh)
+1183300 | ぬるい | ぬるい | suam-suam kuku
+1242130 | 近い | ちかい | dekat
+1177800 | 遠い | とおい | jauh
+1404975 | 早い | はやい | cepat, awal
+1421970 | 遅い | おそい | lambat, larut
+1532350 | 明るい | あかるい | terang
+1154330 | 暗い | くらい | gelap
+1591900 | きれい | きれい | cantik, bersih
+1178940 | 汚い | きたない | kotor
+1381820 | 静か | しずか | tenang, sepi
+1463480 | 賑やか | にぎやか | ramai
+1236070 | 強い | つよい | kuat
+1324520 | 弱い | よわい | lemah
+1324300 | 若い | わかい | muda
+1451750 | 同じ | おなじ | sama
+1580480 | 丈夫 | じょうぶ | kokoh, kuat
+1551790 | 立派 | りっぱ | hebat, megah
+1541620 | 有名 | ゆうめい | terkenal
+1512610 | 便利 | べんり | praktis
+
+= N5 Perasaan dan pendapat
+1277450 | 好き | すき | suka
+1413660 | 大好き | だいすき | sangat suka
+1257240 | 嫌い | きらい | benci, tidak suka
+1587610 | 嫌 | いや | tidak mau
+1207240 | 楽しい | たのしい | menyenangkan
+1533580 | おもしろい | おもしろい | menarik, lucu
+1008190 | つまらない | つまらない | membosankan
+1577200 | かわいい | かわいい | imut
+1157000 | 易しい | やさしい | mudah
+1460850 | 難しい | むずかしい | sulit
+1519290 | 忙しい | いそがしい | sibuk
+1218380 | 危ない | あぶない | berbahaya
+1481920 | うるさい | うるさい | berisik
+1414340 | 大切 | たいせつ | penting, berharga
+1415000 | 大変 | たいへん | berat, gawat
+1353320 | 上手 | じょうず | pandai
+1185200 | 下手 | へた | tidak pandai
+1523060 | 本当 | ほんとう | sungguh, benar
+
+= N5 Kata kerja penting
+1296400 | ある | ある | ada (benda)
+1577980 | いる | いる | ada (orang, binatang)
+1546640 | 要る | いる | perlu
+1340450 | できる | できる | bisa, dapat
+1375610 | なる | なる | menjadi
+1158880 | 違う | ちがう | berbeda, salah
+1259290 | 見る | みる | melihat
+1378690 | 生まれる | うまれる | lahir
+
+= N5 Seberapa sering, seberapa banyak
+1008630 | とても | とても | sangat
+1188890 | いつも | いつも | selalu
+1163940 | ちょっと | ちょっと | sebentar, sedikit
+1348870 | 少し | すこし | sedikit
+1415870 | たくさん | たくさん | banyak sekali
+1012620 | もっと | もっと | lebih banyak
+1584930 | あまり | あまり | tidak begitu
+1165970 | いちばん | いちばん | paling, nomor satu
+1605870 | よく | よく | sering
+1598680 | 時々 | ときどき | kadang-kadang
+1407980 | 多分 | たぶん | mungkin
+1427340 | ちょうど | ちょうど | tepat, pas
+1012480 | もう | もう | sudah
+1527110 | まだ | まだ | masih, belum
+1524930 | また | また | lagi
+1430620 | すぐに | すぐに | segera
+1597350 | だんだん | だんだん | sedikit demi sedikit
+1342550 | 初めて | はじめて | pertama kali
+1342540 | 初め | はじめ | permulaan
+1587850 | いろいろ | いろいろ | bermacam-macam
+1254760 | 結構 | けっこう | cukup, bagus
+1203260 | ほか | ほか | lainnya
+1582300 | など | など | dan lain-lain
+1013190 | より | より | daripada
+1516930 | 方 | ほう | lebih ke arah
+
+= N5 Kata sambung
+1006730 | そして | そして | lalu, dan
+1612860 | そうして | そうして | kemudian
+1006980 | それから | それから | setelah itu
+1008460 | でも | でも | tetapi
+1505990 | しかし | しかし | akan tetapi
+1005900 | じゃ | じゃ | kalau begitu
+1406050 | それでは | それでは | kalau begitu (sopan)
+1008450 | では | では | baiklah kalau begitu
+1005110 | さあ | さあ | nah, ayo
+
+= N5 Satuan
+1132570 | メートル | メートル | meter
+1042650 | キロメートル | キロメートル | kilometer
+1042610 | キロ | キロ | kilo
+1042620 | キログラム | キログラム | kilogram
+1046810 | グラム | グラム | gram
+
+= N4 Orang
+1483070 | 彼 | かれ | dia (laki-laki), pacar
+1483150 | 彼女 | かのじょ | dia (perempuan), pacar
+1483090 | 彼ら | かれら | mereka
+1247250 | 君 | きみ | kamu
+1521400 | 僕 | ぼく | aku (laki-laki)
+1247260 | 君 | くん | panggilan akrab laki-laki
+1007660 | ちゃん | ちゃん | panggilan akrab, untuk anak
+1345250 | 女性 | じょせい | wanita
+1420160 | 男性 | だんせい | pria
+1307770 | 子 | こ | anak
+1383310 | 赤ん坊 | あかんぼう | bayi
+1383260 | あかちゃん | あかちゃん | bayi (sebutan sayang)
+1002170 | お嬢さん | おじょうさん | nona, putri orang lain
+1308690 | 市民 | しみん | warga kota
+1388410 | 先輩 | せんぱい | senior
+1226630 | 客 | きゃく | tamu, pelanggan
+1599340 | 泥棒 | どろぼう | pencuri
+1567450 | すり | すり | pencopet
+1242970 | 金持ち | かねもち | orang kaya
+2429350 | お金持ち | おかねもち | orang kaya (sopan)
+
+= N4 Keluarga
+1365040 | 親 | おや | orang tua
+1404390 | 息子 | むすこ | anak laki-laki saya
+1531190 | 娘 | むすめ | anak perempuan saya
+1496480 | 夫 | おっと | suami saya
+1294330 | 妻 | つま | istri saya
+1270390 | 御主人 | ごしゅじん | suami orang lain
+1192420 | 家内 | かない | istri saya (sopan)
+1396840 | 祖父 | そふ | kakek saya
+1396860 | 祖母 | そぼ | nenek saya
+1002400 | お宅 | おたく | rumah Anda
+
+= N4 Tubuh
+1477950 | 髪 | かみ | rambut
+1533820 | 毛 | け | bulu, rambut
+1592270 | 首 | くび | leher
+1600280 | 喉 | のど | tenggorokan
+1562850 | 腕 | うで | lengan
+1309650 | 指 | ゆび | jari
+1472800 | 背中 | せなか | punggung
+1255060 | 血 | ち | darah
+1554820 | 力 | ちから | kekuatan, tenaga
+1601810 | ひげ | ひげ | janggut, kumis
+1360480 | 心 | こころ | hati, perasaan
+
+= N4 Sakit dan sembuh
+1467710 | 熱 | ねつ | demam, panas
+1200220 | 怪我 | けが | luka, cedera
+1313080 | 歯医者 | はいしゃ | dokter gigi
+1213870 | 看護婦 | かんごふ | perawat perempuan
+1426590 | 注射 | ちゅうしゃ | suntikan
+1465720 | 入院 | にゅういん | masuk rumah sakit
+1411300 | 退院 | たいいん | keluar dari rumah sakit
+1001870 | お見舞い | おみまい | menjenguk orang sakit
+1599400 | 治る | なおる | sembuh
+1592500 | 具合 | ぐあい | kondisi badan
+1222590 | 気分 | きぶん | suasana hati, kondisi
+1518540 | 亡くなる | なくなる | meninggal dunia
+1378520 | 生きる | いきる | hidup
+1408220 | 太る | ふとる | menjadi gemuk
+1605510 | 痩せる | やせる | menjadi kurus
+
+= N4 Perasaan
+1591430 | 気持ち | きもち | perasaan
+1221520 | 気 | き | perhatian, semangat
+1219510 | うれしい | うれしい | senang, gembira
+1483190 | 悲しい | かなしい | sedih
+1579720 | 寂しい | さびしい | kesepian
+1593480 | 怖い | こわい | menakutkan
+1421630 | 恥ずかしい | はずかしい | malu
+1304680 | 残念 | ざんねん | sayang sekali, menyesal
+1360930 | 心配 | しんぱい | khawatir
+1153890 | 安心 | あんしん | lega, tenang
+1218760 | 喜ぶ | よろこぶ | bergembira
+1238680 | 驚く | おどろく | terkejut
+1226360 | びっくり | びっくり | kaget
+1445690 | 怒る | おこる | marah
+1229840 | 泣く | なく | menangis
+1351360 | 笑う | わらう | tertawa
+1207250 | 楽しみ | たのしみ | kesenangan, hal yang dinanti
+1207270 | 楽しむ | たのしむ | menikmati
+1529410 | 夢 | ゆめ | mimpi
+1238410 | 興味 | きょうみ | minat
+1467910 | ねっしん | ねっしん | tekun, antusias
+
+= N4 Sifat orang
+1539040 | 優しい | やさしい | baik hati
+1365250 | 親切 | しんせつ | ramah, baik hati
+1262530 | 厳しい | きびしい | tegas, ketat
+1364360 | まじめ | まじめ | serius, rajin
+1427360 | 丁寧 | ていねい | sopan, teliti
+1310460 | うまい | うまい | enak, pandai
+1486360 | 美しい | うつくしい | indah, cantik
+1590480 | 格好 | かっこう | penampilan, gaya
+
+= N4 Bicara dan bahasa
+1151120 | あいさつ | あいさつ | salam, sapaan
+1198880 | 会話 | かいわ | percakapan
+1477170 | 発音 | はつおん | pengucapan
+1505600 | 文法 | ぶんぽう | tata bahasa
+1523400 | 翻訳 | ほんやく | terjemahan
+1315130 | 字 | じ | huruf, tulisan
+1156530 | 意見 | いけん | pendapat
+1401210 | 相談 | そうだん | berunding, konsultasi
+1386460 | 説明 | せつめい | penjelasan
+1351430 | 紹介 | しょうかい | memperkenalkan
+1420410 | 知らせる | しらせる | memberi tahu
+1441870 | 伝える | つたえる | menyampaikan
+1369940 | 尋ねる | たずねる | bertanya
+1449530 | 答 | こたえ | jawaban
+1512220 | 返事 | へんじ | balasan, jawaban
+1559900 | 連絡 | れんらく | kabar, menghubungi
+1172400 | 嘘 | うそ | bohong
+1323010 | 謝る | あやまる | meminta maaf
+1270810 | お礼 | おれい | ucapan terima kasih
+1603550 | ほめる | ほめる | memuji
+1257040 | 喧嘩 | けんか | bertengkar
+1538130 | 約束 | やくそく | janji
+1480670 | 反対 | はんたい | berlawanan, menentang
+
+= N4 Bahasa sopan
+1421900 | いたす | いたす | melakukan (merendah)
+1587290 | いただく | いただく | menerima (merendah)
+1000940 | いらっしゃる | いらっしゃる | ada, datang, pergi (hormat)
+1001180 | おいでになる | おいでになる | ada, datang (hormat)
+1305700 | 伺う | うかがう | berkunjung, bertanya (merendah)
+1238840 | おっしゃる | おっしゃる | berkata (hormat)
+1184280 | くださる | くださる | memberi saya (hormat)
+2217040 | ごらんになる | ごらんになる | melihat (hormat)
+1593570 | ご存じ | ごぞんじ | mengetahui (hormat)
+1291270 | 差し上げる | さしあげる | memberikan (merendah)
+1157090 | なさる | なさる | melakukan (hormat)
+1472270 | 拝見 | はいけん | melihat (merendah)
+1302070 | 参る | まいる | pergi, datang (merendah)
+1346370 | 召し上がる | めしあがる | makan, minum (hormat)
+1362950 | 申し上げる | もうしあげる | menyampaikan (merendah)
+1363090 | 申す | もうす | bernama, berkata (merendah)
+1224880 | よろしい | よろしい | boleh, baik (sopan)
+
+= N4 Sekolah
+1347870 | 小学校 | しょうがっこう | sekolah dasar
+1423650 | 中学校 | ちゅうがっこう | sekolah menengah pertama
+1283500 | 高校 | こうこう | sekolah menengah atas
+1283860 | 高等学校 | こうとうがっこう | sekolah menengah atas (resmi)
+1283510 | 高校生 | こうこうせい | siswa SMA
+1413260 | 大学生 | だいがくせい | mahasiswa
+1279590 | 校長 | こうちょう | kepala sekolah
+1465850 | 入学 | にゅうがく | masuk sekolah
+1405890 | 卒業 | そつぎょう | lulus sekolah
+1339460 | 出席 | しゅっせき | hadir
+1282260 | 講義 | こうぎ | kuliah, ceramah
+1282340 | 講堂 | こうどう | aula sekolah
+1236950 | 教育 | きょういく | pendidikan
+1312350 | 試験 | しけん | ujian
+1543070 | 予習 | よしゅう | belajar sebelum pelajaran
+1500800 | 復習 | ふくしゅう | mengulang pelajaran
+1079290 | テキスト | テキスト | buku pelajaran
+1595270 | 辞典 | じてん | kamus
+1350080 | 消しゴム | けしゴム | penghapus
+1145990 | レポート | レポート | laporan, makalah
+1441390 | 点 | てん | nilai, titik
+1215330 | 間違える | まちがえる | membuat kesalahan
+1429060 | 調べる | しらべる | menyelidiki, mencari tahu
+
+= N4 Bidang ilmu
+1192700 | 科学 | かがく | ilmu pengetahuan
+1159810 | 医学 | いがく | ilmu kedokteran
+1372980 | 数学 | すうがく | matematika
+1421540 | 地理 | ちり | geografi
+1558050 | 歴史 | れきし | sejarah
+1505190 | 文学 | ぶんがく | sastra
+1258520 | 研究 | けんきゅう | penelitian
+1258570 | 研究室 | けんきゅうしつ | ruang penelitian
+1225130 | 技術 | ぎじゅつ | teknologi, teknik
+1505120 | 文化 | ぶんか | budaya
+1517480 | 法律 | ほうりつ | hukum
+1251320 | 経済 | けいざい | ekonomi
+1375970 | 政治 | せいじ | politik
+
+= N4 Pekerjaan
+1019420 | アルバイト | アルバイト | kerja paruh waktu
+1100810 | パート | パート | pekerja paruh waktu
+1322920 | 社長 | しゃちょう | direktur perusahaan
+1499460 | 部長 | ぶちょう | kepala bagian
+1195840 | 課長 | かちょう | kepala seksi
+1314400 | 事務所 | じむしょ | kantor
+1198360 | 会議 | かいぎ | rapat
+1198380 | 会議室 | かいぎしつ | ruang rapat
+1588060 | 受付 | うけつけ | meja penerimaan
+1440670 | 店員 | てんいん | pegawai toko
+1274820 | 公務員 | こうむいん | pegawai negeri
+1172870 | 運転手 | うんてんしゅ | sopir
+1017330 | アナウンサー | アナウンサー | penyiar
+1578700 | 工場 | こうじょう | pabrik
+1278040 | 工業 | こうぎょう | industri manufaktur
+1303770 | 産業 | さんぎょう | industri
+1378990 | 生産 | せいさん | produksi
+1520120 | 貿易 | ぼうえき | perdagangan
+1538820 | 輸出 | ゆしゅつ | ekspor
+1538870 | 輸入 | ゆにゅう | impor
+1252090 | 計画 | けいかく | rencana
+1543240 | 予定 | よてい | jadwal, rencana
+1546300 | 用事 | ようじ | urusan
+1546200 | 用 | よう | keperluan
+1251270 | 経験 | けいけん | pengalaman
+1362400 | 新聞社 | しんぶんしゃ | perusahaan surat kabar
+
+= N4 Masyarakat
+1322700 | 社会 | しゃかい | masyarakat
+1373860 | 世界 | せかい | dunia
+1286400 | 国際 | こくさい | internasional
+1367300 | 人口 | じんこう | jumlah penduduk
+1308090 | 市 | し | kota, pasar
+1621470 | 都 | と | ibu kota, kota besar
+1318720 | 自由 | じゆう | kebebasan
+1223021 | 規則 | きそく | aturan
+1333090 | 習慣 | しゅうかん | kebiasaan
+1390360 | 戦争 | せんそう | perang
+1252390 | 警察 | けいさつ | polisi
+1193950 | 火事 | かじ | kebakaran
+1313850 | 事故 | じこ | kecelakaan
+1421210 | 地震 | じしん | gempa bumi
+1596780 | 台風 | たいふう | topan
+1316300 | 時代 | じだい | zaman
+1382370 | 昔 | むかし | zaman dahulu
+1218560 | 危険 | きけん | bahaya
+1153930 | 安全 | あんぜん | keamanan, aman
+1426530 | 注意 | ちゅうい | perhatian, peringatan
+
+= N4 Tempat
+1355850 | 場所 | ばしょ | tempat
+1442750 | 田舎 | いなか | pedesaan
+1282490 | 郊外 | こうがい | pinggiran kota
+1242350 | 近所 | きんじょ | lingkungan sekitar
+1198660 | 会場 | かいじょう | tempat acara
+1588550 | 売り場 | うりば | tempat penjualan
+1486460 | 美術館 | びじゅつかん | museum seni
+1451490 | 動物園 | どうぶつえん | kebun binatang
+1237030 | 教会 | きょうかい | gereja
+1364670 | 神社 | じんじゃ | kuil Shinto
+1315240 | 寺 | てら | kuil Buddha
+1553130 | 旅館 | りょかん | penginapan Jepang
+1185290 | 下宿 | げしゅく | rumah kos
+1349410 | とこや | とこや | tukang cukur
+1106010 | ビル | ビル | gedung
+1182710 | 屋上 | おくじょう | atap gedung
+1426920 | 駐車場 | ちゅうしゃじょう | tempat parkir
+1040260 | ガソリンスタンド | ガソリンスタンド | pompa bensin
+1485520 | 飛行場 | ひこうじょう | lapangan terbang
+1245570 | 空港 | くうこう | bandara
+1279990 | 港 | みなと | pelabuhan
+1015840 | アジア | アジア | Asia
+1929050 | アフリカ | アフリカ | Afrika
+1149830 | アメリカ | アメリカ | Amerika
+1381100 | 西洋 | せいよう | dunia Barat
+1334080 | 住所 | じゅうしょ | alamat
+
+= N4 Letak
+1215230 | 間 | あいだ | antara, sela
+1457730 | 内 | うち | di antara, selama
+1550190 | 裏 | うら | sisi belakang
+1489340 | 表 | おもて | sisi depan
+1246440 | 隅 | すみ | pojok
+1604350 | 真ん中 | まんなか | tengah-tengah
+1604290 | 周り | まわり | sekeliling
+1177820 | 遠く | とおく | tempat jauh
+1582200 | 途中 | とちゅう | di tengah jalan
+1297110 | 坂 | さか | tanjakan
+
+= N4 Kendaraan dan jalan
+1172830 | 運転 | うんてん | mengemudi
+1032030 | オートバイ | オートバイ | sepeda motor
+1602800 | 舟 | ふね | kapal, perahu
+1222700 | 汽車 | きしゃ | kereta uap
+1454750 | 特急 | とっきゅう | kereta ekspres terbatas
+1228690 | 急行 | きゅうこう | kereta ekspres
+1600530 | 乗り物 | のりもの | kendaraan
+1600470 | 乗り換える | のりかえる | berganti kendaraan
+1272280 | 交通 | こうつう | lalu lintas
+1040060 | ガス | ガス | gas
+1040250 | ガソリン | ガソリン | bensin
+1340000 | 出発 | しゅっぱつ | berangkat
+1432850 | 通う | かよう | pulang pergi secara rutin
+1433030 | 通る | とおる | lewat, melalui
+1228650 | 急ぐ | いそぐ | bergegas
+1589040 | 遅れる | おくれる | terlambat
+1215260 | 間に合う | まにあう | sempat, tepat waktu
+1535880 | 戻る | もどる | kembali
+1221250 | 帰り | かえり | perjalanan pulang
+1310670 | 止める | とめる | menghentikan
+1593410 | 込む | こむ | penuh sesak
+
+= N4 Perjalanan
+1543750 | 予約 | よやく | pemesanan tempat
+1474850 | 泊まる | とまる | menginap
+1260000 | 見物 | けんぶつ | melihat-lihat tempat wisata
+1154860 | 案内 | あんない | memandu
+1250870 | 景色 | けしき | pemandangan
+1002500 | お土産 | おみやげ | oleh-oleh
+1066690 | スーツケース | スーツケース | koper
+1194660 | 花見 | はなみ | melihat bunga sakura
+1552760 | 留守 | るす | tidak ada di rumah
+1546220 | 用意 | ようい | persiapan
+1341670 | 準備 | じゅんび | persiapan (resmi)
+1310260 | 支度 | したく | persiapan, bersiap
+1519230 | 忘れ物 | わすれもの | barang ketinggalan
+1169340 | 引っ越す | ひっこす | pindah rumah
+1158210 | 移る | うつる | berpindah
+
+= N4 Rumah dan perabot
+1036290 | カーテン | カーテン | tirai
+1356750 | 畳 | たたみ | tatami
+1496890 | 布団 | ふとん | kasur dan selimut futon
+1589110 | 押し入れ | おしいれ | lemari dinding
+1416700 | 棚 | たな | rak
+1601650 | 引き出し | ひきだし | laci
+1238550 | 鏡 | かがみ | cermin
+1509290 | 壁 | かべ | dinding
+1040380 | ガラス | ガラス | kaca
+1443660 | 電灯 | でんとう | lampu listrik
+1371920 | 水道 | すいどう | saluran air
+1557290 | 冷房 | れいぼう | pendingin ruangan
+1419860 | 暖房 | だんぼう | pemanas ruangan
+1028580 | エスカレーター | エスカレーター | eskalator
+1599800 | 二階建て | にかいだて | bangunan dua lantai
+1369900 | ごみ | ごみ | sampah
+1511790 | 片付ける | かたづける | merapikan
+1357210 | 飾る | かざる | menghias
+1322320 | 捨てる | すてる | membuang
+
+= N4 Alat elektronik
+1053350 | コンピュータ | コンピュータ | komputer
+1101570 | パソコン | パソコン | komputer pribadi
+1075500 | ソフト | ソフト | perangkat lunak
+1068550 | スクリーン | スクリーン | layar
+1070650 | ステレオ | ステレオ | stereo
+1108180 | ファックス | ファックス | faks
+1148520 | ワープロ | ワープロ | mesin pengolah kata
+1443760 | 電報 | でんぽう | telegram
+1120010 | ベル | ベル | bel
+1267180 | 故障 | こしょう | kerusakan (mesin)
+1454180 | 道具 | どうぐ | alat
+1482340 | 番組 | ばんぐみ | acara televisi atau radio
+1516750 | 放送 | ほうそう | siaran
+1438770 | 天気予報 | てんきよほう | ramalan cuaca
+
+= N4 Makan dan masak
+1358490 | 食事 | しょくじ | makan, santapan
+1593590 | ごちそう | ごちそう | hidangan istimewa
+1526960 | 味 | あじ | rasa
+1244310 | 苦い | にがい | pahit
+1508750 | 米 | こめ | beras
+1527040 | 味噌 | みそ | miso
+1057850 | サラダ | サラダ | salad
+1058580 | サンドイッチ | サンドイッチ | roti lapis
+1070280 | ステーキ | ステーキ | steik
+1047860 | ケーキ | ケーキ | kue tar
+1065680 | ジャム | ジャム | selai
+1499230 | ぶどう | ぶどう | anggur
+1019280 | アルコール | アルコール | alkohol
+1358680 | 食料品 | しょくりょうひん | bahan makanan
+1448580 | 湯 | ゆ | air panas
+1501660 | 沸かす | わかす | merebus air
+1606680 | 沸く | わく | mendidih
+1350600 | 焼く | やく | membakar, memanggang
+1350610 | 焼ける | やける | terbakar, matang
+1433680 | 漬ける | つける | mengasinkan, merendam
+1209240 | 噛む | かむ | menggigit, mengunyah
+1165670 | 一杯 | いっぱい | penuh, secangkir
+1599760 | におい | におい | bau
+
+= N4 Pakaian dan aksesori
+1423240 | 着物 | きもの | kimono
+1066680 | スーツ | スーツ | setelan jas
+1185930 | 下着 | したぎ | pakaian dalam
+1328090 | 手袋 | てぶくろ | sarung tangan
+1310050 | 指輪 | ゆびわ | cincin
+1015220 | アクセサリー | アクセサリー | aksesori
+1058480 | サンダル | サンダル | sandal
+1096770 | ハンドバッグ | ハンドバッグ | tas tangan
+1258710 | 絹 | きぬ | sutra
+1534870 | 木綿 | もめん | katun
+1311450 | 糸 | いと | benang
+1179005 | 汚れる | よごれる | menjadi kotor
+1467620 | ぬれる | ぬれる | basah
+1209650 | 乾く | かわく | kering
+
+= N4 Belanja dan uang
+1600160 | ねだん | ねだん | harga
+1270550 | おつり | おつり | uang kembalian
+1501620 | 払う | はらう | membayar
+1145130 | レジ | レジ | kasir
+1490670 | 品物 | しなもの | barang dagangan
+1326830 | 取り替える | とりかえる | menukar
+1584060 | 包む | つつむ | membungkus
+1589030 | 贈り物 | おくりもの | hadiah, bingkisan
+1116840 | プレゼント | プレゼント | kado
+1182620 | 億 | おく | seratus juta
+1473230 | 倍 | ばい | dua kali lipat
+1606810 | 割合 | わりあい | perbandingan, persentase
+1404740 | 足りる | たりる | cukup
+1404700 | 足す | たす | menambahkan (angka)
+
+= N4 Alam
+1173100 | 雲 | くも | awan
+1376310 | 星 | ほし | bintang
+1255430 | 月 | つき | bulan
+1463770 | 日 | ひ | hari, matahari
+1193610 | 火 | ひ | api
+1272780 | 光 | ひかり | cahaya
+1272820 | 光る | ひかる | bersinar
+1446760 | 島 | しま | pulau
+1267280 | 湖 | みずうみ | danau
+1201280 | 海岸 | かいがん | pantai
+1362490 | 森 | もり | hutan
+1555440 | 林 | はやし | hutan kecil
+1310530 | 枝 | えだ | ranting
+1546550 | 葉 | は | daun
+1401910 | 草 | くさ | rumput
+1382440 | 石 | いし | batu
+1291500 | 砂 | すな | pasir
+1245470 | 空気 | くうき | udara
+1426680 | 虫 | むし | serangga
+1348530 | 小鳥 | ことり | burung kecil
+1222840 | 季節 | きせつ | musim
+1357250 | 植える | うえる | menanam
+1282770 | 降り出す | ふりだす | mulai turun hujan
+
+= N4 Hobi dan acara
+1329000 | 趣味 | しゅみ | hobi
+1051970 | コンサート | コンサート | konser
+1106400 | ピアノ | ピアノ | piano
+1348430 | 小説 | しょうせつ | novel
+1526920 | 漫画 | まんが | komik
+1217070 | おもちゃ | おもちゃ | mainan
+1367120 | 人形 | にんぎょう | boneka
+1463930 | 日記 | にっき | buku harian
+1440660 | 展覧会 | てんらんかい | pameran
+1542070 | 遊び | あそび | permainan
+1538440 | 踊る | おどる | menari
+1546880 | 踊り | おどり | tarian
+1604135 | お祭り | おまつり | festival
+1612770 | お祝い | おいわい | perayaan, ucapan selamat
+1349610 | 招待 | しょうたい | mengundang
+1349480 | 承知 | しょうち | menyetujui, memahami
+1434120 | 釣る | つる | memancing
+
+= N4 Olahraga
+1172910 | 運動 | うんどう | olahraga, gerak badan
+1312420 | 試合 | しあい | pertandingan
+1234140 | 競争 | きょうそう | kompetisi
+1335440 | 柔道 | じゅうどう | judo
+1080000 | テニス | テニス | tenis
+1371320 | 水泳 | すいえい | renang
+2005990 | 泳ぎ方 | およぎかた | cara berenang
+1346150 | 勝つ | かつ | menang
+1497980 | 負ける | まける | kalah
+1447000 | 投げる | なげる | melempar
+1408810 | 打つ | うつ | memukul
+
+= N4 Memberi dan menerima
+1269130 | くれる | くれる | memberi saya
+1535910 | もらう | もらう | menerima
+1402730 | 送る | おくる | mengirim
+1457210 | 届ける | とどける | mengantarkan
+1333560 | 集める | あつめる | mengumpulkan
+1333550 | 集まる | あつまる | berkumpul
+1332570 | 拾う | ひろう | memungut
+1588730 | 選ぶ | えらぶ | memilih
+1593670 | 探す | さがす | mencari
+1604570 | 見つける | みつける | menemukan
+1604550 | 見つかる | みつかる | ditemukan
+1328190 | 手伝う | てつだう | membantu
+1374300 | 世話 | せわ | merawat, mengurus
+1160570 | 育てる | そだてる | membesarkan
+1559290 | 連れる | つれる | mengajak serta
+1253190 | 迎える | むかえる | menjemput, menyambut
+1518070 | 訪ねる | たずねる | mengunjungi
+1219680 | 寄る | よる | mampir
+1606590 | 別れる | わかれる | berpisah
+
+= N4 Kegiatan
+1378860 | 生活 | せいかつ | kehidupan
+1223660 | 起す | おこす | membangunkan
+1529390 | 眠る | ねむる | tertidur
+1360320 | 寝坊 | ねぼう | bangun kesiangan
+1529330 | 眠い | ねむい | mengantuk
+1589060 | 行う | おこなう | menyelenggarakan
+1307550 | 始める | はじめる | memulai
+1295070 | 済む | すむ | selesai
+1405800 | 続ける | つづける | melanjutkan
+1405790 | 続く | つづく | berlanjut
+1310680 | やめる | やめる | berhenti melakukan
+1310640 | 止む | やむ | reda, berhenti
+1254180 | 決める | きめる | memutuskan
+1591420 | 決まる | きまる | ditetapkan
+1281020 | 考える | かんがえる | memikirkan
+1589350 | 思う | おもう | berpikir, mengira
+1309260 | 思い出す | おもいだす | teringat
+1212670 | 慣れる | なれる | terbiasa
+1222770 | 祈る | いのる | berdoa
+1329590 | 受ける | うける | menerima, mengikuti ujian
+1202440 | 開く | ひらく | membuka, mengadakan
+1556630 | 冷える | ひえる | mendingin
+
+= N4 Gerakan
+1451210 | 動く | うごく | bergerak
+1352290 | 上がる | あがる | naik
+1184160 | 下がる | さがる | turun, mundur
+1184170 | 下げる | さげる | menurunkan
+1548550 | 落ちる | おちる | jatuh
+1589260 | 落す | おとす | menjatuhkan
+1445790 | 倒れる | たおれる | roboh, pingsan
+1365980 | 進む | すすむ | maju
+1604300 | 回る | まわる | berputar
+1195970 | 過ぎる | すぎる | melewati batas
+1450330 | 逃げる | にげる | melarikan diri
+1597780 | 捕まえる | つかまえる | menangkap
+1448440 | 盗む | ぬすむ | mencuri
+1450270 | 踏む | ふむ | menginjak
+1357980 | 触る | さわる | menyentuh
+1208640 | 滑る | すべる | terpeleset
+1172660 | 運ぶ | はこぶ | mengangkut
+1551530 | 立てる | たてる | mendirikan, menegakkan
+1257330 | 建てる | たてる | membangun
+1604800 | 向かう | むかう | menuju ke
+1403040 | 騒ぐ | さわぐ | ribut
+1545710 | 揺れる | ゆれる | berguncang
+
+= N4 Benda berubah
+1510650 | 変える | かえる | mengubah
+1510790 | 変わる | かわる | berubah
+1199890 | 壊す | こわす | merusak
+1199900 | 壊れる | こわれる | rusak
+1385910 | 折る | おる | mematahkan, melipat
+1385920 | 折れる | おれる | patah
+1208020 | 割れる | われる | pecah
+1599390 | 直す | なおす | memperbaiki
+2846390 | 直る | なおる | diperbaiki, pulih
+1602440 | 増える | ふえる | bertambah
+1529550 | なくなる | なくなる | hilang, habis
+1304510 | 残る | のこる | tersisa
+1586265 | 空く | すく | menjadi kosong
+1514960 | 暮れる | くれる | menjadi gelap, berakhir
+1495740 | 付く | つく | melekat
+1444270 | 塗る | ぬる | mengecat, mengoles
+1588320 | 写す | うつす | menyalin
+1284430 | 合う | あう | cocok
+1314600 | 似る | にる | mirip
+1483540 | 比べる | くらべる | membandingkan
+1259140 | 見える | みえる | terlihat
+1591150 | 聞こえる | きこえる | terdengar
+1532910 | 鳴る | なる | berbunyi
+1576900 | 音 | おと | bunyi
+1590770 | 代わり | かわり | pengganti
+1601660 | 引き出す | ひきだす | menarik keluar
+1077550 | チェック | チェック | memeriksa
+
+= N4 Kata sifat
+1257110 | 堅い | かたい | keras
+1605630 | 柔らかい | やわらかい | lembut
+1390800 | 浅い | あさい | dangkal
+1362640 | 深い | ふかい | dalam
+1295530 | 細かい | こまかい | halus, rinci
+1374550 | すごい | すごい | hebat, luar biasa
+1397300 | すばらしい | すばらしい | bagus sekali
+1602060 | ひどい | ひどい | parah, kejam
+1431850 | 珍しい | めずらしい | jarang ada, langka
+1190860 | おかしい | おかしい | aneh, lucu
+1510640 | 変 | へん | aneh
+1214330 | 簡単 | かんたん | sederhana, mudah
+1501350 | 複雑 | ふくざつ | rumit
+1494860 | 不便 | ふべん | tidak praktis
+1487660 | 必要 | ひつよう | perlu
+1413940 | 大事 | だいじ | penting
+1455280 | 特別 | とくべつ | istimewa
+1497190 | 普通 | ふつう | biasa
+1437450 | 適当 | てきとう | sesuai
+1376600 | 正しい | ただしい | benar, tepat
+1596930 | 確か | たしか | pasti, yakin
+1379750 | 盛ん | さかん | populer, giat
+1530970 | 無理 | むり | mustahil, memaksakan
+1409110 | だめ | だめ | tidak boleh, gagal
+1228560 | 急 | きゅう | mendadak
+1509430 | 別 | べつ | berbeda, terpisah
+1537980 | 役に立つ | やくにたつ | berguna
+
+= N4 Waktu
+1289520 | 今夜 | こんや | malam ini
+1581710 | 昼間 | ひるま | siang hari
+1426290 | 昼休み | ひるやすみ | istirahat siang
+1293810 | 最後 | さいご | terakhir
+1293990 | 最初 | さいしょ | pertama
+1293780 | 最近 | さいきん | akhir-akhir ini
+1004710 | このごろ | このごろ | belakangan ini
+1004690 | このあいだ | このあいだ | beberapa hari lalu
+1289370 | 今度 | こんど | kali ini, lain kali
+1005180 | さっき | さっき | tadi
+1004790 | これから | これから | mulai sekarang
+1347710 | 将来 | しょうらい | masa depan
+1293640 | 再来月 | さらいげつ | dua bulan lagi
+1293650 | 再来週 | さらいしゅう | dua minggu lagi
+2015610 | もうすぐ | もうすぐ | sebentar lagi
+1345605 | そろそろ | そろそろ | sudah waktunya
+1304420 | しばらく | しばらく | sebentar, untuk sementara
+1227370 | 久しぶり | ひさしぶり | setelah sekian lama
+1589590 | 終わり | おわり | akhir, selesai
+1220800 | 機会 | きかい | kesempatan
+1576250 | 一度 | いちど | satu kali
+1444980 | 都合 | つごう | kondisi waktu, keadaan
+
+= N4 Keterangan
+1487400 | 必ず | かならず | pasti, selalu
+1003430 | きっと | きっと | tentu, pasti
+1374530 | ぜひ | ぜひ | bagaimanapun, silakan
+1535780 | もちろん | もちろん | tentu saja
+2772770 | やはり | やはり | memang, ternyata
+1012810 | やっぱり | やっぱり | ternyata benar
+1254130 | 決して | けっして | sama sekali tidak
+1395620 | 全然 | ぜんぜん | sama sekali tidak (santai)
+1007560 | ちっとも | ちっとも | sedikit pun tidak
+1522050 | ほとんど | ほとんど | hampir semua
+1414470 | だいたい | だいたい | kira-kira, umumnya
+1414580 | たいてい | たいてい | biasanya
+1414920 | だいぶ | だいぶ | cukup banyak
+1372800 | ずいぶん | ずいぶん | cukup, sangat
+1484930 | 非常に | ひじょうに | luar biasa, amat
+1293700 | 最も | もっとも | paling
+1599420 | なかなか | なかなか | cukup, tidak kunjung
+1454670 | 特に | とくに | terutama
+1387240 | まず | まず | pertama-tama
+1634500 | たまに | たまに | sesekali
+1449890 | とうとう | とうとう | akhirnya
+1012800 | やっと | やっと | akhirnya (setelah susah payah)
+1009320 | どんどん | どんどん | terus-menerus, cepat
+1006110 | すっかり | すっかり | sama sekali, sepenuhnya
+1594400 | しっかり | しっかり | dengan kuat, baik-baik
+1010150 | はっきり | はっきり | dengan jelas
+1006140 | すっと | すっと | langsung, dengan cepat
+1164010 | 一生懸命 | いっしょうけんめい | sekuat tenaga
+1335080 | 十分 | じゅうぶん | cukup, memadai
+1340460 | できるだけ | できるだけ | sebisa mungkin
+1375620 | なるべく | なるべく | sedapat mungkin
+1556370 | 例えば | たとえば | misalnya
+
+= N4 Batas dan jumlah
+1155120 | 以上 | いじょう | lebih dari, sekian
+1155060 | 以下 | いか | kurang dari
+1155090 | 以外 | いがい | selain
+1155180 | 以内 | いない | di dalam batas
+1436510 | ほど | ほど | sejauh, sampai
+1007060 | それほど | それほど | sampai segitu
+2008740 | そんなに | そんなに | sebanyak itu
+1554010 | 両方 | りょうほう | kedua pihak
+
+= N4 Kata sambung
+2853889 | けれど | けれど | tetapi, namun
+1007310 | だから | だから | karena itu, jadi
+1007000 | それで | それで | oleh karena itu
+1007040 | それに | それに | selain itu, lagi pula
+1006280 | すると | すると | lalu, seketika itu
+1524990 | または | または | atau
+2607730 | もし | もし | kalau, seandainya
+1319580 | 叱る | しかる | memarahi, menegur
+
+= N4 Kata pendek
+2394370 | あ | あ | ah
+1001090 | うん | うん | iya (santai)
+2085080 | ああ | ああ | seperti itu (jauh)
+2137720 | そう | そう | begitu
+1004310 | こう | こう | begini
+1000590 | あんな | あんな | seperti itu (yang jauh)
+1007130 | そんな | そんな | seperti itu
+1375820 | なるほど | なるほど | oh begitu, pantas
+
+= N4 Alasan dan rencana
+1550140 | 理由 | りゆう | alasan
+1538330 | 訳 | わけ | sebab, arti
+1261190 | 原因 | げんいん | penyebab
+1157080 | ため | ため | demi, untuk
+1001640 | おかげ | おかげ | berkat
+1215810 | 関係 | かんけい | hubungan
+1355810 | 場合 | ばあい | kasus, keadaan
+1313580 | こと | こと | hal
+1594110 | 仕方 | しかた | cara
+1382980 | つもり | つもり | niat, rencana
+1476430 | はず | はず | seharusnya
+1549660 | 利用 | りよう | pemanfaatan
+1075940 | タイプ | タイプ | tipe, jenis
+1250220 | 形 | かたち | bentuk
+1391780 | 線 | せん | garis
+1382250 | 席 | せき | tempat duduk
+1320140 | 失敗 | しっぱい | kegagalan
+1178450 | 遠慮 | えんりょ | sungkan
+1323500 | じゃま | じゃま | gangguan
+1279680 | かまう | かまう | peduli, keberatan
+1195140 | いじめる | いじめる | mengusik, merundung

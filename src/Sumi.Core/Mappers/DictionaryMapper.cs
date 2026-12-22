@@ -17,10 +17,7 @@ public static class DictionaryMapper
         word.Meaning is not null,
         word.Furigana.ToDtos());
 
-    public static WordDto ToDto(this Word word) =>
-        new(word.Written, word.Reading, word.Meaning, true, word.Furigana.ToDtos());
-
-    private static IReadOnlyList<FuriganaPartDto> ToDtos(this IReadOnlyList<FuriganaPart> furigana) =>
+    public static IReadOnlyList<FuriganaPartDto> ToDtos(this IReadOnlyList<FuriganaPart> furigana) =>
         furigana.Select(f => new FuriganaPartDto(f.Text, f.Ruby)).ToList();
 
     private static string? Join(IReadOnlyList<string> meanings) =>

@@ -17,6 +17,15 @@ public static class Datasets
                 .ToList());
     }
 
+    /// <summary>Jonathan Waller's estimated JLPT levels, from https://github.com/davidluzgouveia/kanji-data (MIT).</summary>
+    public static async Task<Dictionary<string, int>> ReadKanjiLevelsAsync(string dir)
+    {
+        using var file = await OpenAsync(Path.Combine(dir, "levels"), "kanji.json");
+        return file.RootElement.EnumerateObject()
+            .Where(k => k.Value.GetProperty("jlpt_new").ValueKind == JsonValueKind.Number)
+            .ToDictionary(k => k.Name, k => k.Value.GetProperty("jlpt_new").GetInt32());
+    }
+
     public static async Task<JsonDocument> OpenAsync(string dir, string pattern)
     {
         // Reading as text drops the byte order mark that JmdictFurigana starts with.

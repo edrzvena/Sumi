@@ -10,6 +10,11 @@
     "achievement": "membaca kata serapan, seperti コーヒー (kopi) dan インドネシア (Indonesia)"
   },
   {
+    "order": 3,
+    "title": "Kata",
+    "achievement": "memperkenalkan diri dalam beberapa kalimat"
+  },
+  {
     "order": 4,
     "title": "Kanji",
     "achievement": "mengenali kanji di papan petunjuk, seperti 入口 (pintu masuk) dan 出口 (pintu keluar)"

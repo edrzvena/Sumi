@@ -17,9 +17,9 @@
     {
         facts.Add("dipakai sehari-hari di Jepang");
     }
-    if (Model.OldJlptLevel is { } level)
+    if (Model.Level is { } level)
     {
-        facts.Add($"level {level} di ujian JLPT lama");
+        facts.Add($"level N{level} (perkiraan)");
     }
 }
 <main class="kanji-page" id="kanji" data-character="@Model.Char">

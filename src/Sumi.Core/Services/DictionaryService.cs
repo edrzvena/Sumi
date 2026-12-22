@@ -60,7 +60,7 @@ public sealed class DictionaryService : IDictionaryService
             kanji.Meaning is not null,
             kanji.StrokeCount,
             kanji.Grade,
-            kanji.OldJlptLevel,
+            kanji.Level,
             Readings(kanji, words),
             ToDtos(words[WholeWord]),
             ToDtos(words[Irregular]),

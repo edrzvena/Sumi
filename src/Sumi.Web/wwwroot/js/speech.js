@@ -38,11 +38,20 @@ export class Speech {
     });
   }
 
-  /** Does nothing without a Japanese voice. */
+  /** Reads letters or a word. Does nothing without a Japanese voice. */
   speak(text) {
+    this.#say(endsWithParticle(text) ? text : toKatakana(text));
+  }
+
+  /** Reads a sentence, where は and へ are particles. */
+  speakSentence(text) {
+    this.#say(text.replaceAll(' ', ''));
+  }
+
+  #say(text) {
     if (!this.#voice) return;
     this.#synth.cancel();
-    this.#synth.speak(Object.assign(this.#createUtterance(toKatakana(text)), {
+    this.#synth.speak(Object.assign(this.#createUtterance(text), {
       voice: this.#voice,
       lang: 'ja-JP',
       rate: 0.8,
@@ -57,6 +66,11 @@ export class Speech {
 /** Voices read は and へ as particles (wa, e); in katakana they keep their own sound. */
 export function toKatakana(text) {
   return text.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + KATAKANA_OFFSET));
+}
+
+/** Set phrases such as こんにちは and では still end in the particle は. */
+function endsWithParticle(text) {
+  return /[^は]は$/.test(text);
 }
 
 /** Small ya, yu, yo and tsu have no sound on their own. */

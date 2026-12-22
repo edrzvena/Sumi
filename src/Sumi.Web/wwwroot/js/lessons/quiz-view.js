@@ -1,10 +1,22 @@
+import { furiganaNodes } from '../furigana.js';
 import { Quiz } from './quiz.js';
 
 const QUESTIONS = {
   sound: 'Bagaimana bunyinya?',
   meaning: 'Apa arti kanji ini?',
   word: 'Bagaimana kata ini dibaca?',
+  vocabulary: 'Apa arti kata ini?',
+  sentence: 'Apa arti kalimat ini?',
 };
+
+const SIZES = { word: 'is-word', vocabulary: 'is-word', sentence: 'is-sentence' };
+
+const LONG_WORD = 5;
+
+/** Whether a word needs smaller letters to fit on one line. */
+export function isLongWord(text) {
+  return text.length > LONG_WORD;
+}
 
 /** Shows a quiz: a look at the answers, the questions, then a summary. */
 export class QuizView {
@@ -14,21 +26,24 @@ export class QuizView {
   #summaryAction;
   #ask;
   #speak;
+  #speakSentence;
   #quiz = null;
 
   /**
    * @param onPassed called with the items that were missed at least once
    * @param summaryAction returns `{ note, label, href | onClick }` for the summary; without it none is shown
    * @param ask 'sound' to read, 'text' to listen
+   * @param speakSentence like speak, for whole sentences
    * @param speak plays Japanese text; without it the quiz is silent
    */
-  constructor(root, { lesson, onPassed, summaryAction, ask = 'sound', speak = () => {} }) {
+  constructor(root, { lesson, onPassed, summaryAction, ask = 'sound', speak = () => {}, speakSentence = () => {} }) {
     this.#root = root;
     this.#lesson = lesson;
     this.#onPassed = onPassed;
     this.#summaryAction = summaryAction;
     this.#ask = ask;
     this.#speak = speak;
+    this.#speakSentence = speakSentence;
   }
 
   open() {
@@ -77,7 +92,7 @@ export class QuizView {
         if (!isRight) event.currentTarget.dataset.state = 'wrong';
         result.replaceChildren(
           isRight ? 'Benar. ' : 'Belum tepat. ',
-          ...(isRight && current.kind !== 'word' ? [] : explain(current)),
+          ...(isRight && !['word', 'sentence'].includes(current.kind) ? [] : explain(current)),
           isRight ? '' : ' Nanti muncul lagi.',
         );
         if (!isListening) this.#say(current);
@@ -91,8 +106,8 @@ export class QuizView {
       heading,
       isListening
         ? element('button', { type: 'button', className: 'quiz-glyph quiz-play', textContent: 'Putar lagi', onclick: () => this.#speak(current.text) })
-        : element('p', { className: `quiz-glyph kana ${current.kind === 'word' ? 'is-word' : ''}`, lang: 'ja', textContent: current.text }),
-      element('div', { className: 'quiz-choices' }, choices),
+        : element('p', { className: `quiz-glyph kana ${SIZES[current.kind] ?? ''} ${isLongWord(current.text) ? 'is-long' : ''}`, lang: 'ja' }, [element('span', {}, shown(current))]),
+      element('div', { className: `quiz-choices ${current.kind === 'sentence' ? 'is-long' : ''}` }, choices),
       result,
       next,
     );
@@ -121,15 +136,17 @@ export class QuizView {
   }
 
   #readings(items) {
-    return element('ul', { className: 'readings' }, items.map(({ text, sound, kind, meaning }) => (
-      element('li', { className: kind === 'word' ? 'is-word' : '' }, [kana(text), element('span', { textContent: meaning ? `${sound}, ${meaning}` : sound })])
+    return element('ul', { className: 'readings' }, items.map(({ text, sound, kind, meaning, furigana }) => (
+      element('li', { className: SIZES[kind] ?? '' }, [kana(text, furigana), element('span', { textContent: meaning ? `${sound}, ${meaning}` : sound })])
     )));
   }
 
   /** A kanji on its own has no fixed sound, so only kana and whole words are spoken. */
-  #say({ text, sound, kind }) {
+  #say({ text, sound, kind, furigana }) {
     if (kind === 'sound') this.#speak(text);
     if (kind === 'word') this.#speak(sound);
+    if (kind === 'vocabulary') this.#speak(furigana.map((part) => part.ruby ?? part.text).join(''));
+    if (kind === 'sentence') this.#speakSentence(text);
   }
 
   #show(...children) {
@@ -138,12 +155,17 @@ export class QuizView {
 }
 
 function explain({ text, sound, kind, meaning }) {
-  if (kind === 'meaning') return [kana(text), ` artinya ${sound}.`];
+  if (kind === 'sentence') return [`Artinya: ${sound}`];
+  if (kind === 'meaning' || kind === 'vocabulary') return [kana(text), ` artinya ${sound}.`];
   return [kana(text), ` dibaca ${sound}${meaning ? `, artinya ${meaning}` : ''}.`];
 }
 
-function kana(text) {
-  return element('span', { className: 'kana', lang: 'ja', textContent: text });
+function kana(text, furigana) {
+  return element('span', { className: 'kana', lang: 'ja' }, shown({ text, furigana }));
+}
+
+function shown({ text, furigana }) {
+  return furigana ? furiganaNodes(furigana) : [text];
 }
 
 function element(tag, properties = {}, children = []) {

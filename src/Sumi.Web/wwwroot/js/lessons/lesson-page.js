@@ -1,5 +1,5 @@
 import { ReviewDeck } from '../reviews/review-deck.js';
-import { schedule } from '../reviews/schedule.js';
+import { startReviewing } from '../reviews/start-reviewing.js';
 import { hasOwnSound, Speech } from '../speech.js';
 import { Settings } from '../today/settings.js';
 import { trackStudyTime } from '../today/study-log.js';
@@ -60,9 +60,9 @@ const quizView = new QuizView(byId('quiz'), {
   onPassed: (missed) => {
     progress.markQuizPassed(lesson.slug);
     const textsOf = (readings, ...kinds) => readings.filter(({ kind }) => kinds.includes(kind)).map(({ text }) => text);
-    startReviewing('read', textsOf(lesson.quiz, 'sound', 'meaning'), textsOf(missed, 'sound', 'meaning'));
-    startReviewing('word', textsOf(lesson.quiz, 'word'), textsOf(missed, 'word'));
-    if (canHear) startReviewing('listen', textsOf(lesson.quiz, 'sound'));
+    startReviewing(root.dataset.scheduleUrl, deck, 'read', textsOf(lesson.quiz, 'sound', 'meaning'), textsOf(missed, 'sound', 'meaning'));
+    startReviewing(root.dataset.scheduleUrl, deck, 'word', textsOf(lesson.quiz, 'word'), textsOf(missed, 'word'));
+    if (canHear) startReviewing(root.dataset.scheduleUrl, deck, 'listen', textsOf(lesson.quiz, 'sound'));
     renderSteps('quiz');
   },
   summaryAction: () => {
@@ -75,7 +75,7 @@ const quizView = new QuizView(byId('quiz'), {
       };
     }
     return root.dataset.nextUrl
-      ? { label: 'Lanjut ke huruf berikutnya', href: root.dataset.nextUrl }
+      ? { label: 'Lanjut', href: root.dataset.nextUrl }
       : { label: 'Lihat semua huruf', href: root.dataset.lessonsUrl };
   },
 });
@@ -158,28 +158,13 @@ function manualSession({ character }) {
     onChange: () => {
       if (created.isComplete && !isPractice) {
         progress.markWritten(character);
-        startReviewing('write', [character]);
+        startReviewing(root.dataset.scheduleUrl, deck, 'write', [character]);
         renderSteps('letter');
       }
       render();
     },
   });
   return created;
-}
-
-/** Hands what was just learnt to the spaced repetition. Repeating a lesson only affects missed items. */
-function startReviewing(kind, items, missed = []) {
-  const added = deck.add(items.map((item) => ({ item, kind })));
-  const isNew = ({ item }) => added.some((a) => a.item === item);
-  deck.makeDue(missed.map((item) => ({ item, kind })).filter((entry) => !isNew(entry)));
-  if (added.length === 0) return;
-
-  const results = added.map(({ item }) => ({
-    item, kind, memory: null, passed: true, hadMistake: missed.includes(item), seconds: null,
-  }));
-  schedule(root.dataset.scheduleUrl, deck, results).catch(() => {
-    // Without a schedule the items simply stay due.
-  });
 }
 
 // Talking to the grader

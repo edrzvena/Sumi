@@ -23,6 +23,8 @@ public class ReviewsApiController(IReviewService reviews) : ControllerBase
 
     [HttpGet("cards")]
     public ReviewCardsDto Cards(
-        [FromQuery, MaxLength(MaxItems)] string[] items, [FromQuery, MaxLength(MaxItems)] string[] words) =>
-        reviews.GetCards(items, words);
+        [FromQuery, MaxLength(MaxItems)] string[] items,
+        [FromQuery, MaxLength(MaxItems)] string[] words,
+        [FromQuery, MaxLength(MaxItems)] string[] vocabulary) =>
+        reviews.GetCards(items, words, vocabulary);
 }

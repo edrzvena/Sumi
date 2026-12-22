@@ -65,11 +65,23 @@ export class Quiz {
 
   /** Prefers the items of this quiz, then fills up with other known ones. */
   #choicesFor(item) {
-    const isUsable = (other) => other.sound !== item.sound && other.kind === item.kind
+    const isUsable = (other) => other.kind === item.kind && !meansTheSame(other, item)
       && (this.#ask === 'sound' || isKatakana(other.text) === isKatakana(item.text));
-    const others = new Set([...shuffle(this.#items), ...shuffle(this.#known)].filter(isUsable).map((r) => r[this.#ask]));
-    return shuffle([item[this.#ask], ...[...others].slice(0, CHOICES - 1)]);
+    const others = [];
+    for (const other of [...shuffle(this.#items), ...shuffle(this.#known)]) {
+      if (others.length === CHOICES - 1) break;
+      if (isUsable(other) && !others.some((chosen) => meansTheSame(chosen, other))) others.push(other);
+    }
+    return shuffle([item, ...others].map((reading) => reading[this.#ask]));
   }
+}
+
+/** Two answers clash when they are equal, or are lists of meanings that have one in common. */
+function meansTheSame(a, b) {
+  if (a.sound === b.sound) return true;
+  if (a.kind !== 'meaning' && a.kind !== 'vocabulary') return false;
+  const meanings = a.sound.split(', ');
+  return b.sound.split(', ').some((meaning) => meanings.includes(meaning));
 }
 
 function isKatakana(text) {

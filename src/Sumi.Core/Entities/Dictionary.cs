@@ -5,7 +5,7 @@ namespace Sumi.Core.Entities;
 /// <param name="Kunyomi">Native readings in hiragana; a dot separates the okurigana, as in <c>よ.む</c>.</param>
 /// <param name="Grade">1 to 6 for primary school, 8 for the other everyday kanji, higher for names, or null.</param>
 /// <param name="Frequency">1 is the most used in newspapers; null outside the top 2,500.</param>
-/// <param name="OldJlptLevel">Level in the tests before 2010, from 4 (easiest) to 1; null when not tested.</param>
+/// <param name="Level">Estimated JLPT level, from 5 (easiest) to 1; null when no list has it.</param>
 /// <param name="Parts">Keys of the <see cref="KanjiPart"/>s it is made of.</param>
 public sealed record DictionaryKanji(
     string Char,
@@ -16,7 +16,7 @@ public sealed record DictionaryKanji(
     int StrokeCount,
     int? Grade,
     int? Frequency,
-    int? OldJlptLevel,
+    int? Level,
     IReadOnlyList<string> Parts);
 
 /// <param name="Id">Entry number in JMdict.</param>

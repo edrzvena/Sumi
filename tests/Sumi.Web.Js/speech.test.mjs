@@ -21,6 +21,20 @@ test('speaks with a Japanese voice, kana as katakana', async () => {
   assert.deepEqual(synth.spoken, [{ text: 'ハシ', voice: japanese, lang: 'ja-JP', rate: 0.8 }]);
 });
 
+test('speaks a sentence as it is written, so particles sound right', () => {
+  const synth = new FakeSynth();
+  synth.voices = [japanese];
+  speechWith(synth).speakSentence('父は 先生です。');
+  assert.equal(synth.spoken[0].text, '父は先生です。');
+});
+
+test('greetings that end in a particle keep it', () => {
+  const synth = new FakeSynth();
+  synth.voices = [japanese];
+  for (const word of ['こんにちは', 'はは', 'は']) speechWith(synth).speak(word);
+  assert.deepEqual(synth.spoken.map(({ text }) => text), ['こんにちは', 'ハハ', 'ハ']);
+});
+
 test('waits for voices that load late', async () => {
   const synth = new FakeSynth();
   const ready = speechWith(synth).ready();

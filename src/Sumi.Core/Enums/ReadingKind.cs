@@ -10,4 +10,10 @@ public enum ReadingKind
 
     /// <summary>How a whole word is read, in hiragana.</summary>
     Word,
+
+    /// <summary>What a whole word means.</summary>
+    Vocabulary,
+
+    /// <summary>What a sentence means.</summary>
+    Sentence,
 }

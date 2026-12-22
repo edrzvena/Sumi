@@ -1,0 +1,60 @@
+@model VocabularyLessonDto
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = $"Kata N{Model.Level}: {Model.Topic}";
+    ViewData["HideHeader"] = true;
+    var backUrl = $"{Url.Action("Index", new { level = $"n{Model.Level}" })}#kata";
+}
+<main class="lesson" id="lesson"
+      data-schedule-url="@Url.Action("Schedule", "ReviewsApi")"
+      data-lessons-url="@backUrl"
+      data-next-url="@(Model.NextSlug is null ? null : Url.Action("Words", new { slug = Model.NextSlug }))">
+    <nav class="lesson-bar" aria-label="Pelajaran">
+        <a class="lesson-close" href="@backUrl" aria-label="Kembali ke semua kata">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
+        </a>
+        <h1 class="word-topic">@Model.Topic</h1>
+        <p class="review-count" id="count"></p>
+    </nav>
+
+    <section class="word-card" id="card" aria-label="Kata baru" hidden>
+        <div class="word-front">
+            <h2 class="word-big kana" id="word" lang="ja" tabindex="-1"></h2>
+            <button type="button" class="pill icon-pill" id="listen-word" hidden>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM144,207.64,84.91,161.69A7.94,7.94,0,0,0,80,160H32V96H80a7.94,7.94,0,0,0,4.91-1.69L144,48.36Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58Z" /></svg>
+            </button>
+        </div>
+        <p class="word-answer" id="meaning"></p>
+        <div class="example" id="example" hidden>
+            <h3>Contoh kalimat</h3>
+            <div class="example-row">
+                <p class="example-text kana" id="example-text" lang="ja"></p>
+                <button type="button" class="pill icon-pill" id="listen-example" aria-label="Dengar kalimatnya" hidden>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM144,207.64,84.91,161.69A7.94,7.94,0,0,0,80,160H32V96H80a7.94,7.94,0,0,0,4.91-1.69L144,48.36Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58Z" /></svg>
+                </button>
+            </div>
+            <p class="example-meaning" id="example-meaning"></p>
+        </div>
+        <div class="word-buttons">
+            <button type="button" class="button-secondary" id="previous">Sebelumnya</button>
+            <button type="button" class="button-primary" id="next"></button>
+        </div>
+    </section>
+
+    <section class="quiz" id="quiz" aria-label="Kuis" hidden></section>
+
+    <noscript><p class="prose">Pelajaran ini membutuhkan JavaScript. Nyalakan dulu di browsermu.</p></noscript>
+    @if (Model.Words.Any(w => !w.Word.IsTranslated))
+    {
+        <p class="draft-note">Arti kata di level ini belum diterjemahkan, jadi masih berbahasa Inggris.</p>
+    }
+    else
+    {
+        <p class="draft-note">Arti kata dan cara baca kalimat di sini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+    }
+</main>
+<script type="application/json" id="lesson-data">@Json.Serialize(Model)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/lessons/words-page.js" asp-append-version="true"></script>
+}

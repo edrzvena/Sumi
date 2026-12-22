@@ -13,7 +13,7 @@ public sealed record KanjiPageDto(
     bool IsTranslated,
     int StrokeCount,
     int? Grade,
-    int? OldJlptLevel,
+    int? Level,
     IReadOnlyList<KanjiReadingDto> Readings,
     IReadOnlyList<WordDto> WholeWords,
     IReadOnlyList<WordDto> IrregularWords,

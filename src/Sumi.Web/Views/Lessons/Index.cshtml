@@ -1,29 +1,70 @@
-@model IReadOnlyList<StageDto>
+@model LessonListViewModel
 @{
     Layout = "_SumiLayout";
-    ViewData["Title"] = "Belajar huruf";
+    ViewData["Title"] = "Belajar";
+    // How hard each JLPT level is, for people who have never heard of the test.
+    var levels = new Dictionary<int, string> { [5] = "paling dasar", [4] = "dasar", [3] = "menengah", [2] = "mahir", [1] = "sangat mahir" };
+}
+@functions {
+    private static string TabId(StageDto stage) => stage.Title.ToLowerInvariant();
 }
 <main class="lessons">
-    <h1 class="sr-only">Belajar huruf</h1>
-    <div class="modes scripts" role="tablist" aria-label="Jenis tulisan">
-        @foreach (var stage in Model)
+    <h1 class="sr-only">Belajar bahasa Jepang</h1>
+    <div class="modes scripts" role="tablist" aria-label="Yang dipelajari">
+        @foreach (var stage in Model.Stages)
         {
-            var id = stage.Title.ToLowerInvariant();
-            <button type="button" role="tab" id="@id-tab" aria-controls="@id" aria-selected="@(stage == Model[0] ? "true" : "false")">@stage.Title</button>
+            var id = TabId(stage);
+            <button type="button" role="tab" id="@id-tab" aria-controls="@id" aria-selected="@(stage == Model.Stages[0] ? "true" : "false")">@stage.Title</button>
         }
     </div>
     <a class="review-link" id="review-link" asp-controller="Review" asp-action="Index" hidden>
         <span class="lesson-title">Ulangan hari ini</span>
         <span class="review-due" id="review-due"></span>
     </a>
-    @foreach (var stage in Model)
+    @foreach (var stage in Model.Stages)
     {
-        var id = stage.Title.ToLowerInvariant();
+        var id = TabId(stage);
         var isKanji = stage.Lessons.Any(l => l.Quiz.Any(q => q.Kind == ReadingKind.Meaning));
+        var isWords = stage.Lessons.Count == 0;
         var combined = isKanji ? [] : stage.Lessons.Where(l => l.Quiz.Any(q => q.Text.Length > 1)).ToList();
-        <section id="@id" role="tabpanel" aria-labelledby="@id-tab" hidden="@(stage != Model[0])">
+        <section id="@id" role="tabpanel" aria-labelledby="@id-tab" hidden="@(stage != Model.Stages[0])">
+            @if (isKanji || isWords)
+            {
+                <nav class="levels" aria-label="Level">
+                    @foreach (var (level, _) in levels)
+                    {
+                        <a asp-action="Index" asp-route-level="n@(level)" asp-fragment="@id" aria-current="@(level == Model.Level ? "true" : null)">N@(level)</a>
+                    }
+                </nav>
+                <p class="level-name">N@(Model.Level), level @levels[Model.Level]. @(Model.Level == 5 ? "Mulai dari sini kalau kamu baru belajar." : "")</p>
+            }
             <div class="track" aria-hidden="true"><div class="track-fill"></div></div>
             <p class="lessons-count"></p>
+            @if (isWords)
+            {
+                <a class="button-primary" data-continue asp-action="Words" asp-route-slug="@Model.Topics[0].Lessons[0].Slug">Mulai belajar</a>
+                <ul class="topics">
+                    @foreach (var topic in Model.Topics)
+                    {
+                        <li>
+                            <a asp-action="Words" asp-route-slug="@topic.Lessons[0].Slug" data-topic="@topic.Title">
+                                <span class="lesson-title">@topic.Title</span>
+                                <span class="topic-count">@topic.Lessons.Sum(l => l.WordCount) kata</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <script type="application/json" class="lesson-order">@Json.Serialize(Model.Topics.SelectMany(t => t.Lessons, (t, l) => new
+                {
+                    l.Slug,
+                    Url = Url.Action("Words", new { slug = l.Slug }),
+                    Topic = t.Title,
+                    l.WordCount,
+                    Letters = Array.Empty<string>(),
+                }))</script>
+            }
+            else
+            {
             <a class="button-primary" data-continue asp-action="Lesson" asp-route-slug="@stage.Lessons[0].Slug">Mulai belajar</a>
             <div class="chart" data-columns="@(isKanji ? 4 : 5)">
                 @foreach (var lesson in stage.Lessons)
@@ -64,6 +105,7 @@
                 Letters = l.Letters.Select(r => r.Text),
                 Quiz = l.Quiz.Select(q => q.Text),
             }))</script>
+            }
         </section>
     }
     <h2>Bacaan singkat</h2>
@@ -71,8 +113,9 @@
         <li><a asp-controller="Guides" asp-action="Intro" data-guide="intro">Tulisan dan bunyi bahasa Jepang</a></li>
         <li><a asp-controller="Guides" asp-action="Typing" data-guide="typing">Mengetik huruf Jepang</a></li>
     </ul>
+    <p class="lessons-note">N5 sampai N1 adalah level ujian bahasa Jepang (JLPT). Pembagian kata dan kanjinya perkiraan, karena penyelenggaranya tidak menerbitkan daftar resmi.</p>
     <p class="lessons-note">Progresmu disimpan di perangkat ini. Goresan latihanmu kami simpan tanpa nama untuk memperbaiki penilaiannya.</p>
-    @if (Model.Any(s => s.Lessons.Any(l => !l.IsReviewed)))
+    @if (Model.Stages.Any(s => s.Lessons.Any(l => !l.IsReviewed)))
     {
         <p class="lessons-note">Cara baca dan arti di sini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
     }

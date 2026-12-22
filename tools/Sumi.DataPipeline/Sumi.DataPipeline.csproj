@@ -5,6 +5,11 @@
     <ProjectReference Include="..\..\src\Sumi.Infrastructure\Sumi.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Only used here to prepare data, so it never ships with the site (GPL or LGPL). -->
+    <PackageReference Include="MeCab.DotNet" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -17,6 +22,7 @@
   <ItemGroup>
     <None Include="kanji-meanings.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="kanji-selection.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="vocabulary-selection.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="print-differences.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\Sumi.Web\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

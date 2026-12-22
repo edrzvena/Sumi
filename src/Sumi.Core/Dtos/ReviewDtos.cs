@@ -13,16 +13,20 @@ public sealed record ReviewResultDto(
 
 public sealed record ScheduledReviewDto(string Item, ReviewKind Kind, MemoryDto Memory, DateTimeOffset DueAt);
 
-/// <param name="Readings">Everything the lessons quiz, to take wrong choices from.</param>
+/// <param name="Readings">What nearby lessons quiz, to take wrong choices from.</param>
 public sealed record ReviewCardsDto(IReadOnlyList<ReviewCardDto> Cards, IReadOnlyList<ReadingDto> Readings);
 
+/// <param name="Text">What to show; the item itself, except for vocabulary.</param>
+/// <param name="Furigana">Only for vocabulary, whose reading is not asked.</param>
 /// <param name="Hint">The other letters of its group, when several letters share the sound; otherwise null.</param>
 /// <param name="Strokes">Empty for words and combinations of letters, which are only read.</param>
 public sealed record ReviewCardDto(
     string Item,
+    string Text,
     string Sound,
     ReadingKind ReadingKind,
     string? Meaning,
     string Script,
     string? Hint,
+    IReadOnlyList<FuriganaPartDto>? Furigana,
     IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes);

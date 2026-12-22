@@ -35,7 +35,7 @@ export class ReviewDeck {
 
   /** Why an item is in the deck, or null when it is not. */
   sourceOf(item) {
-    return this.#sorted().find((entry) => entry.item === item && entry.kind !== 'word')?.source ?? null;
+    return this.#sorted().find((entry) => entry.item === item && !['word', 'vocabulary'].includes(entry.kind))?.source ?? null;
   }
 
   /** Takes over what the server scheduled. */

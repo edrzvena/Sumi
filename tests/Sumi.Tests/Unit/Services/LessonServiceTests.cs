@@ -10,8 +10,8 @@ namespace Sumi.Tests.Unit.Services;
 
 public class LessonServiceTests
 {
-    private static Lesson Lesson(string slug, Reading[] letters, Reading[] quiz, int stage = 1, ContentStatus status = ContentStatus.Draft) =>
-        new() { Slug = slug, Stage = stage, Status = status, Letters = letters, Quiz = quiz };
+    private static Lesson Lesson(string slug, Reading[] letters, Reading[] quiz, int stage = 1, ContentStatus status = ContentStatus.Draft, int? level = null) =>
+        new() { Slug = slug, Stage = stage, Level = level, Status = status, Letters = letters, Quiz = quiz };
 
     private static readonly LessonService Service = new(
         new FakeLessonRepository(
@@ -23,7 +23,7 @@ public class LessonServiceTests
     [Fact]
     public void Groups_lessons_by_stage_in_teaching_order()
     {
-        var stages = Service.GetStages();
+        var stages = Service.GetStages(5);
 
         Assert.Equal(["Tahap 1", "Tahap 2"], stages.Select(s => s.Title));
         Assert.Equal(["satu", "dua"], stages.Select(s => Assert.Single(s.Lessons).Slug));
@@ -51,6 +51,27 @@ public class LessonServiceTests
         Assert.Equal("dua", Service.Get("satu")!.NextSlug);
         Assert.Null(Service.Get("dua")!.NextSlug);
     }
+
+    [Fact]
+    public void Lists_only_the_lessons_of_the_chosen_level()
+    {
+        var service = Levels();
+
+        Assert.Equal([["kana"], ["n5"]], service.GetStages(5).Select(s => s.Lessons.Select(l => l.Slug)));
+        Assert.Equal([["kana"], ["n4"]], service.GetStages(4).Select(s => s.Lessons.Select(l => l.Slug)));
+    }
+
+    [Fact]
+    public void After_the_kana_the_learner_chooses_what_comes_next()
+    {
+        Assert.Null(Levels().Get("kana")!.NextSlug);
+        Assert.Equal("n4", Levels().Get("n5")!.NextSlug);
+    }
+
+    private static LessonService Levels() => new(
+        new FakeLessonRepository(Lesson("kana", [], []), Lesson("n5", [], [], 2, level: 5), Lesson("n4", [], [], 2, level: 4)),
+        new FakeCharacterRepository(),
+        new SeedKanjiRepository());
 
     [Fact]
     public void Only_reviewed_content_counts_as_reviewed()

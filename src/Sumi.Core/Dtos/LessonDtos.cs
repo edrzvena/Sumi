@@ -3,8 +3,10 @@ using Sumi.Core.Enums;
 namespace Sumi.Core.Dtos;
 
 /// <param name="Sound">The answer: Latin letters for kana, the meaning for a kanji, hiragana for a word.</param>
-/// <param name="Meaning">What a word means; null for the other kinds.</param>
-public sealed record ReadingDto(string Text, string Sound, ReadingKind Kind, string? Meaning);
+/// <param name="Meaning">What a word means when its reading is asked; null for the other kinds.</param>
+/// <param name="Furigana">Hiragana to show above the text when it is not what is asked; otherwise null.</param>
+public sealed record ReadingDto(
+    string Text, string Sound, ReadingKind Kind, string? Meaning, IReadOnlyList<FuriganaPartDto>? Furigana = null);
 
 /// <param name="Achievement">What the learner can do after this stage, continuing "Setelah tahap ini kamu bisa ...".</param>
 public sealed record StageDto(int Order, string Title, string Achievement, IReadOnlyList<LessonSummaryDto> Lessons);
@@ -16,7 +18,7 @@ public sealed record LessonSummaryDto(
     IReadOnlyList<ReadingDto> Quiz);
 
 /// <param name="Known">What was quizzed up to and including this lesson, to take wrong choices from.</param>
-/// <param name="NextSlug">The lesson that follows, or null for the last one.</param>
+/// <param name="NextSlug">The lesson that follows, or null when the learner has to choose what comes next.</param>
 public sealed record LessonDto(
     string Slug,
     bool IsReviewed,

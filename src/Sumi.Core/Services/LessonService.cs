@@ -9,9 +9,11 @@ namespace Sumi.Core.Services;
 
 public sealed class LessonService(ILessonRepository lessons, ICharacterRepository characters, IKanjiRepository kanji) : ILessonService
 {
-    public IReadOnlyList<StageDto> GetStages()
+    private const int MaxKnownLessons = 30; // all of the kana before a lesson, but not thousands of kanji
+
+    public IReadOnlyList<StageDto> GetStages(int level)
     {
-        var byStage = lessons.GetAll().ToLookup(
+        var byStage = lessons.GetAll().Where(l => l.Level is null || l.Level == level).ToLookup(
             l => l.Stage,
             l => new LessonSummaryDto(l.Slug, IsReviewed(l), ToDtos(l.Letters), ToDtos(l.Quiz)));
         return lessons.GetStages()
@@ -27,14 +29,15 @@ public sealed class LessonService(ILessonRepository lessons, ICharacterRepositor
             return null;
 
         var lesson = all[upToThis.Count];
+        var next = all.ElementAtOrDefault(upToThis.Count + 1);
         var kinds = lesson.Quiz.Select(q => q.Kind).ToHashSet();
         return new LessonDto(
             lesson.Slug,
             IsReviewed(lesson),
             lesson.Letters.Select(ToLetter).ToList(),
             ToDtos(lesson.Quiz),
-            ToDtos(upToThis.Append(lesson).SelectMany(l => l.Quiz).Where(q => kinds.Contains(q.Kind)).Distinct()),
-            all.ElementAtOrDefault(upToThis.Count + 1)?.Slug);
+            ToDtos(upToThis.Append(lesson).TakeLast(MaxKnownLessons).SelectMany(l => l.Quiz).Where(q => kinds.Contains(q.Kind)).Distinct()),
+            next?.Level is not null && lesson.Level is null ? null : next?.Slug);
     }
 
     private LessonLetterDto ToLetter(Reading letter)
