@@ -1,0 +1,71 @@
+@model WritingPageViewModel
+@{
+    Layout = "_SumiLayout";
+    ViewData["Title"] = $"Tulis huruf {Model.Sound}";
+}
+<main class="writing" id="writing"
+      data-character="@Model.Character"
+      data-sound="@Model.Sound"
+      data-stroke-count="@Model.StrokeCount"
+      data-check-url="@Url.Action("Check", "WritingApi")">
+    <div class="prompt">
+        <p class="prompt-instruction">Tulis huruf untuk bunyi</p>
+        <h1 class="prompt-row">
+            <span class="prompt-sound">@Model.Sound</span>
+            <span class="prompt-count">@Model.StrokeCount goresan</span>
+        </h1>
+    </div>
+
+    <div class="board">
+        <svg class="board-guides" viewBox="0 0 342 342" aria-hidden="true">
+            <line x1="171" y1="12" x2="171" y2="330" />
+            <line x1="12" y1="171" x2="330" y2="171" />
+        </svg>
+        <canvas class="board-canvas" id="board" role="img" aria-label="Papan tulis"></canvas>
+    </div>
+
+    <div class="feedback" id="feedback" data-tone="neutral" role="status">
+        <span class="feedback-badge" id="feedback-badge" aria-hidden="true">1</span>
+        <div>
+            <p class="feedback-headline" id="feedback-headline">Tulis goresan ke-1.</p>
+            <p class="feedback-detail" id="feedback-detail">Setiap goresan langsung dicek begitu selesai.</p>
+        </div>
+    </div>
+
+    <div class="tools">
+        <div class="tools-status">
+            <div class="progress">
+                <span class="progress-dots" id="progress-dots" aria-hidden="true">
+                    @for (var i = 0; i < Model.StrokeCount; i++)
+                    {
+                        <span class="dot"></span>
+                    }
+                </span>
+                <span id="progress-label">0 dari @Model.StrokeCount goresan</span>
+            </div>
+            <label class="strictness">
+                Ketelitian:
+                <select id="strictness" autocomplete="off">
+                    <option value="loose" selected>Longgar</option>
+                    <option value="normal">Normal</option>
+                    <option value="strict">Ketat</option>
+                </select>
+            </label>
+        </div>
+        <div class="tool-buttons">
+            <button type="button" id="undo" disabled>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z" /></svg>
+                Hapus goresan
+            </button>
+            <button type="button" id="restart" disabled>
+                <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z" /></svg>
+                Mulai ulang
+            </button>
+        </div>
+    </div>
+    <noscript><p class="feedback-detail">Papan tulis membutuhkan JavaScript. Nyalakan dulu di browsermu.</p></noscript>
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/writing/page.js" asp-append-version="true"></script>
+}

@@ -1,7 +1,10 @@
+using Sumi.Infrastructure;
+using Sumi.Web.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddWebServices();
 
 var app = builder.Build();
 
