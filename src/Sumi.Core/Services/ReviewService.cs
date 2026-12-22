@@ -15,8 +15,8 @@ public sealed class ReviewService : IReviewService
     private readonly FsrsScheduler _scheduler;
     private readonly ReviewOptions _options;
     private readonly TimeProvider _time;
-    private readonly Dictionary<string, Taught> _taught;
-    private readonly ILookup<(string Script, string Sound), Taught> _bySound;
+    private readonly Dictionary<(string Text, bool IsWord), Taught> _taught;
+    private readonly ILookup<(string Script, string Sound), string> _bySound;
     private readonly IReadOnlyList<ReadingDto> _readings;
 
     public ReviewService(
@@ -33,14 +33,14 @@ public sealed class ReviewService : IReviewService
 
         var scripts = lessons.GetStages().ToDictionary(s => s.Order, s => s.Title.ToLowerInvariant());
         _taught = lessons.GetAll()
-            .SelectMany(l => l.Letters.Concat(l.Quiz), (l, r) => new Taught(r.Text, r.Sound, scripts[l.Stage], l.Title))
-            .DistinctBy(t => t.Text)
-            .ToDictionary(t => t.Text);
-        _bySound = _taught.Values.ToLookup(t => (t.Script, t.Sound));
-        _readings = lessons.GetAll().SelectMany(l => l.Quiz).Distinct().Select(q => new ReadingDto(q.Text, q.Sound)).ToList();
+            .SelectMany(l => l.Letters.Concat(l.Quiz), (l, r) => new Taught(r, scripts[l.Stage], l))
+            .DistinctBy(t => t.Key)
+            .ToDictionary(t => t.Key);
+        _bySound = _taught.Values.ToLookup(t => (t.Script, t.Reading.Sound), t => t.Reading.Text);
+        _readings = lessons.GetAll().SelectMany(l => l.Quiz).Distinct().Select(q => q.ToDto()).ToList();
     }
 
-    public bool IsKnown(string item) => _taught.ContainsKey(item);
+    public bool IsKnown(string item, ReviewKind kind) => _taught.ContainsKey((item, kind == ReviewKind.Word));
 
     public IReadOnlyList<ScheduledReviewDto> Schedule(IReadOnlyList<ReviewResultDto> results)
     {
@@ -57,16 +57,27 @@ public sealed class ReviewService : IReviewService
         }).ToList();
     }
 
-    public ReviewCardsDto GetCards(IReadOnlyList<string> items) => new(
-        items.Select(i => _taught.GetValueOrDefault(i)).OfType<Taught>().Select(ToCard).ToList(),
+    public ReviewCardsDto GetCards(IReadOnlyList<string> items, IReadOnlyList<string> words) => new(
+        items.Select(i => (i, IsWord: false)).Concat(words.Select(w => (w, IsWord: true)))
+            .Select(key => _taught.GetValueOrDefault(key))
+            .OfType<Taught>()
+            .Select(ToCard)
+            .ToList(),
         _readings);
 
-    private ReviewCardDto ToCard(Taught taught) => new(
-        taught.Text,
-        taught.Sound,
-        taught.Script,
-        _bySound[(taught.Script, taught.Sound)].Count() > 1 ? taught.Lesson.ToLowerInvariant() : null,
-        _characters.Find(taught.Text)?.Strokes.Select(s => s.ToDtos()).ToList() ?? []);
+    private ReviewCardDto ToCard(Taught taught)
+    {
+        var (text, sound, kind, meaning) = taught.Reading;
+        var isAmbiguous = kind == ReadingKind.Sound && _bySound[(taught.Script, sound)].Count() > 1;
+        return new ReviewCardDto(
+            text,
+            sound,
+            kind,
+            meaning,
+            taught.Script,
+            isAmbiguous ? string.Join(" ", taught.Lesson.Letters.Select(l => l.Text).Where(l => l != text)) : null,
+            kind == ReadingKind.Word ? [] : _characters.Find(text)?.Strokes.Select(s => s.ToDtos()).ToList() ?? []);
+    }
 
     private ReviewRating Rate(ReviewResultDto result)
     {
@@ -81,5 +92,9 @@ public sealed class ReviewService : IReviewService
         return result.Kind == ReviewKind.Write && isQuick ? ReviewRating.Easy : ReviewRating.Good;
     }
 
-    private sealed record Taught(string Text, string Sound, string Script, string Lesson);
+    private sealed record Taught(Reading Reading, string Script, Lesson Lesson)
+    {
+        /// <summary>A kanji and a word can be written the same way.</summary>
+        public (string Text, bool IsWord) Key => (Reading.Text, Reading.Kind == ReadingKind.Word);
+    }
 }

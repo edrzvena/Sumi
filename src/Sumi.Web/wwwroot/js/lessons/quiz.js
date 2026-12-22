@@ -1,7 +1,7 @@
 const CHOICES = 4;
 
 /**
- * Multiple choice over readings `{ text, sound }`. By default it shows Japanese text and asks for its
+ * Multiple choice over readings `{ text, sound, kind }`. By default it shows Japanese text and asks for its
  * sound; with `ask: 'text'` it is the other way around. Missed items come back at the end.
  */
 export class Quiz {
@@ -15,8 +15,8 @@ export class Quiz {
   #queue;
   #answered = false;
 
-  /** @param known readings that wrong choices may be taken from */
-  constructor({ items, knownSounds = [], known = knownSounds.map((sound) => ({ sound })), ask = 'sound' }) {
+  /** @param known readings that wrong choices may be taken from, if they are of the same kind */
+  constructor({ items, known, ask = 'sound' }) {
     this.#items = items;
     this.#known = known;
     this.#ask = ask;
@@ -65,7 +65,7 @@ export class Quiz {
 
   /** Prefers the items of this quiz, then fills up with other known ones. */
   #choicesFor(item) {
-    const isUsable = (other) => other.sound !== item.sound
+    const isUsable = (other) => other.sound !== item.sound && other.kind === item.kind
       && (this.#ask === 'sound' || isKatakana(other.text) === isKatakana(item.text));
     const others = new Set([...shuffle(this.#items), ...shuffle(this.#known)].filter(isUsable).map((r) => r[this.#ask]));
     return shuffle([item[this.#ask], ...[...others].slice(0, CHOICES - 1)]);

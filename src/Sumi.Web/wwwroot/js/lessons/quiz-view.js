@@ -1,6 +1,12 @@
 import { Quiz } from './quiz.js';
 
-/** Shows the reading quiz of one lesson: a look at the sounds, the questions, then a summary. */
+const QUESTIONS = {
+  sound: 'Bagaimana bunyinya?',
+  meaning: 'Apa arti kanji ini?',
+  word: 'Bagaimana kata ini dibaca?',
+};
+
+/** Shows a quiz: a look at the answers, the questions, then a summary. */
 export class QuizView {
   #root;
   #lesson;
@@ -28,7 +34,7 @@ export class QuizView {
   open() {
     const { quiz } = this.#lesson;
     this.#show(
-      element('h2', { textContent: 'Ingat bunyinya dulu' }),
+      element('h2', { textContent: 'Ingat dulu yang ini' }),
       this.#readings(quiz),
       element('button', { type: 'button', className: 'button-primary', textContent: 'Mulai kuis', onclick: () => this.start() }),
     );
@@ -36,14 +42,14 @@ export class QuizView {
 
   /** Goes straight to the questions. */
   start() {
-    this.#quiz = new Quiz({ items: this.#lesson.quiz, knownSounds: this.#lesson.knownSounds, known: this.#lesson.known, ask: this.#ask });
+    this.#quiz = new Quiz({ items: this.#lesson.quiz, known: this.#lesson.known, ask: this.#ask });
     this.#question();
   }
 
   #question() {
     const { current, doneCount, total, rightAnswer } = this.#quiz;
     const isListening = this.#ask === 'text';
-    const heading = element('h2', { textContent: isListening ? 'Huruf mana yang kamu dengar?' : 'Bagaimana bunyinya?', tabIndex: -1 });
+    const heading = element('h2', { textContent: isListening ? 'Huruf mana yang kamu dengar?' : QUESTIONS[current.kind], tabIndex: -1 });
     const result = element('p', { className: 'quiz-result' });
     result.setAttribute('role', 'status');
     const next = element('button', {
@@ -61,7 +67,7 @@ export class QuizView {
     const choices = current.choices.map((option) => element('button', {
       type: 'button',
       textContent: option,
-      ...(isListening ? { className: 'kana', lang: 'ja' } : {}),
+      ...(isListening ? { className: 'kana', lang: 'ja' } : current.kind === 'word' ? { lang: 'ja' } : {}),
       onclick: (event) => {
         const isRight = this.#quiz.answer(option);
         for (const choice of choices) {
@@ -70,9 +76,11 @@ export class QuizView {
         }
         if (!isRight) event.currentTarget.dataset.state = 'wrong';
         result.replaceChildren(
-          isRight ? 'Benar.' : 'Belum tepat. ', ...(isRight ? [] : [kana(current.text), ` dibaca ${current.sound}. Nanti muncul lagi.`]),
+          isRight ? 'Benar. ' : 'Belum tepat. ',
+          ...(isRight && current.kind !== 'word' ? [] : explain(current)),
+          isRight ? '' : ' Nanti muncul lagi.',
         );
-        if (!isListening) this.#speak(current.text);
+        if (!isListening) this.#say(current);
         next.hidden = false;
         next.focus();
       },
@@ -83,7 +91,7 @@ export class QuizView {
       heading,
       isListening
         ? element('button', { type: 'button', className: 'quiz-glyph quiz-play', textContent: 'Putar lagi', onclick: () => this.#speak(current.text) })
-        : element('p', { className: 'quiz-glyph kana', lang: 'ja', textContent: current.text }),
+        : element('p', { className: `quiz-glyph kana ${current.kind === 'word' ? 'is-word' : ''}`, lang: 'ja', textContent: current.text }),
       element('div', { className: 'quiz-choices' }, choices),
       result,
       next,
@@ -97,7 +105,7 @@ export class QuizView {
     this.#onPassed(missed);
     if (!this.#summaryAction) return;
     const { note, label, href, onClick } = this.#summaryAction();
-    const heading = element('h2', { textContent: `Kuis ${this.#lesson.title.toLowerCase()} selesai.`, tabIndex: -1 });
+    const heading = element('h2', { textContent: 'Kuis selesai.', tabIndex: -1 });
     this.#show(
       heading,
       element('p', {
@@ -113,12 +121,25 @@ export class QuizView {
   }
 
   #readings(items) {
-    return element('ul', { className: 'readings' }, items.map(({ text, sound }) => element('li', {}, [kana(text), sound])));
+    return element('ul', { className: 'readings' }, items.map(({ text, sound, kind, meaning }) => (
+      element('li', { className: kind === 'word' ? 'is-word' : '' }, [kana(text), element('span', { textContent: meaning ? `${sound}, ${meaning}` : sound })])
+    )));
+  }
+
+  /** A kanji on its own has no fixed sound, so only kana and whole words are spoken. */
+  #say({ text, sound, kind }) {
+    if (kind === 'sound') this.#speak(text);
+    if (kind === 'word') this.#speak(sound);
   }
 
   #show(...children) {
     this.#root.replaceChildren(...children);
   }
+}
+
+function explain({ text, sound, kind, meaning }) {
+  if (kind === 'meaning') return [kana(text), ` artinya ${sound}.`];
+  return [kana(text), ` dibaca ${sound}${meaning ? `, artinya ${meaning}` : ''}.`];
 }
 
 function kana(text) {

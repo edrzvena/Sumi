@@ -16,11 +16,13 @@ public class ReviewsApiController(IReviewService reviews) : ControllerBase
     public ActionResult<IReadOnlyList<ScheduledReviewDto>> Schedule(
         [MinLength(1), MaxLength(MaxItems)] ReviewResultRequest[] results)
     {
-        if (!results.All(r => reviews.IsKnown(r.Item)))
+        if (!results.All(r => reviews.IsKnown(r.Item, r.Kind!.Value)))
             return BadRequest();
         return Ok(reviews.Schedule(results.Select(r => r.ToDto()).ToList()));
     }
 
     [HttpGet("cards")]
-    public ReviewCardsDto Cards([FromQuery, MinLength(1), MaxLength(MaxItems)] string[] items) => reviews.GetCards(items);
+    public ReviewCardsDto Cards(
+        [FromQuery, MaxLength(MaxItems)] string[] items, [FromQuery, MaxLength(MaxItems)] string[] words) =>
+        reviews.GetCards(items, words);
 }

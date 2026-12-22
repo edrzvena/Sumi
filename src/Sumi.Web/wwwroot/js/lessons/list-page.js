@@ -1,55 +1,85 @@
-import { deviceStorage } from './device-storage.js';
-import { Progress } from './progress.js';
+import { ReviewDeck } from '../reviews/review-deck.js';
 import { Speech } from '../speech.js';
 import { Settings } from '../today/settings.js';
-import { ReviewDeck } from '../reviews/review-deck.js';
+import { deviceStorage } from './device-storage.js';
+import { Progress } from './progress.js';
 
-function readLesson(row, stageTitle) {
-  return { row, stageTitle, slug: row.dataset.slug, title: row.dataset.title, letters: [...row.dataset.letters] };
+const SCRIPT_KEY = 'sumi.script';
+const PREVIEW_LETTERS = 6;
+
+const byId = (id) => document.getElementById(id);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const storage = deviceStorage();
+
+// Tabs
+
+function select(tab) {
+  for (const other of tabs) {
+    const isSelected = other === tab;
+    other.setAttribute('aria-selected', isSelected);
+    other.tabIndex = isSelected ? 0 : -1;
+    panelOf(other).hidden = !isSelected;
+  }
 }
 
-function renderLesson(lesson, progress) {
-  const written = lesson.letters.filter((letter) => progress.isWritten(letter)).length;
-  const state = lesson.row.querySelector('.lesson-state');
-  if (progress.isLessonFinished(lesson)) {
-    lesson.row.dataset.state = 'finished';
-    state.textContent = 'Selesai';
-  } else if (written === lesson.letters.length && written > 0) {
-    state.textContent = 'Tinggal kuis';
-  } else if (written > 0) {
-    state.textContent = `${written} dari ${lesson.letters.length} huruf`;
+function panelOf(tab) {
+  return byId(tab.getAttribute('aria-controls'));
+}
+
+function choose(tab) {
+  select(tab);
+  try {
+    storage.setItem(SCRIPT_KEY, panelOf(tab).id);
+  } catch {
+    // The page then opens on the first tab next time.
   }
+}
+
+for (const [i, tab] of tabs.entries()) {
+  tab.addEventListener('click', () => choose(tab));
+  tab.addEventListener('keydown', ({ key }) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[key];
+    if (!step) return;
+    const next = tabs.at((i + step) % tabs.length);
+    choose(next);
+    next.focus();
+  });
+}
+
+// Progress
+
+function renderPanel(panel, progress) {
+  for (const tile of panel.querySelectorAll('.tile')) {
+    const { letter, quiz } = tile.dataset;
+    tile.dataset.done = letter ? progress.isWritten(letter) : progress.isQuizPassed(quiz);
+  }
+
+  const lessons = JSON.parse(panel.querySelector('.lesson-order').textContent);
+  const letters = lessons.flatMap((lesson) => lesson.letters);
+  const written = letters.filter((letter) => progress.isWritten(letter)).length;
+  panel.querySelector('.track-fill').style.width = `${(written / letters.length) * 100}%`;
+  panel.querySelector('.lessons-count').textContent = `${written} dari ${letters.length} sudah bisa kamu tulis.`;
+
+  const next = lessons.find((lesson) => !progress.isLessonFinished(lesson));
+  const button = panel.querySelector('[data-continue]');
+  button.hidden = !next;
+  if (!next) return;
+
+  const left = next.letters.filter((letter) => !progress.isWritten(letter));
+  const items = left.length > 0 ? left : next.quiz;
+  const kana = document.createElement('span');
+  kana.className = 'kana';
+  kana.lang = 'ja';
+  kana.textContent = items.slice(0, PREVIEW_LETTERS).join(' ');
+  button.href = next.url;
+  button.replaceChildren(left.length > 0 ? 'Belajar ' : 'Kuis ', kana, items.length > PREVIEW_LETTERS ? ' …' : '');
 }
 
 async function render() {
-  const storage = deviceStorage();
   const progress = new Progress(storage);
+  for (const tab of tabs) renderPanel(panelOf(tab), progress);
   for (const guide of document.querySelectorAll('[data-guide]')) {
-    if (!progress.isGuideFinished(guide.dataset.guide)) continue;
-    guide.dataset.state = 'finished';
-    guide.querySelector('.lesson-state').textContent = 'Selesai';
-  }
-  const lessons = [];
-
-  for (const stage of document.querySelectorAll('.stage[data-title]')) {
-    const own = [...stage.querySelectorAll('.lesson-row[data-slug]')].map((row) => readLesson(row, stage.dataset.title));
-    own.forEach((lesson) => renderLesson(lesson, progress));
-    lessons.push(...own);
-
-    const letters = own.flatMap((lesson) => lesson.letters);
-    const written = letters.filter((letter) => progress.isWritten(letter)).length;
-    stage.querySelector('.written-count').textContent = written;
-    stage.querySelector('.track-fill').style.width = `${(written / letters.length) * 100}%`;
-  }
-
-  const next = lessons.find((lesson) => !progress.isLessonFinished(lesson));
-  const button = document.getElementById('continue');
-  if (!next) {
-    button.href = lessons[0].row.href;
-    button.textContent = 'Semua pelajaran selesai. Ulangi dari awal';
-  } else if (!progress.isEmpty) {
-    button.href = next.row.href;
-    button.textContent = `Lanjutkan ${next.stageTitle.toLowerCase()}, ${next.title.toLowerCase()}`;
+    guide.dataset.done = progress.isGuideFinished(guide.dataset.guide);
   }
 
   // Finding a voice can take a moment; the page is usable before that.
@@ -59,9 +89,12 @@ async function render() {
 }
 
 function renderDue(dueCount) {
-  document.getElementById('review-link').hidden = dueCount === 0;
-  document.getElementById('review-due').textContent = `${dueCount} yang mulai terlupa`;
+  byId('review-link').hidden = dueCount === 0;
+  byId('review-due').textContent = `${dueCount} yang mulai terlupa`;
 }
+
+const wanted = location.hash.slice(1) || storage.getItem(SCRIPT_KEY);
+select(tabs.find((tab) => panelOf(tab).id === wanted) ?? tabs[0]);
 
 // Also runs when the browser restores this page with the back button.
 window.addEventListener('pageshow', render);

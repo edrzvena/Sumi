@@ -37,9 +37,9 @@ public class ReviewWebTests(TestWebApplicationFactory factory) : IClassFixture<T
     [Fact]
     public async Task Cards_and_page_are_served()
     {
-        var cards = await _client.GetFromJsonAsync<JsonElement>("/api/reviews/cards?items=あ&items=きゃ");
+        var cards = await _client.GetFromJsonAsync<JsonElement>("/api/reviews/cards?items=あ&items=きゃ&words=今日");
 
-        Assert.Equal(2, cards.GetProperty("cards").GetArrayLength());
+        Assert.Equal(3, cards.GetProperty("cards").GetArrayLength());
         Assert.Contains("kya", cards.GetProperty("readings").EnumerateArray().Select(r => r.GetProperty("sound").GetString()));
         Assert.Contains("data-schedule-url=\"/api/reviews\"", await _client.GetStringAsync("/review"));
     }

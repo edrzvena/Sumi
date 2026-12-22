@@ -10,4 +10,7 @@ public enum ReviewKind
 
     /// <summary>Hear the sound and choose the character. Needs audio.</summary>
     Listen,
+
+    /// <summary>See a word with kanji and choose how it is read.</summary>
+    Word,
 }

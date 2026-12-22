@@ -55,7 +55,7 @@ public class KanaLessonsTests
     [Fact]
     public void Katakana_ends_with_telling_look_alikes_apart()
     {
-        Assert.Equal(["シ", "ツ", "ソ", "ン"], SeedData.Lessons()[^1].Quiz.Select(q => q.Text));
+        Assert.Equal(["シ", "ツ", "ソ", "ン"], SeedData.Lessons().Last(l => l.Stage == 2).Quiz.Select(q => q.Text));
     }
 
     [Fact]

@@ -1,0 +1,308 @@
+# Kanji lessons: the JLPT level 4 kanji of KANJIDIC2, in teaching order, one lesson per block.
+# kanji = Indonesian meaning
+#   written | reading | Indonesian meaning
+# Words and readings must exist in JMdict; the pipeline stops when one does not.
+# The Indonesian meanings are drafts that still need a fluent reviewer.
+
+一 = satu
+  一 | いち | satu
+  一つ | ひとつ | satu buah
+二 = dua
+  二 | に | dua
+  二つ | ふたつ | dua buah
+三 = tiga
+  三 | さん | tiga
+  三つ | みっつ | tiga buah
+四 = empat
+  四 | よん | empat
+  四つ | よっつ | empat buah
+五 = lima
+  五 | ご | lima
+  五つ | いつつ | lima buah
+
+六 = enam
+  六 | ろく | enam
+  六つ | むっつ | enam buah
+七 = tujuh
+  七 | なな | tujuh
+  七つ | ななつ | tujuh buah
+八 = delapan
+  八 | はち | delapan
+  八つ | やっつ | delapan buah
+九 = sembilan
+  九 | きゅう | sembilan
+  九つ | ここのつ | sembilan buah
+十 = sepuluh
+  十 | じゅう | sepuluh
+
+日 = hari, matahari
+  日 | ひ | hari, matahari
+  日曜日 | にちようび | hari Minggu
+月 = bulan
+  月 | つき | bulan di langit
+  月曜日 | げつようび | hari Senin
+  一月 | いちがつ | Januari
+火 = api
+  火 | ひ | api
+  火曜日 | かようび | hari Selasa
+水 = air
+  水 | みず | air
+  水曜日 | すいようび | hari Rabu
+木 = pohon, kayu
+  木 | き | pohon, kayu
+  木曜日 | もくようび | hari Kamis
+
+金 = emas, uang
+  お金 | おかね | uang
+  金曜日 | きんようび | hari Jumat
+土 = tanah
+  土 | つち | tanah
+  土曜日 | どようび | hari Sabtu
+山 = gunung
+  山 | やま | gunung
+  火山 | かざん | gunung berapi
+川 = sungai
+  川 | かわ | sungai
+本 = buku, asal
+  本 | ほん | buku
+  日本 | にほん | Jepang
+
+人 = orang
+  人 | ひと | orang
+  一人 | ひとり | satu orang, sendirian
+  日本人 | にほんじん | orang Jepang
+口 = mulut
+  口 | くち | mulut
+目 = mata
+  目 | め | mata
+耳 = telinga
+  耳 | みみ | telinga
+手 = tangan
+  手 | て | tangan
+  手紙 | てがみ | surat
+足 = kaki
+  足 | あし | kaki
+
+男 = laki-laki
+  男 | おとこ | laki-laki
+  男の子 | おとこのこ | anak laki-laki
+女 = perempuan
+  女 | おんな | perempuan
+  女の子 | おんなのこ | anak perempuan
+子 = anak
+  子供 | こども | anak
+父 = ayah
+  父 | ちち | ayah sendiri
+  お父さん | おとうさん | ayah
+母 = ibu
+  母 | はは | ibu sendiri
+  お母さん | おかあさん | ibu
+友 = teman
+  友達 | ともだち | teman
+  友人 | ゆうじん | teman, dalam bahasa resmi
+
+上 = atas
+  上 | うえ | atas
+  上がる | あがる | naik
+下 = bawah
+  下 | した | bawah
+  地下鉄 | ちかてつ | kereta bawah tanah
+中 = dalam, tengah
+  中 | なか | dalam
+  中国 | ちゅうごく | Tiongkok
+右 = kanan
+  右 | みぎ | kanan
+左 = kiri
+  左 | ひだり | kiri
+
+大 = besar
+  大きい | おおきい | besar
+  大人 | おとな | orang dewasa
+小 = kecil
+  小さい | ちいさい | kecil
+高 = tinggi, mahal
+  高い | たかい | tinggi, mahal
+安 = murah, tenang
+  安い | やすい | murah
+  安心 | あんしん | rasa tenang
+長 = panjang
+  長い | ながい | panjang
+
+学 = belajar
+  学生 | がくせい | mahasiswa, pelajar
+  大学 | だいがく | universitas
+校 = sekolah
+  学校 | がっこう | sekolah
+  高校 | こうこう | SMA
+先 = lebih dulu
+  先 | さき | lebih dulu, di depan
+  先生 | せんせい | guru
+生 = hidup, lahir
+  生まれる | うまれる | lahir
+  人生 | じんせい | kehidupan
+名 = nama
+  名前 | なまえ | nama
+  有名 | ゆうめい | terkenal
+
+国 = negara
+  国 | くに | negara
+  外国 | がいこく | luar negeri
+語 = bahasa
+  日本語 | にほんご | bahasa Jepang
+  英語 | えいご | bahasa Inggris
+外 = luar
+  外 | そと | luar
+  外国人 | がいこくじん | orang asing
+東 = timur
+  東 | ひがし | timur
+  東京 | とうきょう | Tokyo
+西 = barat
+  西 | にし | barat
+
+南 = selatan
+  南 | みなみ | selatan
+北 = utara
+  北 | きた | utara
+前 = depan, sebelum
+  前 | まえ | depan, sebelum
+  午前 | ごぜん | pagi, sebelum pukul 12 siang
+後 = belakang, setelah
+  後ろ | うしろ | belakang
+  午後 | ごご | siang sampai malam, setelah pukul 12 siang
+午 = tengah hari
+  正午 | しょうご | pukul 12 siang
+
+今 = sekarang
+  今 | いま | sekarang
+  今日 | きょう | hari ini
+年 = tahun
+  今年 | ことし | tahun ini
+  来年 | らいねん | tahun depan
+時 = waktu, pukul
+  時 | とき | waktu, ketika
+  時計 | とけい | jam
+間 = antara, jarak
+  間 | あいだ | antara
+  時間 | じかん | waktu
+分 = bagian, menit
+  分かる | わかる | mengerti
+  自分 | じぶん | diri sendiri
+
+半 = setengah
+  半分 | はんぶん | setengah
+週 = minggu
+  今週 | こんしゅう | minggu ini
+  週末 | しゅうまつ | akhir pekan
+毎 = setiap
+  毎日 | まいにち | setiap hari
+  毎週 | まいしゅう | setiap minggu
+行 = pergi
+  行く | いく | pergi
+  銀行 | ぎんこう | bank
+来 = datang
+  来る | くる | datang
+  来週 | らいしゅう | minggu depan
+
+出 = keluar
+  出る | でる | keluar
+  出口 | でぐち | pintu keluar
+入 = masuk
+  入る | はいる | masuk
+  入口 | いりぐち | pintu masuk
+休 = istirahat, libur
+  休む | やすむ | istirahat
+  休日 | きゅうじつ | hari libur
+立 = berdiri
+  立つ | たつ | berdiri
+  国立 | こくりつ | milik negara
+見 = melihat
+  見る | みる | melihat
+  意見 | いけん | pendapat
+
+聞 = mendengar, bertanya
+  聞く | きく | mendengar, bertanya
+  新聞 | しんぶん | koran
+読 = membaca
+  読む | よむ | membaca
+  読書 | どくしょ | kegiatan membaca buku
+書 = menulis
+  書く | かく | menulis
+  辞書 | じしょ | kamus
+話 = berbicara
+  話す | はなす | berbicara
+  電話 | でんわ | telepon
+言 = berkata
+  言う | いう | berkata
+  言葉 | ことば | kata, bahasa
+
+食 = makan
+  食べる | たべる | makan
+  食事 | しょくじ | makan, hidangan
+飲 = minum
+  飲む | のむ | minum
+  飲み物 | のみもの | minuman
+魚 = ikan
+  魚 | さかな | ikan
+買 = membeli
+  買う | かう | membeli
+  買い物 | かいもの | belanja
+店 = toko
+  店 | みせ | toko
+  店員 | てんいん | pegawai toko
+
+会 = bertemu
+  会う | あう | bertemu
+  会話 | かいわ | percakapan
+社 = perusahaan, kuil
+  会社 | かいしゃ | perusahaan
+  神社 | じんじゃ | kuil Shinto
+車 = mobil, kendaraan
+  車 | くるま | mobil
+  自転車 | じてんしゃ | sepeda
+電 = listrik
+  電気 | でんき | listrik
+  電車 | でんしゃ | kereta listrik
+駅 = stasiun
+  駅 | えき | stasiun
+道 = jalan
+  道 | みち | jalan
+  道具 | どうぐ | alat
+
+天 = langit, surga
+  天気 | てんき | cuaca
+気 = perasaan, udara
+  元気 | げんき | sehat, bersemangat
+  人気 | にんき | popularitas
+雨 = hujan
+  雨 | あめ | hujan
+  大雨 | おおあめ | hujan lebat
+空 = langit, kosong
+  空 | そら | langit
+  空気 | くうき | udara
+花 = bunga
+  花 | はな | bunga
+  花火 | はなび | kembang api
+
+新 = baru
+  新しい | あたらしい | baru
+古 = lama, tua
+  古い | ふるい | lama, tua
+  中古 | ちゅうこ | bekas
+多 = banyak
+  多い | おおい | banyak
+少 = sedikit
+  少し | すこし | sedikit
+  少ない | すくない | tidak banyak
+白 = putih
+  白い | しろい | putih
+
+百 = seratus
+  百 | ひゃく | seratus
+千 = seribu
+  千 | せん | seribu
+万 = sepuluh ribu
+  万 | まん | sepuluh ribu
+円 = yen, lingkaran
+  円 | えん | yen
+何 = apa
+  何 | なに | apa

@@ -21,7 +21,6 @@ public static class LessonSeedFile
         return file.Lessons.Select(l => new Lesson
         {
             Slug = l.Slug,
-            Title = l.Title,
             Stage = file.Stage,
             Status = file.Status,
             Letters = l.Letters,
@@ -31,5 +30,5 @@ public static class LessonSeedFile
 
     private sealed record SeedFile(int Stage, ContentStatus Status, List<SeedLesson> Lessons);
 
-    private sealed record SeedLesson(string Slug, string Title, List<Reading> Letters, List<Reading> Quiz);
+    private sealed record SeedLesson(string Slug, List<Reading> Letters, List<Reading> Quiz);
 }

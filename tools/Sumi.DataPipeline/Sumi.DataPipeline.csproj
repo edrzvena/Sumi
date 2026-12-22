@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="kanji-selection.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="print-differences.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\Sumi.Web\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -2,6 +2,7 @@ using Sumi.Core.Dtos;
 using Sumi.Core.Entities;
 using Sumi.Core.Enums;
 using Sumi.Core.Services;
+using Sumi.Infrastructure.Repositories;
 using Sumi.Tests.Fakes;
 using Sumi.Tests.Helpers;
 
@@ -10,13 +11,14 @@ namespace Sumi.Tests.Unit.Services;
 public class LessonServiceTests
 {
     private static Lesson Lesson(string slug, Reading[] letters, Reading[] quiz, int stage = 1, ContentStatus status = ContentStatus.Draft) =>
-        new() { Slug = slug, Title = $"Baris {slug}", Stage = stage, Status = status, Letters = letters, Quiz = quiz };
+        new() { Slug = slug, Stage = stage, Status = status, Letters = letters, Quiz = quiz };
 
     private static readonly LessonService Service = new(
         new FakeLessonRepository(
             Lesson("satu", [new("x", "eks")], [new("x", "eks")]),
             Lesson("dua", [], [new("xx", "eks-eks"), new("y", "eks")], 2, ContentStatus.Reviewed)),
-        new FakeCharacterRepository(Strokes.Character(Strokes.Line((1, 2), (3, 4)))));
+        new FakeCharacterRepository(Strokes.Character(Strokes.Line((1, 2), (3, 4)))),
+        new SeedKanjiRepository());
 
     [Fact]
     public void Groups_lessons_by_stage_in_teaching_order()
@@ -39,8 +41,8 @@ public class LessonServiceTests
     [Fact]
     public void Quiz_choices_come_from_this_and_earlier_lessons_without_repeats()
     {
-        Assert.Equal(["eks"], Service.Get("satu")!.KnownSounds);
-        Assert.Equal(["eks", "eks-eks"], Service.Get("dua")!.KnownSounds);
+        Assert.Equal(["x"], Service.Get("satu")!.Known.Select(r => r.Text));
+        Assert.Equal(["x", "xx", "y"], Service.Get("dua")!.Known.Select(r => r.Text));
     }
 
     [Fact]

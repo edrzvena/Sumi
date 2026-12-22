@@ -108,19 +108,20 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
 
     [Theory]
     [InlineData("/", "Coba tulis huruf pertamamu")]
-    [InlineData("/lessons", "Bunyi gabungan 3")]
+    [InlineData("/lessons", "href=\"/lessons/ka#き\"")]
+    [InlineData("/lessons/kanji-3", "hari Minggu")]
     [InlineData("/", "Mode tanpa suara")]
     [InlineData("/lessons", "href=\"/intro\"")]
     [InlineData("/lessons", "href=\"/typing\"")]
     [InlineData("/intro", "belum diperiksa")]
     [InlineData("/typing", "Ketik")]
-    [InlineData("/lessons", "Baris a")]
-    [InlineData("/lessons", "id=\"stage-2\"")]
+    [InlineData("/lessons", "Kanji")]
+    [InlineData("/lessons", "id=\"katakana\"")]
     [InlineData("/lessons/katakana-a", "id=\"lesson-data\"")]
     [InlineData("/lessons/a", "id=\"lesson-data\"")]
     public async Task Pages_are_Indonesian_and_link_to_data_sources(string url, string content)
     {
-        var html = await _client.GetStringAsync(url);
+        var html = WebUtility.HtmlDecode(await _client.GetStringAsync(url));
 
         Assert.Contains("<html lang=\"id\">", html);
         Assert.Contains(content, html);
@@ -143,9 +144,21 @@ public class WritingPracticeWebTests(TestWebApplicationFactory factory)
     }
 
     [Fact]
-    public async Task Data_sources_page_credits_KanjiVG_and_its_license()
+    public async Task Lesson_list_is_one_chart_per_script_without_rows()
+    {
+        var html = await _client.GetStringAsync("/lessons");
+
+        Assert.DoesNotContain("Baris ", html);
+        Assert.Equal(3, html.Split("role=\"tabpanel\"").Length - 1);
+        Assert.Equal(75 + 33 + 75 + 33 + 103, html.Split("class=\"tile\"").Length - 1);
+    }
+
+    [Fact]
+    public async Task Data_sources_page_credits_every_dataset_and_its_license()
     {
         var html = await _client.GetStringAsync("/data-sources");
+
+        Assert.All(["KANJIDIC2", "JMdict", "JmdictFurigana", "CC BY-SA 4.0"], name => Assert.Contains(name, html));
 
         Assert.Contains("KanjiVG", html);
         Assert.Contains("CC BY-SA 3.0", html);

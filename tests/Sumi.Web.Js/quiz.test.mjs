@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { Quiz } from '../../src/Sumi.Web/wwwroot/js/lessons/quiz.js';
 
 const items = [{ text: 'わ', sound: 'wa' }, { text: 'を', sound: 'wo' }, { text: 'ん', sound: 'n' }];
-const knownSounds = ['a', 'i', 'u', 'wa', 'wo', 'n'];
-const start = () => new Quiz({ items, knownSounds });
+const known = [...items, { text: 'あ', sound: 'a' }, { text: 'い', sound: 'i' }, { text: 'う', sound: 'u' }];
+const start = () => new Quiz({ items, known });
 
 function answerAll(quiz, pick) {
   const asked = [];
@@ -71,4 +71,17 @@ test('listening asks for the letter and never offers two that sound the same', (
   }
   const quiz = new Quiz({ items: [readings[0]], known: readings, ask: 'text' });
   assert.equal(quiz.answer('じ'), true);
+});
+
+test('kanji meanings and word readings are never offered as each other\'s choices', () => {
+  const meanings = ['satu', 'dua', 'tiga', 'empat'].map((sound, i) => ({ text: '一二三四'[i], sound, kind: 'meaning' }));
+  const words = ['いち', 'に', 'さん', 'よん'].map((sound, i) => ({ text: '一二三四'[i], sound, kind: 'word' }));
+  const quiz = new Quiz({ items: [...meanings, ...words], known: [...meanings, ...words] });
+  while (!quiz.isFinished) {
+    const own = quiz.current.kind === 'word' ? words : meanings;
+    assert.deepEqual([...quiz.current.choices].sort(), own.map(({ sound }) => sound).sort());
+    quiz.answer(quiz.rightAnswer);
+    quiz.next();
+  }
+  assert.equal(quiz.doneCount, 8);
 });

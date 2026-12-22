@@ -56,17 +56,23 @@ async function start(entries) {
   const chosen = entries.slice(0, maxItems);
   let response;
   try {
-    const query = new URLSearchParams([...new Set(chosen.map(({ item }) => item))].map((item) => ['items', item]));
+    const names = chosen.map(({ item, kind }) => [kind === 'word' ? 'words' : 'items', item]);
+    const query = new URLSearchParams([...new Map(names.map((name) => [name.join(), name])).values()]);
     response = await getJson(`${root.dataset.cardsUrl}?${query}`);
   } catch {
     showSummary('Ulangan gagal dimuat.', 'Periksa koneksi internetmu, lalu buka halaman ini lagi.');
     return;
   }
 
-  const cards = new Map(response.cards.map((card) => [card.item, card]));
-  const known = chosen.filter(({ item }) => cards.has(item)).map((entry) => ({ ...cards.get(entry.item), ...entry }));
+  // A kanji and a word can be written the same way.
+  const keyOf = ({ item }, isWord) => `${isWord}:${item}`;
+  const cards = new Map(response.cards.map((card) => [keyOf(card, card.readingKind === 'word'), card]));
+  const known = chosen
+    .map((entry) => ({ entry, card: cards.get(keyOf(entry, entry.kind === 'word')) }))
+    .filter(({ card }) => card)
+    .map(({ entry, card }) => ({ ...card, ...entry }));
   writing = known.filter(({ kind, strokes }) => kind === 'write' && strokes.length > 0);
-  quizzes = [['read', 'sound'], ['listen', 'text']]
+  quizzes = [['read', 'sound'], ['word', 'sound'], ['listen', 'text']]
     .map(([wanted, ask]) => ({ ask, cards: known.filter(({ kind }) => kind === wanted) }))
     .filter(({ cards: own }) => own.length > 0);
   readings = response.readings;
@@ -146,7 +152,7 @@ function openQuiz() {
   const view = new QuizView(byId('quiz'), {
     ask,
     speak: canHear ? (text) => speech.speak(text) : undefined,
-    lesson: { quiz: cards.map(({ item, sound }) => ({ text: item, sound })), known: readings },
+    lesson: { quiz: cards.map(({ item, sound, readingKind, meaning }) => ({ text: item, sound, kind: readingKind, meaning })), known: readings },
     onPassed: (wrong) => {
       save(cards.map(({ item, kind, memory, sound }) => ({
         item, kind, memory, sound, passed: true, hadMistake: wrong.some(({ text }) => text === item), seconds: null,
@@ -239,10 +245,12 @@ function stopExample() {
 
 function render() {
   if (writing.length === 0) return;
-  const { sound, script, hint } = card();
-  byId('instruction').textContent = `Tulis ${script} untuk bunyi`;
+  const { sound, script, hint, readingKind } = card();
+  const isMeaning = readingKind === 'meaning';
+  byId('instruction').textContent = `Tulis ${script} untuk ${isMeaning ? 'arti' : 'bunyi'}`;
+  byId('sound').classList.toggle('is-long', isMeaning);
   byId('sound').textContent = sound;
-  byId('hint').textContent = hint ? `dari ${hint}` : '';
+  byId('hint').textContent = hint ? `dari kelompok ${hint}` : '';
   byId('forgot').hidden = hasGivenUp || session.outcome !== null;
   renderBoard();
 

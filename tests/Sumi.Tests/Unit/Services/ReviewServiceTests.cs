@@ -44,18 +44,37 @@ public class ReviewServiceTests
     [Fact]
     public void Card_names_the_script_and_carries_strokes_only_for_single_letters()
     {
-        var cards = Service.GetCards(["ア", "きゃ", "missing"]).Cards;
+        var cards = Service.GetCards(["ア", "きゃ", "missing"], []).Cards;
 
         Assert.Equal([("ア", "a", "katakana", 2), ("きゃ", "kya", "hiragana", 0)],
             cards.Select(c => (c.Item, c.Sound, c.Script, c.Strokes.Count)));
     }
 
-    [Theory]
-    [InlineData("じ", "baris za")]
-    [InlineData("ぢ", "baris da")]
-    [InlineData("か", null)]
-    public void Letters_that_share_a_sound_are_told_apart_by_their_lesson(string letter, string? hint)
+    [Fact]
+    public void Kanji_is_asked_by_meaning_and_a_word_by_its_reading_even_when_written_alike()
     {
-        Assert.Equal(hint, Assert.Single(Service.GetCards([letter]).Cards).Hint);
+        var cards = Service.GetCards(["水"], ["水", "今日"]).Cards;
+
+        Assert.Equal([("水", "air", ReadingKind.Meaning, 4), ("水", "みず", ReadingKind.Word, 0), ("今日", "きょう", ReadingKind.Word, 0)],
+            cards.Select(c => (c.Item, c.Sound, c.ReadingKind, c.Strokes.Count)));
+        Assert.Equal([null, "air", "hari ini"], cards.Select(c => c.Meaning));
+    }
+
+    [Fact]
+    public void Words_and_characters_are_known_separately()
+    {
+        Assert.True(Service.IsKnown("今日", ReviewKind.Word));
+        Assert.False(Service.IsKnown("今日", ReviewKind.Read));
+        Assert.True(Service.IsKnown("水", ReviewKind.Write));
+        Assert.False(Service.IsKnown("あ", ReviewKind.Word));
+    }
+
+    [Theory]
+    [InlineData("じ", "ざ ず ぜ ぞ")]
+    [InlineData("ぢ", "だ づ で ど")]
+    [InlineData("か", null)]
+    public void Letters_that_share_a_sound_are_told_apart_by_their_group(string letter, string? hint)
+    {
+        Assert.Equal(hint, Assert.Single(Service.GetCards([letter], []).Cards).Hint);
     }
 }

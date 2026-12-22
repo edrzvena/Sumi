@@ -1,31 +1,41 @@
+using Sumi.Core.Enums;
+
 namespace Sumi.Core.Dtos;
 
-public sealed record ReadingDto(string Text, string Sound);
+/// <param name="Sound">The answer: Latin letters for kana, the meaning for a kanji, hiragana for a word.</param>
+/// <param name="Meaning">What a word means; null for the other kinds.</param>
+public sealed record ReadingDto(string Text, string Sound, ReadingKind Kind, string? Meaning);
 
 /// <param name="Achievement">What the learner can do after this stage, continuing "Setelah tahap ini kamu bisa ...".</param>
 public sealed record StageDto(int Order, string Title, string Achievement, IReadOnlyList<LessonSummaryDto> Lessons);
 
 public sealed record LessonSummaryDto(
     string Slug,
-    string Title,
     bool IsReviewed,
     IReadOnlyList<ReadingDto> Letters,
     IReadOnlyList<ReadingDto> Quiz);
 
-/// <param name="KnownSounds">Distinct sounds quizzed up to and including this lesson.</param>
+/// <param name="Known">What was quizzed up to and including this lesson, to take wrong choices from.</param>
 /// <param name="NextSlug">The lesson that follows, or null for the last one.</param>
 public sealed record LessonDto(
     string Slug,
-    string Title,
     bool IsReviewed,
     IReadOnlyList<LessonLetterDto> Letters,
     IReadOnlyList<ReadingDto> Quiz,
-    IReadOnlyList<string> KnownSounds,
+    IReadOnlyList<ReadingDto> Known,
     string? NextSlug);
 
+/// <param name="Sound">The meaning when it is a kanji.</param>
 /// <param name="PrintNote">How the printed form differs from handwriting, or null when it does not.</param>
+/// <param name="Words">Words that show how a kanji is read; empty for kana.</param>
 public sealed record LessonLetterDto(
     string Character,
     string Sound,
     IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes,
-    string? PrintNote);
+    string? PrintNote,
+    IReadOnlyList<WordDto> Words);
+
+public sealed record WordDto(string Written, string Reading, string Meaning, IReadOnlyList<FuriganaPartDto> Furigana);
+
+/// <param name="Ruby">The hiragana above the text, or null when the text is already kana.</param>
+public sealed record FuriganaPartDto(string Text, string? Ruby);

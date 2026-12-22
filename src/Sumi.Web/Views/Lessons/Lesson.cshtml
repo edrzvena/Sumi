@@ -1,7 +1,9 @@
 @model LessonDto
 @{
     Layout = "_SumiLayout";
-    ViewData["Title"] = Model.Title;
+    var isKanji = Model.Letters.Any(l => l.Words.Count > 0);
+    var heading = string.Join(" ", Model.Letters.Count > 0 ? Model.Letters.Select(l => l.Character) : Model.Quiz.Select(q => q.Text));
+    ViewData["Title"] = $"Belajar {heading}";
     ViewData["HideHeader"] = true;
 }
 <main class="lesson" id="lesson"
@@ -10,15 +12,22 @@
       data-schedule-url="@Url.Action("Schedule", "ReviewsApi")"
       data-lessons-url="@Url.Action("Index")"
       data-next-url="@(Model.NextSlug is null ? null : Url.Action("Lesson", new { slug = Model.NextSlug }))">
-    <h1 class="sr-only">@Model.Title</h1>
+    <h1 class="sr-only">Belajar <span lang="ja">@heading</span></h1>
     <nav class="lesson-bar" aria-label="Isi pelajaran">
-        <a class="lesson-close" asp-action="Index" aria-label="Kembali ke daftar pelajaran">
+        <a class="lesson-close" asp-action="Index" aria-label="Kembali ke semua huruf">
             <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" /></svg>
         </a>
         <div class="lesson-steps" id="steps">
             @for (var i = 0; i < Model.Letters.Count; i++)
             {
-                <button type="button" data-letter="@i">@Model.Letters[i].Sound</button>
+                @if (isKanji)
+                {
+                    <button type="button" class="kana" lang="ja" data-letter="@i">@Model.Letters[i].Character</button>
+                }
+                else
+                {
+                    <button type="button" data-letter="@i">@Model.Letters[i].Sound</button>
+                }
             }
             <button type="button" data-quiz>Kuis</button>
         </div>
@@ -26,11 +35,35 @@
 
     <section class="writing" id="writing" aria-label="Latihan menulis" hidden>
         <div class="modes" id="modes" role="group" aria-label="Mode latihan">
+            <button type="button" data-mode="meaning" hidden>Arti</button>
             <button type="button" data-mode="trace">Jiplak</button>
             <button type="button" data-mode="guided">Koreksi otomatis</button>
             <button type="button" data-mode="manual">Manual</button>
         </div>
 
+        <div class="meaning" id="meaning" hidden>
+            <div class="meaning-head">
+                <svg class="hand-glyph" viewBox="0 0 109 109" id="meaning-glyph" role="img"></svg>
+                <div>
+                    <h2 id="meaning-title"></h2>
+                    <p id="meaning-count"></p>
+                </div>
+            </div>
+            <h3>Dipakai dalam kata</h3>
+            <ul class="words" id="words"></ul>
+            <button type="button" class="button-primary" id="start-writing">Tulis kanji ini</button>
+        </div>
+        <template id="word-template">
+            <li>
+                <span class="word-text kana" lang="ja"></span>
+                <span class="word-meaning"></span>
+                <button type="button" class="pill icon-pill" hidden>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM144,207.64,84.91,161.69A7.94,7.94,0,0,0,80,160H32V96H80a7.94,7.94,0,0,0,4.91-1.69L144,48.36Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58Z" /></svg>
+                </button>
+            </li>
+        </template>
+
+        <div class="practice" id="practice">
         <div class="prompt">
             <div>
                 <p class="prompt-instruction" id="prompt-instruction"></p>
@@ -108,14 +141,15 @@
                 <button type="button" class="tool-primary" id="primary" hidden></button>
             </div>
         </div>
+        </div>
     </section>
 
-    <section class="quiz" id="quiz" aria-label="Kuis membaca" hidden></section>
+    <section class="quiz" id="quiz" aria-label="Kuis" hidden></section>
 
     <noscript><p class="prose">Papan tulis membutuhkan JavaScript. Nyalakan dulu di browsermu.</p></noscript>
     @if (!Model.IsReviewed)
     {
-        <p class="draft-note">Cara baca di pelajaran ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+        <p class="draft-note">@(isKanji ? "Arti kanji dan kata" : "Cara baca") di pelajaran ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
     }
 </main>
 <script type="application/json" id="lesson-data">@Json.Serialize(Model)</script>

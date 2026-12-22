@@ -7,13 +7,13 @@ using Sumi.Core.Mappers;
 
 namespace Sumi.Core.Services;
 
-public sealed class LessonService(ILessonRepository lessons, ICharacterRepository characters) : ILessonService
+public sealed class LessonService(ILessonRepository lessons, ICharacterRepository characters, IKanjiRepository kanji) : ILessonService
 {
     public IReadOnlyList<StageDto> GetStages()
     {
         var byStage = lessons.GetAll().ToLookup(
             l => l.Stage,
-            l => new LessonSummaryDto(l.Slug, l.Title, IsReviewed(l), ToDtos(l.Letters), ToDtos(l.Quiz)));
+            l => new LessonSummaryDto(l.Slug, IsReviewed(l), ToDtos(l.Letters), ToDtos(l.Quiz)));
         return lessons.GetStages()
             .Select(s => new StageDto(s.Order, s.Title, s.Achievement, byStage[s.Order].ToList()))
             .ToList();
@@ -27,13 +27,13 @@ public sealed class LessonService(ILessonRepository lessons, ICharacterRepositor
             return null;
 
         var lesson = all[upToThis.Count];
+        var kinds = lesson.Quiz.Select(q => q.Kind).ToHashSet();
         return new LessonDto(
             lesson.Slug,
-            lesson.Title,
             IsReviewed(lesson),
             lesson.Letters.Select(ToLetter).ToList(),
             ToDtos(lesson.Quiz),
-            upToThis.Append(lesson).SelectMany(l => l.Quiz).Select(q => q.Sound).Distinct().ToList(),
+            ToDtos(upToThis.Append(lesson).SelectMany(l => l.Quiz).Where(q => kinds.Contains(q.Kind)).Distinct()),
             all.ElementAtOrDefault(upToThis.Count + 1)?.Slug);
     }
 
@@ -45,11 +45,18 @@ public sealed class LessonService(ILessonRepository lessons, ICharacterRepositor
             character.Char,
             letter.Sound,
             character.Strokes.Select(s => s.ToDtos()).ToList(),
-            character.PrintDiffers ? character.PrintNote : null);
+            character.PrintDiffers ? character.PrintNote : null,
+            kanji.Find(letter.Text)?.Words.Select(ToDto).ToList() ?? []);
     }
 
     private static bool IsReviewed(Lesson lesson) => lesson.Status == ContentStatus.Reviewed;
 
-    private static IReadOnlyList<ReadingDto> ToDtos(IReadOnlyList<Reading> readings) =>
-        readings.Select(r => new ReadingDto(r.Text, r.Sound)).ToList();
+    private static WordDto ToDto(Word word) => new(
+        word.Written,
+        word.Reading,
+        word.Meaning,
+        word.Furigana.Select(f => new FuriganaPartDto(f.Text, f.Ruby)).ToList());
+
+    private static IReadOnlyList<ReadingDto> ToDtos(IEnumerable<Reading> readings) =>
+        readings.Select(r => r.ToDto()).ToList();
 }

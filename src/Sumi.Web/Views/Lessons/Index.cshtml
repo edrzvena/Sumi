@@ -1,71 +1,80 @@
 @model IReadOnlyList<StageDto>
 @{
     Layout = "_SumiLayout";
-    ViewData["Title"] = "Pelajaran";
-    var first = Model[0].Lessons[0];
+    ViewData["Title"] = "Belajar huruf";
 }
 <main class="lessons">
-    <h1>Pelajaran</h1>
+    <h1 class="sr-only">Belajar huruf</h1>
+    <div class="modes scripts" role="tablist" aria-label="Jenis tulisan">
+        @foreach (var stage in Model)
+        {
+            var id = stage.Title.ToLowerInvariant();
+            <button type="button" role="tab" id="@id-tab" aria-controls="@id" aria-selected="@(stage == Model[0] ? "true" : "false")">@stage.Title</button>
+        }
+    </div>
     <a class="review-link" id="review-link" asp-controller="Review" asp-action="Index" hidden>
         <span class="lesson-title">Ulangan hari ini</span>
         <span class="review-due" id="review-due"></span>
     </a>
-    <a class="button-primary" id="continue" asp-action="Lesson" asp-route-slug="@first.Slug">Mulai dari @first.Title.ToLowerInvariant()</a>
-
-    <section class="stage" aria-labelledby="stage-0-title">
-        <h2 id="stage-0-title">Kenalan dulu</h2>
-        <ol class="lesson-list">
-            <li>
-                <a class="lesson-row" asp-controller="Guides" asp-action="Intro" data-guide="intro">
-                    <span>
-                        <span class="lesson-title">Tulisan dan bunyi bahasa Jepang</span>
-                        <span class="lesson-state">Bacaan singkat</span>
-                    </span>
-                </a>
-            </li>
-        </ol>
-    </section>
     @foreach (var stage in Model)
     {
-        <section class="stage" id="stage-@stage.Order" aria-labelledby="stage-@stage.Order-title" data-title="@stage.Title">
-            <h2 id="stage-@stage.Order-title">@stage.Title</h2>
+        var id = stage.Title.ToLowerInvariant();
+        var isKanji = stage.Lessons.Any(l => l.Quiz.Any(q => q.Kind == ReadingKind.Meaning));
+        var combined = isKanji ? [] : stage.Lessons.Where(l => l.Quiz.Any(q => q.Text.Length > 1)).ToList();
+        <section id="@id" role="tabpanel" aria-labelledby="@id-tab" hidden="@(stage != Model[0])">
             <div class="track" aria-hidden="true"><div class="track-fill"></div></div>
-            <p class="lessons-count"><span class="written-count">0</span> dari @stage.Lessons.Sum(l => l.Letters.Count) huruf sudah bisa kamu tulis utuh.</p>
-            <p class="stage-goal">Setelah tahap ini kamu bisa @stage.Achievement.</p>
-            <ol class="lesson-list">
+            <p class="lessons-count"></p>
+            <a class="button-primary" data-continue asp-action="Lesson" asp-route-slug="@stage.Lessons[0].Slug">Mulai belajar</a>
+            <div class="chart" data-columns="@(isKanji ? 4 : 5)">
                 @foreach (var lesson in stage.Lessons)
                 {
-                    var preview = lesson.Letters.Count > 0 ? lesson.Letters : lesson.Quiz.Take(4);
-                    <li>
-                        <a class="lesson-row" asp-action="Lesson" asp-route-slug="@lesson.Slug"
-                           data-slug="@lesson.Slug" data-title="@lesson.Title"
-                           data-letters="@string.Concat(lesson.Letters.Select(l => l.Text))">
-                            <span>
-                                <span class="lesson-title">@lesson.Title</span>
-                                <span class="lesson-state">@(lesson.Letters.Count > 0 ? $"{lesson.Letters.Count} huruf dan kuis" : "Kuis membaca")</span>
-                            </span>
-                            <span class="kana" lang="ja">@string.Join(" ", preview.Select(l => l.Text))</span>
+                    @for (var i = 0; i < lesson.Letters.Count; i++)
+                    {
+                        var letter = lesson.Letters[i];
+                        // Rows of three keep the vowel columns: ya, yu, yo sit below a, u, o.
+                        var column = lesson.Letters.Count == 3 ? i * 2 + 1 : i + 1;
+                        <a class="tile" asp-action="Lesson" asp-route-slug="@lesson.Slug" asp-fragment="@letter.Text"
+                           data-letter="@letter.Text" style="@(isKanji ? null : $"grid-column: {column}")">
+                            <span class="kana" lang="ja">@letter.Text</span>
+                            <span>@(isKanji ? letter.Sound.Split(',')[0] : letter.Sound)</span>
                         </a>
-                    </li>
+                    }
                 }
-                @if (stage.Order == 1)
-                {
-                    <li>
-                        <a class="lesson-row" asp-controller="Guides" asp-action="Typing" data-guide="typing">
-                            <span>
-                                <span class="lesson-title">Mengetik huruf Jepang</span>
-                                <span class="lesson-state">Di HP dan laptopmu sendiri</span>
-                            </span>
-                        </a>
-                    </li>
-                }
-            </ol>
+            </div>
+            @if (combined.Count > 0)
+            {
+                <h2>Bunyi gabungan</h2>
+                <div class="chart" data-columns="3">
+                    @foreach (var lesson in combined)
+                    {
+                        @foreach (var reading in lesson.Quiz)
+                        {
+                            <a class="tile" asp-action="Lesson" asp-route-slug="@lesson.Slug" data-quiz="@lesson.Slug">
+                                <span class="kana" lang="ja">@reading.Text</span>
+                                <span>@reading.Sound</span>
+                            </a>
+                        }
+                    }
+                </div>
+            }
+            <script type="application/json" class="lesson-order">@Json.Serialize(stage.Lessons.Select(l => new
+            {
+                l.Slug,
+                Url = Url.Action("Lesson", new { slug = l.Slug }),
+                Letters = l.Letters.Select(r => r.Text),
+                Quiz = l.Quiz.Select(q => q.Text),
+            }))</script>
         </section>
     }
+    <h2>Bacaan singkat</h2>
+    <ul class="guides">
+        <li><a asp-controller="Guides" asp-action="Intro" data-guide="intro">Tulisan dan bunyi bahasa Jepang</a></li>
+        <li><a asp-controller="Guides" asp-action="Typing" data-guide="typing">Mengetik huruf Jepang</a></li>
+    </ul>
     <p class="lessons-note">Progresmu disimpan di perangkat ini. Goresan latihanmu kami simpan tanpa nama untuk memperbaiki penilaiannya.</p>
     @if (Model.Any(s => s.Lessons.Any(l => !l.IsReviewed)))
     {
-        <p class="lessons-note">Cara baca di pelajaran ini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
+        <p class="lessons-note">Cara baca dan arti di sini belum diperiksa oleh orang yang fasih bahasa Jepang.</p>
     }
 </main>
 

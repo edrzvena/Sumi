@@ -7,10 +7,12 @@ namespace Sumi.Infrastructure.Data.Seed;
 public static class SeedData
 {
     public static IReadOnlyList<Character> Characters() =>
-        [.. Load("hiragana.json", CharacterSeedFile.Read), .. Load("katakana.json", CharacterSeedFile.Read)];
+        [.. Load("hiragana.json", CharacterSeedFile.Read), .. Load("katakana.json", CharacterSeedFile.Read), .. Load("kanji-strokes.json", CharacterSeedFile.Read)];
 
     public static IReadOnlyList<Lesson> Lessons() =>
-        [.. Load("hiragana-lessons.json", LessonSeedFile.Read), .. Load("katakana-lessons.json", LessonSeedFile.Read)];
+        [.. Load("hiragana-lessons.json", LessonSeedFile.Read), .. Load("katakana-lessons.json", LessonSeedFile.Read), .. Load("kanji.json", KanjiSeedFile.ReadLessons)];
+
+    public static IReadOnlyList<Kanji> Kanji() => Load("kanji.json", KanjiSeedFile.ReadKanji);
 
     public static IReadOnlyList<Stage> Stages() =>
         Load("stages.json", stream => JsonSerializer.Deserialize<List<Stage>>(stream, JsonSerializerOptions.Web)!);

@@ -5,6 +5,9 @@ switch (args)
     case ["seed", var kanjiDir, var seedDir]:
         return await SeedCommand.RunAsync(kanjiDir, seedDir);
 
+    case ["kanji", var kanjiDir, var datasetsDir, var seedDir]:
+        return await KanjiCommand.RunAsync(kanjiDir, datasetsDir, seedDir);
+
     case ["evaluate"]:
         return await EvaluateCommand.RunAsync();
 
@@ -16,7 +19,11 @@ switch (args)
             Usage, from the solution folder:
 
               dotnet run --project tools/Sumi.DataPipeline -- seed <kanjivg>/kanji src/Sumi.Infrastructure/Data/Seed
-                  Rebuild the stroke data from KanjiVG.
+                  Rebuild the kana stroke data from KanjiVG.
+
+              dotnet run --project tools/Sumi.DataPipeline -- kanji <kanjivg>/kanji <datasets> src/Sumi.Infrastructure/Data/Seed
+                  Rebuild the kanji lessons. <datasets> holds the unpacked jmdict-eng-common-*.json,
+                  kanjidic2-en-*.json and JmdictFurigana.json.
 
               dotnet run --project tools/Sumi.DataPipeline -- evaluate
                   Measure the grading thresholds in appsettings.json against the collected samples.

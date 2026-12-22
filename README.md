@@ -79,3 +79,5 @@ The tests do not need the database.
 ## Third-party data
 
 Stroke data comes from [KanjiVG](https://kanjivg.tagaini.net), copyright (C) 2009/2010/2011 Ulrich Apel, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Data derived from it is under the same licence.
+
+The beginner kanji, their example words and readings come from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) and used in conformance with its [licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0), through [jmdict-simplified](https://github.com/scriptin/jmdict-simplified). Furigana comes from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana). The Indonesian meanings are our own drafts, under the same licence.

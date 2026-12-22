@@ -16,7 +16,7 @@ const REJECTED_VISIBLE_MS = 1400;
 const REQUEST_TIMEOUT_MS = 10000;
 const STRICTNESS_KEY = 'sumi.strictness';
 
-const NEXT_MODE = { trace: 'guided', guided: 'manual' };
+const NEXT_MODE = { meaning: 'trace', trace: 'guided', guided: 'manual' };
 const INSTRUCTIONS = {
   trace: 'Tebalkan huruf samar ini',
   guided: 'Sekarang tanpa panduan',
@@ -56,9 +56,10 @@ const quizView = new QuizView(byId('quiz'), {
   speak,
   onPassed: (missed) => {
     progress.markQuizPassed(lesson.slug);
-    const texts = lesson.quiz.map(({ text }) => text);
-    startReviewing('read', texts, missed.map(({ text }) => text));
-    if (canHear) startReviewing('listen', texts);
+    const textsOf = (readings, ...kinds) => readings.filter(({ kind }) => kinds.includes(kind)).map(({ text }) => text);
+    startReviewing('read', textsOf(lesson.quiz, 'sound', 'meaning'), textsOf(missed, 'sound', 'meaning'));
+    startReviewing('word', textsOf(lesson.quiz, 'word'), textsOf(missed, 'word'));
+    if (canHear) startReviewing('listen', textsOf(lesson.quiz, 'sound'));
     renderSteps('quiz');
   },
   summaryAction: () => {
@@ -66,13 +67,13 @@ const quizView = new QuizView(byId('quiz'), {
     if (left >= 0) {
       return {
         note: 'Masih ada huruf yang belum kamu tulis utuh di mode Manual.',
-        label: `Tulis huruf ${lesson.letters[left].sound}`,
+        label: `Tulis ${nameOf(lesson.letters[left])}`,
         onClick: () => openLetter(left),
       };
     }
     return root.dataset.nextUrl
-      ? { label: 'Pelajaran berikutnya', href: root.dataset.nextUrl }
-      : { label: 'Lihat daftar pelajaran', href: root.dataset.lessonsUrl };
+      ? { label: 'Lanjut ke huruf berikutnya', href: root.dataset.nextUrl }
+      : { label: 'Lihat semua huruf', href: root.dataset.lessonsUrl };
   },
 });
 
@@ -88,17 +89,29 @@ function openLetter(index) {
   byId('writing').hidden = false;
   renderSteps('letter');
   renderPrintNote();
-  openMode('trace');
+  if (isKanji(letter()) && isNew()) openMode('meaning');
+  else startWriting();
+}
 
-  const isNew = !progress.isWritten(letter().character);
+/** Starts with tracing; a new letter is shown first. */
+function startWriting() {
+  openMode('trace');
   const prefersStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (isNew && !prefersStill) playExample(letter().strokes);
+  if (isNew() && !prefersStill) playExample(letter().strokes);
 }
 
 function openMode(next) {
   mode = next;
   stopExample();
   board.abandonStroke();
+  byId('practice').hidden = mode === 'meaning';
+  byId('meaning').hidden = mode !== 'meaning';
+  if (mode === 'meaning') {
+    session = null;
+    renderModes();
+    renderMeaning();
+    return;
+  }
   session = mode === 'manual' ? manualSession(letter()) : new PracticeSession({ check: checkStroke, onChange: render });
   render();
 }
@@ -120,6 +133,19 @@ function openNextStep() {
 
 function letter() {
   return lesson.letters[letterIndex];
+}
+
+function isNew() {
+  return !progress.isWritten(letter().character);
+}
+
+/** Kanji are taught through words, kana through their sound. */
+function isKanji({ words }) {
+  return words.length > 0;
+}
+
+function nameOf(which) {
+  return isKanji(which) ? `kanji ${which.character}` : `huruf ${which.sound}`;
 }
 
 function manualSession({ character }) {
@@ -213,12 +239,13 @@ function render() {
   clearTimeout(rejectedTimer);
   if (session.rejected) rejectedTimer = setTimeout(() => session.clearRejected?.(), REJECTED_VISIBLE_MS);
 
-  for (const button of byId('modes').children) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+  renderModes();
 
   const { sound, strokes } = letter();
   byId('prompt-instruction').textContent = INSTRUCTIONS[mode];
   byId('prompt-sound').textContent = sound;
-  byId('listen').hidden = isSilent || !canHear || !hasOwnSound(letter().character);
+  byId('prompt-sound').classList.toggle('is-long', isKanji(letter()));
+  byId('listen').hidden = isSilent || !canHear || isKanji(letter()) || !hasOwnSound(letter().character);
   byId('prompt-count').textContent = `${strokes.length} goresan`;
 
   // Tracing is always graded loosely.
@@ -227,6 +254,38 @@ function render() {
   renderProgress(strokes.length);
   renderFeedback();
   renderTools();
+}
+
+function renderModes() {
+  byId('modes').querySelector('[data-mode="meaning"]').hidden = !isKanji(letter());
+  for (const button of byId('modes').children) button.setAttribute('aria-pressed', button.dataset.mode === mode);
+}
+
+function renderMeaning() {
+  const { character, sound, strokes, words } = letter();
+  byId('meaning-title').textContent = sound;
+  byId('meaning-count').textContent = `${strokes.length} goresan`;
+  byId('meaning-glyph').setAttribute('aria-label', `Kanji ${character} dengan nomor goresan`);
+  showReference(byId('meaning-glyph'), strokes, { numbered: true });
+  byId('words').replaceChildren(...words.map(wordRow));
+}
+
+function wordRow({ reading, meaning, furigana }) {
+  const row = byId('word-template').content.cloneNode(true);
+  row.querySelector('.word-text').append(...furigana.map(({ text, ruby }) => {
+    if (!ruby) return text;
+    const node = document.createElement('ruby');
+    const above = document.createElement('rt');
+    above.textContent = ruby;
+    node.append(text, above);
+    return node;
+  }));
+  row.querySelector('.word-meaning').textContent = meaning;
+  const listen = row.querySelector('button');
+  listen.hidden = isSilent || !canHear;
+  listen.setAttribute('aria-label', `Dengar ${reading}`);
+  listen.addEventListener('click', () => speak(reading));
+  return row;
 }
 
 function renderBoard() {
@@ -329,13 +388,17 @@ function strokeFeedback() {
   }
 }
 
+function capitalize(text) {
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 function manualFeedback() {
   const { outcome, visible, wrong } = session;
   if (session.isGrading) return { badge: '…', headline: 'Sedang dinilai.' };
 
   switch (outcome?.kind) {
     case 'complete':
-      return { badge: '✓', headline: `Huruf ${letter().sound} lulus.`, detail: 'Semua goresannya benar.' };
+      return { badge: '✓', headline: `${capitalize(nameOf(letter()))} lulus.`, detail: 'Semua goresannya benar.' };
     case 'wrong':
       return {
         tone: 'wrong',
@@ -375,7 +438,7 @@ function renderTools() {
 function primaryAction() {
   if (session.isComplete) {
     const nextLetter = lesson.letters[letterIndex + 1];
-    const label = mode !== 'manual' ? 'Lanjut' : nextLetter ? `Lanjut ke huruf ${nextLetter.sound}` : 'Lanjut ke kuis';
+    const label = mode !== 'manual' ? 'Lanjut' : nextLetter ? `Lanjut ke ${nameOf(nextLetter)}` : 'Lanjut ke kuis';
     return { label, run: openNextStep };
   }
   if (mode !== 'manual') return null;
@@ -414,6 +477,7 @@ byId('steps').addEventListener('click', ({ target }) => {
 byId('modes').addEventListener('click', ({ target }) => {
   if (target.dataset.mode) openMode(target.dataset.mode);
 });
+byId('start-writing').addEventListener('click', startWriting);
 byId('listen').addEventListener('click', () => speak(letter().character));
 byId('example').addEventListener('click', () => playExample(letter().strokes));
 byId('replay').addEventListener('click', () => {
@@ -441,10 +505,14 @@ strictness.addEventListener('change', () => {
 speech.ready().then((isReady) => {
   canHear = isReady;
   if (session) render();
+  else if (mode === 'meaning') renderMeaning();
 });
 trackStudyTime(storage);
 
+const place = decodeURIComponent(location.hash.slice(1));
+const chosen = lesson.letters.findIndex(({ character }) => character === place);
 const firstUnwritten = lesson.letters.findIndex(({ character }) => !progress.isWritten(character));
-if (firstUnwritten >= 0) openLetter(firstUnwritten);
+if (chosen >= 0) openLetter(chosen);
+else if (firstUnwritten >= 0) openLetter(firstUnwritten);
 else if (lesson.letters.length === 0 || !progress.isQuizPassed(lesson.slug)) openQuiz();
 else openLetter(0);

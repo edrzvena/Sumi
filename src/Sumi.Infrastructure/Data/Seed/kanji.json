@@ -1,0 +1,665 @@
+{
+  "source": "JMdict (EDRDG) and JmdictFurigana, CC BY-SA 4.0; Indonesian meanings are our own drafts",
+  "stage": 4,
+  "status": "draft",
+  "lessons": [
+    [
+      {
+        "char": "一",
+        "meaning": "satu",
+        "words": [{"id":"1160790","written":"一","reading":"いち","meaning":"satu","furigana":[{"text":"一","ruby":"いち"}]},{"id":"1160820","written":"一つ","reading":"ひとつ","meaning":"satu buah","furigana":[{"text":"一","ruby":"ひと"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "二",
+        "meaning": "dua",
+        "words": [{"id":"1461140","written":"二","reading":"に","meaning":"dua","furigana":[{"text":"二","ruby":"に"}]},{"id":"1461160","written":"二つ","reading":"ふたつ","meaning":"dua buah","furigana":[{"text":"二","ruby":"ふた"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "三",
+        "meaning": "tiga",
+        "words": [{"id":"1579350","written":"三","reading":"さん","meaning":"tiga","furigana":[{"text":"三","ruby":"さん"}]},{"id":"1299740","written":"三つ","reading":"みっつ","meaning":"tiga buah","furigana":[{"text":"三","ruby":"みっ"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "四",
+        "meaning": "empat",
+        "words": [{"id":"1579470","written":"四","reading":"よん","meaning":"empat","furigana":[{"text":"四","ruby":"よん"}]},{"id":"1307040","written":"四つ","reading":"よっつ","meaning":"empat buah","furigana":[{"text":"四","ruby":"よっ"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "五",
+        "meaning": "lima",
+        "words": [{"id":"1268060","written":"五","reading":"ご","meaning":"lima","furigana":[{"text":"五","ruby":"ご"}]},{"id":"1268070","written":"五つ","reading":"いつつ","meaning":"lima buah","furigana":[{"text":"五","ruby":"いつ"},{"text":"つ"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "六",
+        "meaning": "enam",
+        "words": [{"id":"1585310","written":"六","reading":"ろく","meaning":"enam","furigana":[{"text":"六","ruby":"ろく"}]},{"id":"1585315","written":"六つ","reading":"むっつ","meaning":"enam buah","furigana":[{"text":"六","ruby":"むっ"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "七",
+        "meaning": "tujuh",
+        "words": [{"id":"1319210","written":"七","reading":"なな","meaning":"tujuh","furigana":[{"text":"七","ruby":"なな"}]},{"id":"1319220","written":"七つ","reading":"ななつ","meaning":"tujuh buah","furigana":[{"text":"七","ruby":"なな"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "八",
+        "meaning": "delapan",
+        "words": [{"id":"1583090","written":"八","reading":"はち","meaning":"delapan","furigana":[{"text":"八","ruby":"はち"}]},{"id":"1583095","written":"八つ","reading":"やっつ","meaning":"delapan buah","furigana":[{"text":"八","ruby":"やっ"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "九",
+        "meaning": "sembilan",
+        "words": [{"id":"1578150","written":"九","reading":"きゅう","meaning":"sembilan","furigana":[{"text":"九","ruby":"きゅう"}]},{"id":"1243600","written":"九つ","reading":"ここのつ","meaning":"sembilan buah","furigana":[{"text":"九","ruby":"ここの"},{"text":"つ"}]}
+        ]
+      },
+      {
+        "char": "十",
+        "meaning": "sepuluh",
+        "words": [{"id":"1579840","written":"十","reading":"じゅう","meaning":"sepuluh","furigana":[{"text":"十","ruby":"じゅう"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "日",
+        "meaning": "hari, matahari",
+        "words": [{"id":"1463770","written":"日","reading":"ひ","meaning":"hari, matahari","furigana":[{"text":"日","ruby":"ひ"}]},{"id":"1464900","written":"日曜日","reading":"にちようび","meaning":"hari Minggu","furigana":[{"text":"日","ruby":"にち"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      },
+      {
+        "char": "月",
+        "meaning": "bulan",
+        "words": [{"id":"1255430","written":"月","reading":"つき","meaning":"bulan di langit","furigana":[{"text":"月","ruby":"つき"}]},{"id":"1255890","written":"月曜日","reading":"げつようび","meaning":"hari Senin","furigana":[{"text":"月","ruby":"げつ"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]},{"id":"1162120","written":"一月","reading":"いちがつ","meaning":"Januari","furigana":[{"text":"一","ruby":"いち"},{"text":"月","ruby":"がつ"}]}
+        ]
+      },
+      {
+        "char": "火",
+        "meaning": "api",
+        "words": [{"id":"1193610","written":"火","reading":"ひ","meaning":"api","furigana":[{"text":"火","ruby":"ひ"}]},{"id":"1194290","written":"火曜日","reading":"かようび","meaning":"hari Selasa","furigana":[{"text":"火","ruby":"か"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      },
+      {
+        "char": "水",
+        "meaning": "air",
+        "words": [{"id":"1371260","written":"水","reading":"みず","meaning":"air","furigana":[{"text":"水","ruby":"みず"}]},{"id":"1372190","written":"水曜日","reading":"すいようび","meaning":"hari Rabu","furigana":[{"text":"水","ruby":"すい"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      },
+      {
+        "char": "木",
+        "meaning": "pohon, kayu",
+        "words": [{"id":"1534520","written":"木","reading":"き","meaning":"pohon, kayu","furigana":[{"text":"木","ruby":"き"}]},{"id":"1534890","written":"木曜日","reading":"もくようび","meaning":"hari Kamis","furigana":[{"text":"木","ruby":"もく"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "金",
+        "meaning": "emas, uang",
+        "words": [{"id":"1001820","written":"お金","reading":"おかね","meaning":"uang","furigana":[{"text":"お"},{"text":"金","ruby":"かね"}]},{"id":"1243320","written":"金曜日","reading":"きんようび","meaning":"hari Jumat","furigana":[{"text":"金","ruby":"きん"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      },
+      {
+        "char": "土",
+        "meaning": "tanah",
+        "words": [{"id":"1445270","written":"土","reading":"つち","meaning":"tanah","furigana":[{"text":"土","ruby":"つち"}]},{"id":"1445590","written":"土曜日","reading":"どようび","meaning":"hari Sabtu","furigana":[{"text":"土","ruby":"ど"},{"text":"曜","ruby":"よう"},{"text":"日","ruby":"び"}]}
+        ]
+      },
+      {
+        "char": "山",
+        "meaning": "gunung",
+        "words": [{"id":"1302680","written":"山","reading":"やま","meaning":"gunung","furigana":[{"text":"山","ruby":"やま"}]},{"id":"1193910","written":"火山","reading":"かざん","meaning":"gunung berapi","furigana":[{"text":"火","ruby":"か"},{"text":"山","ruby":"ざん"}]}
+        ]
+      },
+      {
+        "char": "川",
+        "meaning": "sungai",
+        "words": [{"id":"1390020","written":"川","reading":"かわ","meaning":"sungai","furigana":[{"text":"川","ruby":"かわ"}]}
+        ]
+      },
+      {
+        "char": "本",
+        "meaning": "buku, asal",
+        "words": [{"id":"1522150","written":"本","reading":"ほん","meaning":"buku","furigana":[{"text":"本","ruby":"ほん"}]},{"id":"1582710","written":"日本","reading":"にほん","meaning":"Jepang","furigana":[{"text":"日本","ruby":"にほん"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "人",
+        "meaning": "orang",
+        "words": [{"id":"1580640","written":"人","reading":"ひと","meaning":"orang","furigana":[{"text":"人","ruby":"ひと"}]},{"id":"1576150","written":"一人","reading":"ひとり","meaning":"satu orang, sendirian","furigana":[{"text":"一人","ruby":"ひとり"}]},{"id":"1464700","written":"日本人","reading":"にほんじん","meaning":"orang Jepang","furigana":[{"text":"日本","ruby":"にほん"},{"text":"人","ruby":"じん"}]}
+        ]
+      },
+      {
+        "char": "口",
+        "meaning": "mulut",
+        "words": [{"id":"1275640","written":"口","reading":"くち","meaning":"mulut","furigana":[{"text":"口","ruby":"くち"}]}
+        ]
+      },
+      {
+        "char": "目",
+        "meaning": "mata",
+        "words": [{"id":"1604890","written":"目","reading":"め","meaning":"mata","furigana":[{"text":"目","ruby":"め"}]}
+        ]
+      },
+      {
+        "char": "耳",
+        "meaning": "telinga",
+        "words": [{"id":"1317170","written":"耳","reading":"みみ","meaning":"telinga","furigana":[{"text":"耳","ruby":"みみ"}]}
+        ]
+      },
+      {
+        "char": "手",
+        "meaning": "tangan",
+        "words": [{"id":"1327190","written":"手","reading":"て","meaning":"tangan","furigana":[{"text":"手","ruby":"て"}]},{"id":"1327720","written":"手紙","reading":"てがみ","meaning":"surat","furigana":[{"text":"手","ruby":"て"},{"text":"紙","ruby":"がみ"}]}
+        ]
+      },
+      {
+        "char": "足",
+        "meaning": "kaki",
+        "words": [{"id":"1404630","written":"足","reading":"あし","meaning":"kaki","furigana":[{"text":"足","ruby":"あし"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "男",
+        "meaning": "laki-laki",
+        "words": [{"id":"1419990","written":"男","reading":"おとこ","meaning":"laki-laki","furigana":[{"text":"男","ruby":"おとこ"}]},{"id":"1420010","written":"男の子","reading":"おとこのこ","meaning":"anak laki-laki","furigana":[{"text":"男","ruby":"おとこ"},{"text":"の"},{"text":"子","ruby":"こ"}]}
+        ]
+      },
+      {
+        "char": "女",
+        "meaning": "perempuan",
+        "words": [{"id":"1344930","written":"女","reading":"おんな","meaning":"perempuan","furigana":[{"text":"女","ruby":"おんな"}]},{"id":"1344970","written":"女の子","reading":"おんなのこ","meaning":"anak perempuan","furigana":[{"text":"女","ruby":"おんな"},{"text":"の"},{"text":"子","ruby":"こ"}]}
+        ]
+      },
+      {
+        "char": "子",
+        "meaning": "anak",
+        "words": [{"id":"1307850","written":"子供","reading":"こども","meaning":"anak","furigana":[{"text":"子","ruby":"こ"},{"text":"供","ruby":"ども"}]}
+        ]
+      },
+      {
+        "char": "父",
+        "meaning": "ayah",
+        "words": [{"id":"1497610","written":"父","reading":"ちち","meaning":"ayah sendiri","furigana":[{"text":"父","ruby":"ちち"}]},{"id":"1002590","written":"お父さん","reading":"おとうさん","meaning":"ayah","furigana":[{"text":"お"},{"text":"父","ruby":"とう"},{"text":"さん"}]}
+        ]
+      },
+      {
+        "char": "母",
+        "meaning": "ibu",
+        "words": [{"id":"1514990","written":"母","reading":"はは","meaning":"ibu sendiri","furigana":[{"text":"母","ruby":"はは"}]},{"id":"1002650","written":"お母さん","reading":"おかあさん","meaning":"ibu","furigana":[{"text":"お"},{"text":"母","ruby":"かあ"},{"text":"さん"}]}
+        ]
+      },
+      {
+        "char": "友",
+        "meaning": "teman",
+        "words": [{"id":"1540170","written":"友達","reading":"ともだち","meaning":"teman","furigana":[{"text":"友","ruby":"とも"},{"text":"達","ruby":"だち"}]},{"id":"1540150","written":"友人","reading":"ゆうじん","meaning":"teman, dalam bahasa resmi","furigana":[{"text":"友","ruby":"ゆう"},{"text":"人","ruby":"じん"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "上",
+        "meaning": "atas",
+        "words": [{"id":"1352130","written":"上","reading":"うえ","meaning":"atas","furigana":[{"text":"上","ruby":"うえ"}]},{"id":"1352290","written":"上がる","reading":"あがる","meaning":"naik","furigana":[{"text":"上","ruby":"あ"},{"text":"がる"}]}
+        ]
+      },
+      {
+        "char": "下",
+        "meaning": "bawah",
+        "words": [{"id":"1184140","written":"下","reading":"した","meaning":"bawah","furigana":[{"text":"下","ruby":"した"}]},{"id":"1420900","written":"地下鉄","reading":"ちかてつ","meaning":"kereta bawah tanah","furigana":[{"text":"地","ruby":"ち"},{"text":"下","ruby":"か"},{"text":"鉄","ruby":"てつ"}]}
+        ]
+      },
+      {
+        "char": "中",
+        "meaning": "dalam, tengah",
+        "words": [{"id":"1423310","written":"中","reading":"なか","meaning":"dalam","furigana":[{"text":"中","ruby":"なか"}]},{"id":"1424270","written":"中国","reading":"ちゅうごく","meaning":"Tiongkok","furigana":[{"text":"中","ruby":"ちゅう"},{"text":"国","ruby":"ごく"}]}
+        ]
+      },
+      {
+        "char": "右",
+        "meaning": "kanan",
+        "words": [{"id":"1171010","written":"右","reading":"みぎ","meaning":"kanan","furigana":[{"text":"右","ruby":"みぎ"}]}
+        ]
+      },
+      {
+        "char": "左",
+        "meaning": "kiri",
+        "words": [{"id":"1290800","written":"左","reading":"ひだり","meaning":"kiri","furigana":[{"text":"左","ruby":"ひだり"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "大",
+        "meaning": "besar",
+        "words": [{"id":"1588880","written":"大きい","reading":"おおきい","meaning":"besar","furigana":[{"text":"大","ruby":"おお"},{"text":"きい"}]},{"id":"1414170","written":"大人","reading":"おとな","meaning":"orang dewasa","furigana":[{"text":"大人","ruby":"おとな"}]}
+        ]
+      },
+      {
+        "char": "小",
+        "meaning": "kecil",
+        "words": [{"id":"1347750","written":"小さい","reading":"ちいさい","meaning":"kecil","furigana":[{"text":"小","ruby":"ちい"},{"text":"さい"}]}
+        ]
+      },
+      {
+        "char": "高",
+        "meaning": "tinggi, mahal",
+        "words": [{"id":"1283190","written":"高い","reading":"たかい","meaning":"tinggi, mahal","furigana":[{"text":"高","ruby":"たか"},{"text":"い"}]}
+        ]
+      },
+      {
+        "char": "安",
+        "meaning": "murah, tenang",
+        "words": [{"id":"1153670","written":"安い","reading":"やすい","meaning":"murah","furigana":[{"text":"安","ruby":"やす"},{"text":"い"}]},{"id":"1153890","written":"安心","reading":"あんしん","meaning":"rasa tenang","furigana":[{"text":"安","ruby":"あん"},{"text":"心","ruby":"しん"}]}
+        ]
+      },
+      {
+        "char": "長",
+        "meaning": "panjang",
+        "words": [{"id":"1429750","written":"長い","reading":"ながい","meaning":"panjang","furigana":[{"text":"長","ruby":"なが"},{"text":"い"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "学",
+        "meaning": "belajar",
+        "words": [{"id":"1206900","written":"学生","reading":"がくせい","meaning":"mahasiswa, pelajar","furigana":[{"text":"学","ruby":"がく"},{"text":"生","ruby":"せい"}]},{"id":"1413240","written":"大学","reading":"だいがく","meaning":"universitas","furigana":[{"text":"大","ruby":"だい"},{"text":"学","ruby":"がく"}]}
+        ]
+      },
+      {
+        "char": "校",
+        "meaning": "sekolah",
+        "words": [{"id":"1206730","written":"学校","reading":"がっこう","meaning":"sekolah","furigana":[{"text":"学","ruby":"がっ"},{"text":"校","ruby":"こう"}]},{"id":"1283500","written":"高校","reading":"こうこう","meaning":"SMA","furigana":[{"text":"高","ruby":"こう"},{"text":"校","ruby":"こう"}]}
+        ]
+      },
+      {
+        "char": "先",
+        "meaning": "lebih dulu",
+        "words": [{"id":"1387210","written":"先","reading":"さき","meaning":"lebih dulu, di depan","furigana":[{"text":"先","ruby":"さき"}]},{"id":"1387990","written":"先生","reading":"せんせい","meaning":"guru","furigana":[{"text":"先","ruby":"せん"},{"text":"生","ruby":"せい"}]}
+        ]
+      },
+      {
+        "char": "生",
+        "meaning": "hidup, lahir",
+        "words": [{"id":"1378690","written":"生まれる","reading":"うまれる","meaning":"lahir","furigana":[{"text":"生","ruby":"う"},{"text":"まれる"}]},{"id":"1368370","written":"人生","reading":"じんせい","meaning":"kehidupan","furigana":[{"text":"人","ruby":"じん"},{"text":"生","ruby":"せい"}]}
+        ]
+      },
+      {
+        "char": "名",
+        "meaning": "nama",
+        "words": [{"id":"1531710","written":"名前","reading":"なまえ","meaning":"nama","furigana":[{"text":"名","ruby":"な"},{"text":"前","ruby":"まえ"}]},{"id":"1541620","written":"有名","reading":"ゆうめい","meaning":"terkenal","furigana":[{"text":"有","ruby":"ゆう"},{"text":"名","ruby":"めい"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "国",
+        "meaning": "negara",
+        "words": [{"id":"1592250","written":"国","reading":"くに","meaning":"negara","furigana":[{"text":"国","ruby":"くに"}]},{"id":"1203620","written":"外国","reading":"がいこく","meaning":"luar negeri","furigana":[{"text":"外","ruby":"がい"},{"text":"国","ruby":"こく"}]}
+        ]
+      },
+      {
+        "char": "語",
+        "meaning": "bahasa",
+        "words": [{"id":"1464530","written":"日本語","reading":"にほんご","meaning":"bahasa Jepang","furigana":[{"text":"日本","ruby":"にほん"},{"text":"語","ruby":"ご"}]},{"id":"1174420","written":"英語","reading":"えいご","meaning":"bahasa Inggris","furigana":[{"text":"英","ruby":"えい"},{"text":"語","ruby":"ご"}]}
+        ]
+      },
+      {
+        "char": "外",
+        "meaning": "luar",
+        "words": [{"id":"1203250","written":"外","reading":"そと","meaning":"luar","furigana":[{"text":"外","ruby":"そと"}]},{"id":"1203650","written":"外国人","reading":"がいこくじん","meaning":"orang asing","furigana":[{"text":"外","ruby":"がい"},{"text":"国","ruby":"こく"},{"text":"人","ruby":"じん"}]}
+        ]
+      },
+      {
+        "char": "東",
+        "meaning": "timur",
+        "words": [{"id":"1447440","written":"東","reading":"ひがし","meaning":"timur","furigana":[{"text":"東","ruby":"ひがし"}]},{"id":"1447690","written":"東京","reading":"とうきょう","meaning":"Tokyo","furigana":[{"text":"東","ruby":"とう"},{"text":"京","ruby":"きょう"}]}
+        ]
+      },
+      {
+        "char": "西",
+        "meaning": "barat",
+        "words": [{"id":"1380840","written":"西","reading":"にし","meaning":"barat","furigana":[{"text":"西","ruby":"にし"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "南",
+        "meaning": "selatan",
+        "words": [{"id":"1459870","written":"南","reading":"みなみ","meaning":"selatan","furigana":[{"text":"南","ruby":"みなみ"}]}
+        ]
+      },
+      {
+        "char": "北",
+        "meaning": "utara",
+        "words": [{"id":"1520670","written":"北","reading":"きた","meaning":"utara","furigana":[{"text":"北","ruby":"きた"}]}
+        ]
+      },
+      {
+        "char": "前",
+        "meaning": "depan, sebelum",
+        "words": [{"id":"1392580","written":"前","reading":"まえ","meaning":"depan, sebelum","furigana":[{"text":"前","ruby":"まえ"}]},{"id":"1269060","written":"午前","reading":"ごぜん","meaning":"pagi, sebelum pukul 12 siang","furigana":[{"text":"午","ruby":"ご"},{"text":"前","ruby":"ぜん"}]}
+        ]
+      },
+      {
+        "char": "後",
+        "meaning": "belakang, setelah",
+        "words": [{"id":"1269410","written":"後ろ","reading":"うしろ","meaning":"belakang","furigana":[{"text":"後","ruby":"うし"},{"text":"ろ"}]},{"id":"1268990","written":"午後","reading":"ごご","meaning":"siang sampai malam, setelah pukul 12 siang","furigana":[{"text":"午","ruby":"ご"},{"text":"後","ruby":"ご"}]}
+        ]
+      },
+      {
+        "char": "午",
+        "meaning": "tengah hari",
+        "words": [{"id":"1377080","written":"正午","reading":"しょうご","meaning":"pukul 12 siang","furigana":[{"text":"正","ruby":"しょう"},{"text":"午","ruby":"ご"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "今",
+        "meaning": "sekarang",
+        "words": [{"id":"1288850","written":"今","reading":"いま","meaning":"sekarang","furigana":[{"text":"今","ruby":"いま"}]},{"id":"1579110","written":"今日","reading":"きょう","meaning":"hari ini","furigana":[{"text":"今日","ruby":"きょう"}]}
+        ]
+      },
+      {
+        "char": "年",
+        "meaning": "tahun",
+        "words": [{"id":"1579130","written":"今年","reading":"ことし","meaning":"tahun ini","furigana":[{"text":"今年","ruby":"ことし"}]},{"id":"1548220","written":"来年","reading":"らいねん","meaning":"tahun depan","furigana":[{"text":"来","ruby":"らい"},{"text":"年","ruby":"ねん"}]}
+        ]
+      },
+      {
+        "char": "時",
+        "meaning": "waktu, pukul",
+        "words": [{"id":"1315840","written":"時","reading":"とき","meaning":"waktu, ketika","furigana":[{"text":"時","ruby":"とき"}]},{"id":"1316140","written":"時計","reading":"とけい","meaning":"jam","furigana":[{"text":"時計","ruby":"とけい"}]}
+        ]
+      },
+      {
+        "char": "間",
+        "meaning": "antara, jarak",
+        "words": [{"id":"1215230","written":"間","reading":"あいだ","meaning":"antara","furigana":[{"text":"間","ruby":"あいだ"}]},{"id":"1315920","written":"時間","reading":"じかん","meaning":"waktu","furigana":[{"text":"時","ruby":"じ"},{"text":"間","ruby":"かん"}]}
+        ]
+      },
+      {
+        "char": "分",
+        "meaning": "bagian, menit",
+        "words": [{"id":"1606560","written":"分かる","reading":"わかる","meaning":"mengerti","furigana":[{"text":"分","ruby":"わ"},{"text":"かる"}]},{"id":"1318610","written":"自分","reading":"じぶん","meaning":"diri sendiri","furigana":[{"text":"自","ruby":"じ"},{"text":"分","ruby":"ぶん"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "半",
+        "meaning": "setengah",
+        "words": [{"id":"1479890","written":"半分","reading":"はんぶん","meaning":"setengah","furigana":[{"text":"半","ruby":"はん"},{"text":"分","ruby":"ぶん"}]}
+        ]
+      },
+      {
+        "char": "週",
+        "meaning": "minggu",
+        "words": [{"id":"1289220","written":"今週","reading":"こんしゅう","meaning":"minggu ini","furigana":[{"text":"今","ruby":"こん"},{"text":"週","ruby":"しゅう"}]},{"id":"1333520","written":"週末","reading":"しゅうまつ","meaning":"akhir pekan","furigana":[{"text":"週","ruby":"しゅう"},{"text":"末","ruby":"まつ"}]}
+        ]
+      },
+      {
+        "char": "毎",
+        "meaning": "setiap",
+        "words": [{"id":"1524720","written":"毎日","reading":"まいにち","meaning":"setiap hari","furigana":[{"text":"毎","ruby":"まい"},{"text":"日","ruby":"にち"}]},{"id":"1524690","written":"毎週","reading":"まいしゅう","meaning":"setiap minggu","furigana":[{"text":"毎","ruby":"まい"},{"text":"週","ruby":"しゅう"}]}
+        ]
+      },
+      {
+        "char": "行",
+        "meaning": "pergi",
+        "words": [{"id":"1578850","written":"行く","reading":"いく","meaning":"pergi","furigana":[{"text":"行","ruby":"い"},{"text":"く"}]},{"id":"1243490","written":"銀行","reading":"ぎんこう","meaning":"bank","furigana":[{"text":"銀","ruby":"ぎん"},{"text":"行","ruby":"こう"}]}
+        ]
+      },
+      {
+        "char": "来",
+        "meaning": "datang",
+        "words": [{"id":"1547720","written":"来る","reading":"くる","meaning":"datang","furigana":[{"text":"来","ruby":"く"},{"text":"る"}]},{"id":"1548010","written":"来週","reading":"らいしゅう","meaning":"minggu depan","furigana":[{"text":"来","ruby":"らい"},{"text":"週","ruby":"しゅう"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "出",
+        "meaning": "keluar",
+        "words": [{"id":"1338240","written":"出る","reading":"でる","meaning":"keluar","furigana":[{"text":"出","ruby":"で"},{"text":"る"}]},{"id":"1338850","written":"出口","reading":"でぐち","meaning":"pintu keluar","furigana":[{"text":"出","ruby":"で"},{"text":"口","ruby":"ぐち"}]}
+        ]
+      },
+      {
+        "char": "入",
+        "meaning": "masuk",
+        "words": [{"id":"1465590","written":"入る","reading":"はいる","meaning":"masuk","furigana":[{"text":"入","ruby":"はい"},{"text":"る"}]},{"id":"1582820","written":"入口","reading":"いりぐち","meaning":"pintu masuk","furigana":[{"text":"入","ruby":"いり"},{"text":"口","ruby":"ぐち"}]}
+        ]
+      },
+      {
+        "char": "休",
+        "meaning": "istirahat, libur",
+        "words": [{"id":"1227560","written":"休む","reading":"やすむ","meaning":"istirahat","furigana":[{"text":"休","ruby":"やす"},{"text":"む"}]},{"id":"1228040","written":"休日","reading":"きゅうじつ","meaning":"hari libur","furigana":[{"text":"休","ruby":"きゅう"},{"text":"日","ruby":"じつ"}]}
+        ]
+      },
+      {
+        "char": "立",
+        "meaning": "berdiri",
+        "words": [{"id":"1597040","written":"立つ","reading":"たつ","meaning":"berdiri","furigana":[{"text":"立","ruby":"た"},{"text":"つ"}]},{"id":"1287180","written":"国立","reading":"こくりつ","meaning":"milik negara","furigana":[{"text":"国","ruby":"こく"},{"text":"立","ruby":"りつ"}]}
+        ]
+      },
+      {
+        "char": "見",
+        "meaning": "melihat",
+        "words": [{"id":"1259290","written":"見る","reading":"みる","meaning":"melihat","furigana":[{"text":"見","ruby":"み"},{"text":"る"}]},{"id":"1156530","written":"意見","reading":"いけん","meaning":"pendapat","furigana":[{"text":"意","ruby":"い"},{"text":"見","ruby":"けん"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "聞",
+        "meaning": "mendengar, bertanya",
+        "words": [{"id":"1591110","written":"聞く","reading":"きく","meaning":"mendengar, bertanya","furigana":[{"text":"聞","ruby":"き"},{"text":"く"}]},{"id":"1362360","written":"新聞","reading":"しんぶん","meaning":"koran","furigana":[{"text":"新","ruby":"しん"},{"text":"聞","ruby":"ぶん"}]}
+        ]
+      },
+      {
+        "char": "読",
+        "meaning": "membaca",
+        "words": [{"id":"1456360","written":"読む","reading":"よむ","meaning":"membaca","furigana":[{"text":"読","ruby":"よ"},{"text":"む"}]},{"id":"1456420","written":"読書","reading":"どくしょ","meaning":"kegiatan membaca buku","furigana":[{"text":"読","ruby":"どく"},{"text":"書","ruby":"しょ"}]}
+        ]
+      },
+      {
+        "char": "書",
+        "meaning": "menulis",
+        "words": [{"id":"1343950","written":"書く","reading":"かく","meaning":"menulis","furigana":[{"text":"書","ruby":"か"},{"text":"く"}]},{"id":"1318970","written":"辞書","reading":"じしょ","meaning":"kamus","furigana":[{"text":"辞","ruby":"じ"},{"text":"書","ruby":"しょ"}]}
+        ]
+      },
+      {
+        "char": "話",
+        "meaning": "berbicara",
+        "words": [{"id":"1562350","written":"話す","reading":"はなす","meaning":"berbicara","furigana":[{"text":"話","ruby":"はな"},{"text":"す"}]},{"id":"1443840","written":"電話","reading":"でんわ","meaning":"telepon","furigana":[{"text":"電","ruby":"でん"},{"text":"話","ruby":"わ"}]}
+        ]
+      },
+      {
+        "char": "言",
+        "meaning": "berkata",
+        "words": [{"id":"1587040","written":"言う","reading":"いう","meaning":"berkata","furigana":[{"text":"言","ruby":"い"},{"text":"う"}]},{"id":"1264540","written":"言葉","reading":"ことば","meaning":"kata, bahasa","furigana":[{"text":"言","ruby":"こと"},{"text":"葉","ruby":"ば"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "食",
+        "meaning": "makan",
+        "words": [{"id":"1358280","written":"食べる","reading":"たべる","meaning":"makan","furigana":[{"text":"食","ruby":"た"},{"text":"べる"}]},{"id":"1358490","written":"食事","reading":"しょくじ","meaning":"makan, hidangan","furigana":[{"text":"食","ruby":"しょく"},{"text":"事","ruby":"じ"}]}
+        ]
+      },
+      {
+        "char": "飲",
+        "meaning": "minum",
+        "words": [{"id":"1169870","written":"飲む","reading":"のむ","meaning":"minum","furigana":[{"text":"飲","ruby":"の"},{"text":"む"}]},{"id":"1600430","written":"飲み物","reading":"のみもの","meaning":"minuman","furigana":[{"text":"飲","ruby":"の"},{"text":"み"},{"text":"物","ruby":"もの"}]}
+        ]
+      },
+      {
+        "char": "魚",
+        "meaning": "ikan",
+        "words": [{"id":"1578010","written":"魚","reading":"さかな","meaning":"ikan","furigana":[{"text":"魚","ruby":"さかな"}]}
+        ]
+      },
+      {
+        "char": "買",
+        "meaning": "membeli",
+        "words": [{"id":"1473740","written":"買う","reading":"かう","meaning":"membeli","furigana":[{"text":"買","ruby":"か"},{"text":"う"}]},{"id":"1589730","written":"買い物","reading":"かいもの","meaning":"belanja","furigana":[{"text":"買","ruby":"か"},{"text":"い"},{"text":"物","ruby":"もの"}]}
+        ]
+      },
+      {
+        "char": "店",
+        "meaning": "toko",
+        "words": [{"id":"1582120","written":"店","reading":"みせ","meaning":"toko","furigana":[{"text":"店","ruby":"みせ"}]},{"id":"1440670","written":"店員","reading":"てんいん","meaning":"pegawai toko","furigana":[{"text":"店","ruby":"てん"},{"text":"員","ruby":"いん"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "会",
+        "meaning": "bertemu",
+        "words": [{"id":"1198180","written":"会う","reading":"あう","meaning":"bertemu","furigana":[{"text":"会","ruby":"あ"},{"text":"う"}]},{"id":"1198880","written":"会話","reading":"かいわ","meaning":"percakapan","furigana":[{"text":"会","ruby":"かい"},{"text":"話","ruby":"わ"}]}
+        ]
+      },
+      {
+        "char": "社",
+        "meaning": "perusahaan, kuil",
+        "words": [{"id":"1198550","written":"会社","reading":"かいしゃ","meaning":"perusahaan","furigana":[{"text":"会","ruby":"かい"},{"text":"社","ruby":"しゃ"}]},{"id":"1364670","written":"神社","reading":"じんじゃ","meaning":"kuil Shinto","furigana":[{"text":"神","ruby":"じん"},{"text":"社","ruby":"じゃ"}]}
+        ]
+      },
+      {
+        "char": "車",
+        "meaning": "mobil, kendaraan",
+        "words": [{"id":"1323080","written":"車","reading":"くるま","meaning":"mobil","furigana":[{"text":"車","ruby":"くるま"}]},{"id":"1318290","written":"自転車","reading":"じてんしゃ","meaning":"sepeda","furigana":[{"text":"自","ruby":"じ"},{"text":"転","ruby":"てん"},{"text":"車","ruby":"しゃ"}]}
+        ]
+      },
+      {
+        "char": "電",
+        "meaning": "listrik",
+        "words": [{"id":"1443000","written":"電気","reading":"でんき","meaning":"listrik","furigana":[{"text":"電","ruby":"でん"},{"text":"気","ruby":"き"}]},{"id":"1443530","written":"電車","reading":"でんしゃ","meaning":"kereta listrik","furigana":[{"text":"電","ruby":"でん"},{"text":"車","ruby":"しゃ"}]}
+        ]
+      },
+      {
+        "char": "駅",
+        "meaning": "stasiun",
+        "words": [{"id":"1175140","written":"駅","reading":"えき","meaning":"stasiun","furigana":[{"text":"駅","ruby":"えき"}]}
+        ]
+      },
+      {
+        "char": "道",
+        "meaning": "jalan",
+        "words": [{"id":"1454080","written":"道","reading":"みち","meaning":"jalan","furigana":[{"text":"道","ruby":"みち"}]},{"id":"1454180","written":"道具","reading":"どうぐ","meaning":"alat","furigana":[{"text":"道","ruby":"どう"},{"text":"具","ruby":"ぐ"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "天",
+        "meaning": "langit, surga",
+        "words": [{"id":"1438690","written":"天気","reading":"てんき","meaning":"cuaca","furigana":[{"text":"天","ruby":"てん"},{"text":"気","ruby":"き"}]}
+        ]
+      },
+      {
+        "char": "気",
+        "meaning": "perasaan, udara",
+        "words": [{"id":"1260720","written":"元気","reading":"げんき","meaning":"sehat, bersemangat","furigana":[{"text":"元","ruby":"げん"},{"text":"気","ruby":"き"}]},{"id":"1367010","written":"人気","reading":"にんき","meaning":"popularitas","furigana":[{"text":"人","ruby":"にん"},{"text":"気","ruby":"き"}]}
+        ]
+      },
+      {
+        "char": "雨",
+        "meaning": "hujan",
+        "words": [{"id":"1171900","written":"雨","reading":"あめ","meaning":"hujan","furigana":[{"text":"雨","ruby":"あめ"}]},{"id":"1413070","written":"大雨","reading":"おおあめ","meaning":"hujan lebat","furigana":[{"text":"大","ruby":"おお"},{"text":"雨","ruby":"あめ"}]}
+        ]
+      },
+      {
+        "char": "空",
+        "meaning": "langit, kosong",
+        "words": [{"id":"1245290","written":"空","reading":"そら","meaning":"langit","furigana":[{"text":"空","ruby":"そら"}]},{"id":"1245470","written":"空気","reading":"くうき","meaning":"udara","furigana":[{"text":"空","ruby":"くう"},{"text":"気","ruby":"き"}]}
+        ]
+      },
+      {
+        "char": "花",
+        "meaning": "bunga",
+        "words": [{"id":"1194500","written":"花","reading":"はな","meaning":"bunga","furigana":[{"text":"花","ruby":"はな"}]},{"id":"1194580","written":"花火","reading":"はなび","meaning":"kembang api","furigana":[{"text":"花","ruby":"はな"},{"text":"火","ruby":"び"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "新",
+        "meaning": "baru",
+        "words": [{"id":"1361490","written":"新しい","reading":"あたらしい","meaning":"baru","furigana":[{"text":"新","ruby":"あたら"},{"text":"しい"}]}
+        ]
+      },
+      {
+        "char": "古",
+        "meaning": "lama, tua",
+        "words": [{"id":"1265070","written":"古い","reading":"ふるい","meaning":"lama, tua","furigana":[{"text":"古","ruby":"ふる"},{"text":"い"}]},{"id":"1424150","written":"中古","reading":"ちゅうこ","meaning":"bekas","furigana":[{"text":"中","ruby":"ちゅう"},{"text":"古","ruby":"こ"}]}
+        ]
+      },
+      {
+        "char": "多",
+        "meaning": "banyak",
+        "words": [{"id":"1407460","written":"多い","reading":"おおい","meaning":"banyak","furigana":[{"text":"多","ruby":"おお"},{"text":"い"}]}
+        ]
+      },
+      {
+        "char": "少",
+        "meaning": "sedikit",
+        "words": [{"id":"1348870","written":"少し","reading":"すこし","meaning":"sedikit","furigana":[{"text":"少","ruby":"すこ"},{"text":"し"}]},{"id":"1348910","written":"少ない","reading":"すくない","meaning":"tidak banyak","furigana":[{"text":"少","ruby":"すく"},{"text":"ない"}]}
+        ]
+      },
+      {
+        "char": "白",
+        "meaning": "putih",
+        "words": [{"id":"1474910","written":"白い","reading":"しろい","meaning":"putih","furigana":[{"text":"白","ruby":"しろ"},{"text":"い"}]}
+        ]
+      }
+    ],
+    [
+      {
+        "char": "百",
+        "meaning": "seratus",
+        "words": [{"id":"1488000","written":"百","reading":"ひゃく","meaning":"seratus","furigana":[{"text":"百","ruby":"ひゃく"}]}
+        ]
+      },
+      {
+        "char": "千",
+        "meaning": "seribu",
+        "words": [{"id":"1388740","written":"千","reading":"せん","meaning":"seribu","furigana":[{"text":"千","ruby":"せん"}]}
+        ]
+      },
+      {
+        "char": "万",
+        "meaning": "sepuluh ribu",
+        "words": [{"id":"1584460","written":"万","reading":"まん","meaning":"sepuluh ribu","furigana":[{"text":"万","ruby":"まん"}]}
+        ]
+      },
+      {
+        "char": "円",
+        "meaning": "yen, lingkaran",
+        "words": [{"id":"1175570","written":"円","reading":"えん","meaning":"yen","furigana":[{"text":"円","ruby":"えん"}]}
+        ]
+      },
+      {
+        "char": "何",
+        "meaning": "apa",
+        "words": [{"id":"1577100","written":"何","reading":"なに","meaning":"apa","furigana":[{"text":"何","ruby":"なに"}]}
+        ]
+      }
+    ]
+  ]
+}

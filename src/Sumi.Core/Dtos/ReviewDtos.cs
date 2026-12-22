@@ -16,7 +16,13 @@ public sealed record ScheduledReviewDto(string Item, ReviewKind Kind, MemoryDto 
 /// <param name="Readings">Everything the lessons quiz, to take wrong choices from.</param>
 public sealed record ReviewCardsDto(IReadOnlyList<ReviewCardDto> Cards, IReadOnlyList<ReadingDto> Readings);
 
-/// <param name="Hint">Tells apart letters that share a sound, in Indonesian; null when the sound is enough.</param>
-/// <param name="Strokes">Empty for combinations of letters, which are only read.</param>
+/// <param name="Hint">The other letters of its group, when several letters share the sound; otherwise null.</param>
+/// <param name="Strokes">Empty for words and combinations of letters, which are only read.</param>
 public sealed record ReviewCardDto(
-    string Item, string Sound, string Script, string? Hint, IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes);
+    string Item,
+    string Sound,
+    ReadingKind ReadingKind,
+    string? Meaning,
+    string Script,
+    string? Hint,
+    IReadOnlyList<IReadOnlyList<StrokePointDto>> Strokes);
