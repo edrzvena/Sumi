@@ -22,6 +22,61 @@ namespace Sumi.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Sumi.Core.Entities.StrokeSample", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Char")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("char");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Expected")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("expected");
+
+                    b.Property<string>("InputDevice")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("input_device");
+
+                    b.Property<string>("RawStrokes")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("raw_strokes");
+
+                    b.Property<int?>("TargetStroke")
+                        .HasColumnType("integer")
+                        .HasColumnName("target_stroke");
+
+                    b.Property<string>("Writer")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("writer");
+
+                    b.HasKey("Id")
+                        .HasName("pk_stroke_sample");
+
+                    b.HasIndex("Writer")
+                        .HasDatabaseName("ix_stroke_sample_writer");
+
+                    b.ToTable("stroke_sample", (string)null);
+                });
+
             modelBuilder.Entity("Sumi.Core.Entities.WritingAttempt", b =>
                 {
                     b.Property<long>("Id")

@@ -7,6 +7,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
 {
     public DbSet<WritingAttempt> WritingAttempts => Set<WritingAttempt>();
 
+    public DbSet<StrokeSample> StrokeSamples => Set<StrokeSample>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 }

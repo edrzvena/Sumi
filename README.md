@@ -49,6 +49,7 @@ Test tidak membutuhkan database.
 | Kunci | Isi | Tempat |
 | --- | --- | --- |
 | `ConnectionStrings:Default` | Alamat database PostgreSQL | user-secrets, atau environment variable `ConnectionStrings__Default` di server |
+| `SampleCollection:Enabled` | Menyalakan halaman pengumpulan data uji di `/uji-coba` | `appsettings.Development.json`; di server biarkan mati |
 | `StrokeGrading` | Ambang batas penilaian goresan | `appsettings.json` |
 
 Lisensi data pihak ketiga ada di [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

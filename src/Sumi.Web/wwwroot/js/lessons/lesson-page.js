@@ -1,13 +1,13 @@
 import { WritingBoard } from '../writing/board.js';
-import { exampleFrame } from '../writing/example.js';
+import { ExamplePlayer } from '../writing/example-player.js';
 import { ManualSession } from '../writing/manual-session.js';
+import { showReference } from '../writing/reference-glyph.js';
 import { PracticeSession } from '../writing/session.js';
 import { deviceStorage } from './device-storage.js';
 import { Progress } from './progress.js';
 import { QuizView } from './quiz-view.js';
 
 const REJECTED_VISIBLE_MS = 1400;
-const EXAMPLE_HOLD_MS = 900;
 const REQUEST_TIMEOUT_MS = 10000;
 const STRICTNESS_KEY = 'sumi.strictness';
 
@@ -24,12 +24,12 @@ const lesson = JSON.parse(byId('lesson-data').textContent);
 const storage = deviceStorage();
 const progress = new Progress(storage);
 const strictness = byId('strictness');
+const player = new ExamplePlayer();
 
 let letterIndex = 0;
 let mode = 'trace';
 let session = null;
 let example = null; // what the board shows while an example plays
-let exampleRequest = 0;
 let rejectedTimer = 0;
 
 const board = new WritingBoard(byId('board'), {
@@ -155,27 +155,20 @@ function playExample(strokes, { firstNumber = 1, keepWriting = false } = {}) {
   example = { strokes: [], firstNumber, keepWriting };
   render();
 
-  let startedAt = null;
-  let finishedAt = null;
-
-  const step = (now) => {
-    startedAt ??= now;
-    const frame = exampleFrame(strokes, now - startedAt);
-    if (frame.finished) finishedAt ??= now;
-    if (finishedAt !== null && now - finishedAt > EXAMPLE_HOLD_MS) {
+  player.play(strokes, {
+    onFrame: (shown) => {
+      example = { strokes: shown, firstNumber, keepWriting };
+      renderBoard();
+    },
+    onEnd: () => {
       stopExample();
       render();
-      return;
-    }
-    example = { strokes: frame.strokes, firstNumber, keepWriting };
-    renderBoard();
-    exampleRequest = requestAnimationFrame(step);
-  };
-  exampleRequest = requestAnimationFrame(step);
+    },
+  });
 }
 
 function stopExample() {
-  cancelAnimationFrame(exampleRequest);
+  player.stop();
   example = null;
 }
 
@@ -375,11 +368,7 @@ function renderPrintNote() {
   if (!printNote) return;
   byId('print-note-text').textContent = printNote;
   byId('print-glyph').textContent = character;
-  byId('hand-glyph').replaceChildren(...strokes.map((points) => {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    line.setAttribute('points', points.map(({ x, y }) => `${x},${y}`).join(' '));
-    return line;
-  }));
+  showReference(byId('hand-glyph'), strokes);
 }
 
 // Controls

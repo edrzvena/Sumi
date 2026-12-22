@@ -23,12 +23,15 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("ConnectionStrings:Default is missing. See README.md for the setup.");
 
         services.AddDbContext<AppDbContext>(o => o.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IStrokeSampleRepository, StrokeSampleRepository>();
         services.AddScoped<IWritingAttemptRecorder, WritingAttemptRecorder>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(new StrokeGrader(grading));
         services.AddSingleton<ICharacterRepository, SeedCharacterRepository>();
         services.AddSingleton<ILessonRepository, SeedLessonRepository>();
         services.AddScoped<ILessonService, LessonService>();
+        services.AddScoped<ISampleCollectionService, SampleCollectionService>();
         services.AddScoped<IWritingPracticeService, WritingPracticeService>();
         return services;
     }
