@@ -46,7 +46,14 @@ The tests do not need the database.
 
 ## Tune the grading
 
-1. Have at least three people write samples at `/samples`, each with their own code.
+1. Have at least three people write samples at `/samples`, each with their own code. To let phones on the same Wi-Fi open the page, start the app with:
+
+   ```bash
+   dotnet run --project src/Sumi.Web --launch-profile http --urls http://0.0.0.0:5296
+   ```
+
+   On macOS, if phones cannot connect, set `Sumi.Web` to allow incoming connections under System Settings > Network > Firewall > Options.
+
 2. Measure the current thresholds against those samples:
 
    ```bash
@@ -54,6 +61,11 @@ The tests do not need the database.
    ```
 
 3. Adjust `StrokeGrading` in `src/Sumi.Web/appsettings.json` and measure again.
+4. Save the samples as a test fixture, so `dotnet test` grades them from then on:
+
+   ```bash
+   dotnet run --project tools/Sumi.DataPipeline -- export tests/Sumi.Tests/Fixtures/Samples/hiragana.jsonl
+   ```
 
 ## Configuration
 

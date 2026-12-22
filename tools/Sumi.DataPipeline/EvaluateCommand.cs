@@ -1,10 +1,8 @@
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Sumi.Core.Dtos;
 using Sumi.Core.Enums;
 using Sumi.Core.Interfaces.Repositories;
 using Sumi.Core.Services;
-using Sumi.Infrastructure;
 
 namespace Sumi.DataPipeline;
 
@@ -18,16 +16,7 @@ public static class EvaluateCommand
 
     public static async Task<int> RunAsync()
     {
-        var configuration = new ConfigurationBuilder()
-            .SetBasePath(AppContext.BaseDirectory)
-            .AddJsonFile("appsettings.json")
-            .AddUserSecrets(typeof(EvaluateCommand).Assembly)
-            .AddEnvironmentVariables()
-            .Build();
-        await using var services = new ServiceCollection()
-            .AddLogging()
-            .AddInfrastructure(configuration)
-            .BuildServiceProvider();
+        await using var services = SampleDatabase.BuildServices();
         await using var scope = services.CreateAsyncScope();
 
         var samples = await scope.ServiceProvider.GetRequiredService<IStrokeSampleRepository>().GetAllAsync();
