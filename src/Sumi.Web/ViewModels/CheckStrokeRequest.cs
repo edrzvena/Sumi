@@ -15,6 +15,9 @@ public sealed class CheckStrokeRequest : IValidatableObject
     [Required]
     public StrokePointDto[] Stroke { get; init; } = null!;
 
+    [Required]
+    public PracticeMode? Mode { get; init; }
+
     public Strictness Strictness { get; init; }
 
     public InputDevice Device { get; init; }

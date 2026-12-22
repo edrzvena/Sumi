@@ -140,7 +140,7 @@ async function post(url, body) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    body: JSON.stringify({ character: letter().character, strictness: mode === 'trace' ? 'loose' : strictness.value, ...body }),
+    body: JSON.stringify({ character: letter().character, mode, strictness: mode === 'trace' ? 'loose' : strictness.value, ...body }),
   });
   if (!response.ok) throw new Error(`Grading failed with status ${response.status}`);
   return response.json();

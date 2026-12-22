@@ -1,13 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Sumi.Infrastructure.Data.Seed;
 
 namespace Sumi.Tests.Integration;
 
-public class WritingPracticeWebTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public class WritingPracticeWebTests(TestWebApplicationFactory factory)
+    : IClassFixture<TestWebApplicationFactory>
 {
     private const string CheckUrl = "/api/writing/check";
 
@@ -23,6 +22,7 @@ public class WritingPracticeWebTests(WebApplicationFactory<Program> factory)
             character,
             previousStrokes = previous,
             stroke,
+            mode = "guided",
             strictness = strictness ?? "loose",
             device = "touch",
         });
@@ -81,7 +81,7 @@ public class WritingPracticeWebTests(WebApplicationFactory<Program> factory)
     public async Task Whole_character_is_graded_at_once()
     {
         var response = await _client.PostAsJsonAsync("/api/writing/grade",
-            new { character = "あ", strokes = A, strictness = "strict", device = "stylus" });
+            new { character = "あ", strokes = A, mode = "manual", strictness = "strict", device = "stylus" });
 
         var json = await response.Content.ReadFromJsonAsync<JsonElement>();
         Assert.True(json.GetProperty("passed").GetBoolean());
@@ -89,10 +89,19 @@ public class WritingPracticeWebTests(WebApplicationFactory<Program> factory)
     }
 
     [Fact]
+    public async Task Mode_must_be_given_so_attempts_are_never_mislabelled()
+    {
+        var response = await _client.PostAsJsonAsync("/api/writing/grade",
+            new { character = "あ", strokes = A, strictness = "loose", device = "touch" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Grading_nothing_is_a_bad_request()
     {
         var response = await _client.PostAsJsonAsync("/api/writing/grade",
-            new { character = "あ", strokes = Array.Empty<object>(), strictness = "loose", device = "touch" });
+            new { character = "あ", strokes = Array.Empty<object>(), mode = "manual", strictness = "loose", device = "touch" });
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
